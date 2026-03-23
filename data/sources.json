@@ -1,0 +1,247 @@
+{
+  "meta": {
+    "created": "2026-03-23",
+    "description": "AAO 리서치 프로젝트에서 사용된 모든 출처 목록"
+  },
+  "sources": [
+    {
+      "id": "s01",
+      "title": "Amazon Rufus AI Shopping Statistics 2025",
+      "type": "news",
+      "reliability": "high",
+      "key_claims": [
+        "Amazon Rufus $12B 매출 기여 2025년",
+        "Black Friday 2025: Rufus 세션 비중 38%, 구매 기여 66%"
+      ],
+      "used_in": ["01-market-size.md", "06-final-verdict.md"]
+    },
+    {
+      "id": "s02",
+      "title": "Shopify: AI-driven orders via ChatGPT grew 15x since January 2025",
+      "type": "official",
+      "reliability": "high",
+      "key_claims": [
+        "ChatGPT 경유 Shopify 주문 Jan 2025 이후 15배 증가",
+        "ChatGPT referral conversion rate 31% higher than organic"
+      ],
+      "used_in": ["01-market-size.md", "06-final-verdict.md"]
+    },
+    {
+      "id": "s03",
+      "title": "McKinsey: Agentic Commerce $3-5T Market Projection 2030",
+      "type": "report",
+      "reliability": "medium",
+      "published": "2025-10",
+      "key_claims": [
+        "2030년 글로벌 Agentic Commerce $3T-$5T 예측"
+      ],
+      "used_in": ["01-market-size.md", "06-final-verdict.md"]
+    },
+    {
+      "id": "s04",
+      "title": "Bain & Company: AI Shopping Agent Revenue Projection",
+      "type": "report",
+      "reliability": "medium",
+      "key_claims": [
+        "2030년 AI 쇼핑 에이전트 경유 매출 15-25% 예측"
+      ],
+      "used_in": ["01-market-size.md"]
+    },
+    {
+      "id": "s05",
+      "title": "Perplexity Shopping Pro Launch & Commerce Statistics",
+      "type": "news",
+      "reliability": "medium",
+      "key_claims": [
+        "Perplexity Shopping Pro 2024.11 유료 구독자 대상 출시",
+        "Perplexity 0% 커머스 수수료 정책",
+        "Perplexity ARR ~$500M 2025년"
+      ],
+      "used_in": ["01-market-size.md", "market-timeline.html"]
+    },
+    {
+      "id": "s06",
+      "title": "Profound Analytics — Official Pricing Page",
+      "type": "official",
+      "reliability": "high",
+      "key_claims": [
+        "Profound $399/월+ 엔터프라이즈 티어",
+        "AI 봇 로그 분석, 인용 분석, Shopping Analysis 기능"
+      ],
+      "used_in": ["02-competitors.md", "competitor-map.html"]
+    },
+    {
+      "id": "s07",
+      "title": "Azoma — Enterprise AI Ecommerce Optimization",
+      "type": "official",
+      "reliability": "medium",
+      "key_claims": [
+        "Amazon Rufus 최적화, ChatGPT 가시성 추적",
+        "맞춤견적 전용, 엔터프라이즈 타겟"
+      ],
+      "used_in": ["02-competitors.md", "competitor-map.html"]
+    },
+    {
+      "id": "s08",
+      "title": "Semrush AI Visibility Toolkit Launch 2024",
+      "type": "news",
+      "reliability": "high",
+      "key_claims": [
+        "Semrush AI Visibility Toolkit 2024 출시",
+        "기존 SEO 도구에 GEO 기능 추가"
+      ],
+      "used_in": ["02-competitors.md"]
+    },
+    {
+      "id": "s09",
+      "title": "OpenAI + Stripe: Agentic Commerce Protocol (ACP) Open Source",
+      "type": "official",
+      "reliability": "high",
+      "published": "2025-09",
+      "key_claims": [
+        "ACP 오픈소스 공개 (Apache 2.0)",
+        "ChatGPT Instant Checkout 출시, 4% 수수료",
+        "실시간 재고 확인, 결제 처리 지원"
+      ],
+      "used_in": ["03-tech-stack.md", "market-timeline.html"]
+    },
+    {
+      "id": "s10",
+      "title": "Google + Shopify: Universal Commerce Protocol (UCP) Launch",
+      "type": "official",
+      "reliability": "high",
+      "published": "2026-01",
+      "key_claims": [
+        "UCP 2026.01 공식 출시",
+        "20개+ 리테일러 파트너 (Walmart, Target, Home Depot 등)",
+        "현재 0% 수수료 정책"
+      ],
+      "used_in": ["03-tech-stack.md", "market-timeline.html"]
+    },
+    {
+      "id": "s11",
+      "title": "Shopify Winter '26 Edition: Agentic Storefronts Announcement",
+      "type": "official",
+      "reliability": "high",
+      "published": "2025-12",
+      "key_claims": [
+        "Shopify Agentic Storefronts 2026.03 말 전체 활성화",
+        "170만+ Shopify 스토어 ChatGPT·Google AI·Copilot 자동 연결",
+        "Winter '26 Edition 발표"
+      ],
+      "used_in": ["03-tech-stack.md", "market-timeline.html", "06-final-verdict.md"]
+    },
+    {
+      "id": "s12",
+      "title": "Anthropic MCP (Model Context Protocol) Specification",
+      "type": "official",
+      "reliability": "high",
+      "published": "2024-11",
+      "key_claims": [
+        "MCP 오픈소스 공개 2024.11",
+        "스펙 버전 2025-03-26",
+        "Claude, ChatGPT, VS Code Copilot 채택"
+      ],
+      "used_in": ["03-tech-stack.md", "market-timeline.html"]
+    },
+    {
+      "id": "s13",
+      "title": "Jeremy Howard: llms.txt Standard Proposal",
+      "type": "blog",
+      "reliability": "medium",
+      "published": "2024-09",
+      "key_claims": [
+        "llms.txt 제안 2024.09",
+        "AI 크롤러 안내 파일 표준화 시도",
+        "효과 미검증, 초기 개발자 채택 단계"
+      ],
+      "used_in": ["03-tech-stack.md"]
+    },
+    {
+      "id": "s14",
+      "title": "네이버 Agent N AI 쇼핑 에이전트 공개 베타",
+      "type": "news",
+      "reliability": "high",
+      "published": "2026-02",
+      "key_claims": [
+        "네이버 Agent N 2026 Q1 공개 베타",
+        "GPU 인프라 1조 원 투자 발표"
+      ],
+      "used_in": ["04-korea-market.md", "market-timeline.html"]
+    },
+    {
+      "id": "s15",
+      "title": "카카오 Kanana AI 에이전트 iOS+Android 정식 출시",
+      "type": "news",
+      "reliability": "high",
+      "published": "2026-01",
+      "key_claims": [
+        "카카오 Kanana iOS+Android 2026 Q1 정식 출시",
+        "KakaoTalk 내 AI 쇼핑 에이전트",
+        "내부 테스터 80% 수용률"
+      ],
+      "used_in": ["04-korea-market.md", "market-timeline.html"]
+    },
+    {
+      "id": "s16",
+      "title": "Cafe24 × Gentoo AI 어시스턴트 파트너십",
+      "type": "news",
+      "reliability": "high",
+      "published": "2024-11",
+      "key_claims": [
+        "Cafe24 가맹점용 Gentoo AI 쇼핑 어시스턴트 SaaS 출시",
+        "한국 최초 플랫폼 AI 쇼핑 어시스턴트"
+      ],
+      "used_in": ["04-korea-market.md", "market-timeline.html"]
+    },
+    {
+      "id": "s17",
+      "title": "블루닷에이아이 GEO 플랫폼 베타 출시",
+      "type": "news",
+      "reliability": "medium",
+      "published": "2025-04",
+      "key_claims": [
+        "한국 최초 전문 AI 검색 최적화 플랫폼",
+        "2025.04 베타 출시"
+      ],
+      "used_in": ["04-korea-market.md"]
+    },
+    {
+      "id": "s18",
+      "title": "First Page Sage: AEO (Answer Engine Optimization) Pioneer",
+      "type": "official",
+      "reliability": "high",
+      "published": "2023",
+      "key_claims": [
+        "AEO 용어 최초 정립 2023년",
+        "에이전시 서비스 선구",
+        "엔터프라이즈·B2B 전문"
+      ],
+      "used_in": ["02-competitors.md", "market-timeline.html"]
+    },
+    {
+      "id": "s19",
+      "title": "Perplexity × PayPal Instant Buy Partnership",
+      "type": "news",
+      "reliability": "high",
+      "published": "2025-05",
+      "key_claims": [
+        "PayPal 연동 5,000개+ 가맹점 확보",
+        "AI 검색+구매 결합 생태계 확장"
+      ],
+      "used_in": ["market-timeline.html"]
+    },
+    {
+      "id": "s20",
+      "title": "Google Bard Launch — AI Search Era Signal",
+      "type": "official",
+      "reliability": "high",
+      "published": "2023-03",
+      "key_claims": [
+        "Google Bard 2023 출시",
+        "AI 검색 시대 본격화, SEO 위기감 확산"
+      ],
+      "used_in": ["market-timeline.html"]
+    }
+  ]
+}

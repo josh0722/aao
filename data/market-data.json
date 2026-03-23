@@ -1,0 +1,172 @@
+{
+  "metrics": [
+    {
+      "name": "Agentic Commerce 시장 규모 (2025)",
+      "value": "547.3",
+      "unit": "백만 USD",
+      "year": "2025",
+      "source_url": "https://sanbi.ai/blog/agentic-shopping-market-trends",
+      "reliability": "🔴"
+    },
+    {
+      "name": "Agentic Commerce 시장 규모 (2033 예측)",
+      "value": "5200",
+      "unit": "백만 USD",
+      "year": "2033",
+      "source_url": "https://sanbi.ai/blog/agentic-shopping-market-trends",
+      "reliability": "🔴"
+    },
+    {
+      "name": "Agentic Commerce CAGR",
+      "value": "32.5",
+      "unit": "%",
+      "year": "2025-2033",
+      "source_url": "https://sanbi.ai/blog/agentic-shopping-market-trends",
+      "reliability": "🔴"
+    },
+    {
+      "name": "Agentic AI in Retail & Ecommerce (2026)",
+      "value": "60430",
+      "unit": "백만 USD",
+      "year": "2026",
+      "source_url": "https://www.mordorintelligence.com/industry-reports/agentic-artificial-intelligence-in-retail-and-ecommerce-market",
+      "reliability": "🟡"
+    },
+    {
+      "name": "Agentic AI in Retail CAGR",
+      "value": "29.29",
+      "unit": "%",
+      "year": "2026-2031",
+      "source_url": "https://www.mordorintelligence.com/industry-reports/agentic-artificial-intelligence-in-retail-and-ecommerce-market",
+      "reliability": "🟡"
+    },
+    {
+      "name": "McKinsey Agentic Commerce 글로벌 예측 (2030)",
+      "value": "3000000-5000000",
+      "unit": "백만 USD",
+      "year": "2030",
+      "source_url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-agentic-commerce-opportunity-how-ai-agents-are-ushering-in-a-new-era-for-consumers-and-merchants",
+      "reliability": "🟢"
+    },
+    {
+      "name": "McKinsey Agentic Commerce 미국 예측 (2030)",
+      "value": "1000000",
+      "unit": "백만 USD",
+      "year": "2030",
+      "source_url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-agentic-commerce-opportunity-how-ai-agents-are-ushering-in-a-new-era-for-consumers-and-merchants",
+      "reliability": "🟢"
+    },
+    {
+      "name": "Bain: Agentic AI 미국 ecommerce 비중 (2030)",
+      "value": "15-25",
+      "unit": "% (US ecommerce 대비)",
+      "year": "2030",
+      "source_url": "https://www.digitalcommerce360.com/2025/12/22/bain-agentic-ai-us-ecommerce-sales-2030/",
+      "reliability": "🟡"
+    },
+    {
+      "name": "Morgan Stanley: 미국 AI ecommerce (2030)",
+      "value": "190000-385000",
+      "unit": "백만 USD",
+      "year": "2030",
+      "source_url": "https://www.morganstanley.com/insights/articles/agentic-commerce-market-impact-outlook",
+      "reliability": "🟡"
+    },
+    {
+      "name": "Amazon Rufus 매출 기여 (2025 annualized)",
+      "value": "12000",
+      "unit": "백만 USD",
+      "year": "2025",
+      "source_url": "https://ppc.land/amazons-ai-shopping-assistant-drove-12-billion-in-sales-for-2025/",
+      "reliability": "🟡"
+    },
+    {
+      "name": "Amazon Rufus 이용자 수 (2025)",
+      "value": "300",
+      "unit": "백만 명",
+      "year": "2025",
+      "source_url": "https://myamazonguy.com/news/amazon-rufus-ai-updates/",
+      "reliability": "🟡"
+    },
+    {
+      "name": "Amazon Rufus Black Friday 2025 세션 비중",
+      "value": "38",
+      "unit": "%",
+      "year": "2025",
+      "source_url": "https://www.azoma.ai/insights/ai-drove-14-2-billion-in-black-friday-sales-as-rufus-usage-surged-38-what-this-means-for-the-future-of-commerce",
+      "reliability": "🟡"
+    },
+    {
+      "name": "ChatGPT 일일 쇼핑 쿼리 수",
+      "value": "53000000",
+      "unit": "건/일",
+      "year": "2025",
+      "source_url": "https://www.digitalcommerce360.com/2025/10/08/agentic-ai-commerce-could-top-180-billion-annually/",
+      "reliability": "🟡"
+    },
+    {
+      "name": "ChatGPT 경유 매출 비중 (유기 검색 대비)",
+      "value": "1.48-2.2",
+      "unit": "% (H2 2025 기준)",
+      "year": "2025",
+      "source_url": "https://searchengineland.com/chatgpt-vs-non-branded-organic-search-conversions-470321",
+      "reliability": "🟡"
+    },
+    {
+      "name": "ChatGPT 트래픽 전환율",
+      "value": "1.81",
+      "unit": "% (비브랜드 유기검색 1.39% 대비)",
+      "year": "2025",
+      "source_url": "https://searchengineland.com/chatgpt-vs-non-branded-organic-search-conversions-470321",
+      "reliability": "🟡"
+    },
+    {
+      "name": "Shopify AI 검색 주문 성장률",
+      "value": "1500",
+      "unit": "% (Jan 2025 이후)",
+      "year": "2025",
+      "source_url": "https://www.pymnts.com/news/ecommerce/2025/shopify-president-agentic-ai-drives-11x-spike-in-orders/",
+      "reliability": "🟢"
+    },
+    {
+      "name": "Shopify GMV (2025)",
+      "value": "378400",
+      "unit": "백만 USD",
+      "year": "2025",
+      "source_url": "https://www.digitalcommerce360.com/article/shopify-revenue-gmv/",
+      "reliability": "🟢"
+    },
+    {
+      "name": "Perplexity 연동 가맹점 수",
+      "value": "5000",
+      "unit": "개+",
+      "year": "2025",
+      "source_url": "https://newsroom.paypal-corp.com/2025-11-PayPal-and-Perplexity-Launch-Instant-Buy",
+      "reliability": "🟢"
+    },
+    {
+      "name": "Perplexity 쇼핑 쿼리 성장",
+      "value": "5",
+      "unit": "배 (런칭 이후)",
+      "year": "2025",
+      "source_url": "https://www.perplexity.ai/hub/blog/shop-like-a-pro",
+      "reliability": "🟡"
+    },
+    {
+      "name": "Google AI Overviews 쇼핑 쿼리 커버리지",
+      "value": "14",
+      "unit": "%",
+      "year": "2025",
+      "source_url": "https://almcorp.com/blog/google-ai-overviews-shopping-queries/",
+      "reliability": "🟡"
+    },
+    {
+      "name": "전 세계 이커머스 시장 규모 (2025)",
+      "value": "7500000",
+      "unit": "백만 USD",
+      "year": "2025",
+      "source_url": "https://www.tekrevol.com/blogs/ecommerce-statistics-for-us-and-global-markets/",
+      "reliability": "🟡"
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "competitors": [
+    {
+      "name": "Azoma",
+      "url": "https://www.azoma.ai",
+      "founded": "데이터 미발견",
+      "funding": {
+        "total": "데이터 미발견 (미공개)",
+        "last_round": "데이터 미발견",
+        "investors": []
+      },
+      "target_customer": "엔터프라이즈",
+      "target_platform": ["Amazon", "Shopify", "Walmart", "ChatGPT", "Gemini", "Perplexity"],
+      "pricing": {
+        "model": "SaaS (맞춤견적)",
+        "range": "맞춤견적 (SKU 수 기반, 공개 가격 없음)"
+      },
+      "core_features": [
+        "AI 쇼핑 에이전트 visibility 모니터링 (Rufus, ChatGPT, Gemini)",
+        "대량 상품 설명 자동 최적화",
+        "AI 검색 노출 경쟁사 비교",
+        "콘텐츠·이미지 AI 최적화 생성"
+      ],
+      "positioning": "ecommerce 특화 엔터프라이즈 GEO 플랫폼",
+      "strengths": [
+        "ecommerce 특화 (Amazon + ChatGPT 동시 지원)",
+        "가장 광범위한 AI 플랫폼 커버리지",
+        "대량 SKU 자동화"
+      ],
+      "weaknesses": [
+        "가격 불투명, 소형 셀러 접근 불가",
+        "SMB 플랜 없음",
+        "펀딩/규모 정보 미공개"
+      ],
+      "source_urls": [
+        "https://www.azoma.ai/enterprise",
+        "https://sourceforge.net/software/product/Azoma/",
+        "https://www.authoritas.com/ai-tracker-comparison/azoma-ai"
+      ]
+    },
+    {
+      "name": "Profound",
+      "url": "https://www.tryprofound.com",
+      "founded": "2023 (추정)",
+      "funding": {
+        "total": "데이터 미발견",
+        "last_round": "데이터 미발견",
+        "investors": []
+      },
+      "target_customer": "엔터프라이즈",
+      "target_platform": ["플랫폼 무관 (웹사이트 기반)"],
+      "pricing": {
+        "model": "SaaS",
+        "range": "$399/월+"
+      },
+      "core_features": [
+        "AI 봇 로그 분석",
+        "AI 트래픽 분석",
+        "인용(citation) 분석",
+        "경쟁사 벤치마킹",
+        "Shopping Analysis (2025 신규)"
+      ],
+      "positioning": "AI 브랜드 visibility 모니터링 및 최적화 (엔터프라이즈 전용)",
+      "strengths": [
+        "가장 광범위한 AI 플랫폼 지원 (7개 이상)",
+        "Shopping Analysis로 ecommerce 영역 확장",
+        "상세 인용 분석"
+      ],
+      "weaknesses": [
+        "$399+ 고가 포지셔닝",
+        "경쟁 대비 기능 대비 가격 높음 [벤더 주장]",
+        "SMB 부적합"
+      ],
+      "source_urls": [
+        "https://www.tryprofound.com",
+        "https://www.prnewswire.com/news-releases/profound-launches-shopping-analysis-as-ai-assistants-become-the-new-front-door-to-retail-302614397.html",
+        "https://www.aeotools.space/tool/profound"
+      ]
+    },
+    {
+      "name": "Semrush AI Visibility Toolkit",
+      "url": "https://www.semrush.com",
+      "founded": "2008",
+      "funding": {
+        "total": "상장사 (NYSE: SEMR)",
+        "last_round": "IPO 2021",
+        "investors": ["공개 시장"]
+      },
+      "target_customer": "SMB~엔터프라이즈",
+      "target_platform": ["플랫폼 무관 (웹사이트 기반)"],
+      "pricing": {
+        "model": "SaaS",
+        "range": "$130~$500/월 (AI Toolkit 번들 포함)"
+      },
+      "core_features": [
+        "2,670억 키워드 DB",
+        "AI Visibility Toolkit (신규)",
+        "AI 검색 트래킹",
+        "SEO + GEO 통합"
+      ],
+      "positioning": "기존 SEO 도구에 AI 가시성 기능을 추가한 통합 플랫폼",
+      "strengths": [
+        "거대한 기존 고객 기반",
+        "낮은 온보딩 장벽",
+        "가격 경쟁력 (기존 플랜에 포함)"
+      ],
+      "weaknesses": [
+        "ecommerce 특화 아님",
+        "AI visibility는 부가 기능 수준 (코어 제품 아님)"
+      ],
+      "source_urls": [
+        "https://www.semrush.com/blog/how-agencies-use-semrush-for-ai-visibility/",
+        "https://www.semrush.com/blog/best-generative-engine-optimization-tools/"
+      ]
+    },
+    {
+      "name": "Writesonic",
+      "url": "https://writesonic.com",
+      "founded": "2020",
+      "funding": {
+        "total": "$2.6M",
+        "last_round": "Seed (2021)",
+        "investors": ["Y Combinator 등"]
+      },
+      "target_customer": "SMB, 마케터",
+      "target_platform": ["플랫폼 무관"],
+      "pricing": {
+        "model": "SaaS",
+        "range": "$20~$499/월"
+      },
+      "core_features": [
+        "AI 콘텐츠 생성",
+        "GEO 분석",
+        "AI 검색 인용 추적"
+      ],
+      "positioning": "AI 콘텐츠 생성과 GEO 분석을 결합한 SMB용 플랫폼",
+      "strengths": [
+        "저가 진입 가능",
+        "콘텐츠 생성+분석 통합"
+      ],
+      "weaknesses": [
+        "ecommerce 상품 최적화보다 콘텐츠 마케팅 중심",
+        "상품 피드 최적화 기능 미약"
+      ],
+      "source_urls": [
+        "https://www.conductor.com/academy/best-aeo-geo-tools/"
+      ]
+    },
+    {
+      "name": "First Page Sage",
+      "url": "https://firstpagesage.com",
+      "founded": "데이터 미발견",
+      "funding": {
+        "total": "데이터 미발견",
+        "last_round": "데이터 미발견",
+        "investors": []
+      },
+      "target_customer": "엔터프라이즈, B2B",
+      "target_platform": ["플랫폼 무관"],
+      "pricing": {
+        "model": "리테이너 (에이전시)",
+        "range": "데이터 미발견"
+      },
+      "core_features": [
+        "AEO 전략 수립",
+        "분기별 AEO 연구 발행",
+        "B2B 리드 생성 최적화"
+      ],
+      "positioning": "2023년 최초 AEO 서비스 제공, AEO 분야 권위 에이전시",
+      "strengths": ["AEO 선도 권위", "독자 연구 발행"],
+      "weaknesses": ["에이전시 모델로 확장성 제한", "가격 불투명"],
+      "source_urls": [
+        "https://firstpagesage.com/seo-blog/the-top-answer-engine-optimization-aeo-companies/"
+      ]
+    },
+    {
+      "name": "Passionfruit Labs",
+      "url": "데이터 미발견",
+      "founded": "데이터 미발견",
+      "funding": {
+        "total": "데이터 미발견",
+        "last_round": "데이터 미발견",
+        "investors": []
+      },
+      "target_customer": "SMB ecommerce",
+      "target_platform": ["ecommerce 특화"],
+      "pricing": {
+        "model": "SaaS",
+        "range": "데이터 미발견"
+      },
+      "core_features": [
+        "ecommerce AI visibility 특화"
+      ],
+      "positioning": "ecommerce 전용 AI visibility 플랫폼 (희소한 포지션)",
+      "strengths": ["ecommerce 특화 (희소)"],
+      "weaknesses": ["정보 부족, 규모/안정성 미확인"],
+      "source_urls": [
+        "https://www.atomicagi.com/blog/best-geo-tools-2025"
+      ]
+    },
+    {
+      "name": "Magebit",
+      "url": "https://magebit.com",
+      "founded": "데이터 미발견",
+      "funding": {
+        "total": "데이터 미발견",
+        "last_round": "데이터 미발견",
+        "investors": []
+      },
+      "target_customer": "엔터프라이즈",
+      "target_platform": ["Magento", "Shopify"],
+      "pricing": {
+        "model": "프로젝트 (개발 에이전시)",
+        "range": "데이터 미발견"
+      },
+      "core_features": [
+        "ACP 구현",
+        "UCP 구현",
+        "Magento/Shopify ecommerce 개발"
+      ],
+      "positioning": "ACP/UCP 프로토콜 구현 전문 개발 에이전시",
+      "strengths": ["기술 구현 능력 (프로토콜 연동)"],
+      "weaknesses": ["프로젝트 단위, 지속적 최적화 어려움"],
+      "source_urls": [
+        "https://magebit.com"
+      ]
+    },
+    {
+      "name": "Gen-Optima",
+      "url": "https://www.gen-optima.com",
+      "founded": "2024",
+      "funding": {
+        "total": "데이터 미발견",
+        "last_round": "데이터 미발견",
+        "investors": []
+      },
+      "target_customer": "SMB~엔터프라이즈",
+      "target_platform": ["플랫폼 무관"],
+      "pricing": {
+        "model": "SaaS + 에이전시",
+        "range": "데이터 미발견"
+      },
+      "core_features": [
+        "GEO 서비스 제공",
+        "AI 검색 가시성 최적화"
+      ],
+      "positioning": "2025년 GEO 서비스 제공자 1위 (자체 선정)",
+      "strengths": ["2024년 설립 이후 빠른 성장"],
+      "weaknesses": ["자체 선정 순위, 독립 검증 부족 [벤더 주장]"],
+      "source_urls": [
+        "https://www.gen-optima.com/geo/top-five-generative-engine-optimization-geo-service-providers-in-2025-q4-2025-update/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>밸류체인 기회 다이어그램 — AAO 리서치</title>
+<style>
+:root {
+  --bg: #0f172a; --surface: #1e293b; --border: #334155;
+  --text-primary: #f1f5f9; --text-secondary: #94a3b8;
+  --accent-blue: #3b82f6; --accent-green: #22c55e;
+  --accent-red: #ef4444; --accent-yellow: #eab308; --accent-purple: #a855f7;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text-primary); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; padding: 2rem; min-height: 100vh; }
+h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+.subtitle { color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 2.5rem; }
+
+.pipeline { display: flex; align-items: stretch; gap: 0; margin-bottom: 2rem; overflow-x: auto; padding-bottom: 1rem; }
+
+.stage { flex: 1; min-width: 160px; position: relative; }
+.arrow { display: flex; align-items: center; padding: 0 4px; color: var(--text-secondary); font-size: 1.5rem; flex-shrink: 0; }
+
+.card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1rem;
+  height: 100%;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  opacity: 0.08;
+}
+.card:hover { transform: translateY(-3px); }
+.card.highlight { border-color: #22c55e; box-shadow: 0 0 20px rgba(34,197,94,0.2); }
+.card.highlight::before { background: #22c55e; }
+.card.medium { border-color: #eab308; }
+.card.medium::before { background: #eab308; }
+.card.low { border-color: #ef4444; opacity: 0.7; }
+.card.low::before { background: #ef4444; }
+
+.stage-num { font-size: 0.7rem; color: var(--text-secondary); font-weight: 600; margin-bottom: 0.4rem; text-transform: uppercase; }
+.stage-name { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
+.rec-badge { display: inline-block; font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-bottom: 0.75rem; }
+.rec-high { background: rgba(34,197,94,0.2); color: #22c55e; }
+.rec-medium { background: rgba(234,179,8,0.2); color: #eab308; }
+.rec-low { background: rgba(239,68,68,0.2); color: #ef4444; }
+
+.metrics { display: flex; flex-direction: column; gap: 0.5rem; }
+.metric { font-size: 0.75rem; }
+.metric-label { color: var(--text-secondary); margin-bottom: 2px; }
+.bar-bg { background: var(--border); border-radius: 4px; height: 6px; }
+.bar-fill { height: 6px; border-radius: 4px; }
+
+.desc { font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.75rem; line-height: 1.5; }
+
+/* 범례 */
+.legend-section { margin-top: 1.5rem; }
+.legend-title { font-size: 0.875rem; font-weight: 600; margin-bottom: 1rem; color: var(--text-secondary); }
+.legend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.legend-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; }
+.legend-item h4 { font-size: 0.8rem; font-weight: 700; margin-bottom: 0.25rem; }
+.legend-item p { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4; }
+.legend-item.green h4 { color: #22c55e; }
+.legend-item.yellow h4 { color: #eab308; }
+.legend-item.red h4 { color: #ef4444; }
+</style>
+</head>
+<body>
+<h1>밸류체인 기회 다이어그램</h1>
+<p class="subtitle">AAO 5단계 밸류체인 — 매력도·경쟁 강도·기술 난이도 분석 | 2026년 3월 기준</p>
+
+<div class="pipeline">
+
+  <!-- 1. 진단 -->
+  <div class="stage">
+    <div class="card highlight" onclick="toggleDetail(this)">
+      <div class="stage-num">1단계</div>
+      <div class="stage-name">진단 (Audit)</div>
+      <span class="rec-badge rec-high">✅ 진입 추천</span>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">매력도 ⭐⭐⭐⭐</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:80%;background:#22c55e;"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">경쟁 강도 (낮을수록 좋음)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:25%;background:#22c55e;"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">기술 난이도</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:30%;background:#22c55e;"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">바이브코딩 적합성 🔥</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:90%;background:#3b82f6;"></div></div>
+        </div>
+      </div>
+      <div class="desc">AI 가시성 측정·문제 진단. SMB 구간 공백. "무료 진단" 리드 마그넷 전략.</div>
+    </div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- 2. 구조화 -->
+  <div class="stage">
+    <div class="card highlight" onclick="toggleDetail(this)">
+      <div class="stage-num">2단계</div>
+      <div class="stage-name">구조화 (Structuring)</div>
+      <span class="rec-badge rec-high">✅✅ 최우선</span>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">매력도 ⭐⭐⭐⭐⭐</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:95%;background:#22c55e;"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">경쟁 강도 (낮을수록 좋음)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:15%;background:#22c55e;"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">기술 난이도</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:50%;background:#eab308;"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">바이브코딩 적합성 🔥</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:90%;background:#3b82f6;"></div></div>
+        </div>
+      </div>
+      <div class="desc">AI 친화적 상품 설명 자동 생성. Schema.org 자동화. 경쟁자 거의 없는 ecommerce 특화 공백.</div>
+    </div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- 3. 연동 -->
+  <div class="stage">
+    <div class="card low" onclick="toggleDetail(this)">
+      <div class="stage-num">3단계</div>
+      <div class="stage-name">연동 (Integration)</div>
+      <span class="rec-badge rec-low">❌ 비추천</span>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">매력도 ⭐⭐</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:35%;background:#ef4444;"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">경쟁 강도 (낮을수록 좋음)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:80%;background:#ef4444;"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">기술 난이도</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:80%;background:#ef4444;"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">바이브코딩 적합성</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:20%;background:#64748b;"></div></div>
+        </div>
+      </div>
+      <div class="desc">ACP/UCP 프로토콜 구현. Shopify가 2026.03 자동 처리 → 독립 플레이어 필요성 급감.</div>
+    </div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- 4. 모니터링 -->
+  <div class="stage">
+    <div class="card highlight" onclick="toggleDetail(this)">
+      <div class="stage-num">4단계</div>
+      <div class="stage-name">모니터링 (Monitoring)</div>
+      <span class="rec-badge rec-high">✅ 진입 추천</span>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">매력도 ⭐⭐⭐⭐</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:80%;background:#22c55e;"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">경쟁 강도 (낮을수록 좋음)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:30%;background:#22c55e;"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">기술 난이도</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:55%;background:#eab308;"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">바이브코딩 적합성</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:60%;background:#3b82f6;"></div></div>
+        </div>
+      </div>
+      <div class="desc">ChatGPT·Rufus 노출 추적. 데이터 누적이 장기 해자. SMB 구간 Profound $399 대비 공백.</div>
+    </div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- 5. 최적화 -->
+  <div class="stage">
+    <div class="card medium" onclick="toggleDetail(this)">
+      <div class="stage-num">5단계</div>
+      <div class="stage-name">최적화 (Optimization)</div>
+      <span class="rec-badge rec-medium">⚠️ 조건부</span>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">매력도 ⭐⭐⭐</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:55%;background:#eab308;"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">경쟁 강도 (낮을수록 좋음)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:20%;background:#22c55e;"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">기술 난이도</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:75%;background:#ef4444;"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">바이브코딩 적합성</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:30%;background:#64748b;"></div></div>
+        </div>
+      </div>
+      <div class="desc">AI 알고리즘 블랙박스로 효과 측정 어려움. 진단+구조화 기능에 붙여서 "제안" 형태로 포함 권장.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 추천 조합 -->
+<div class="legend-section">
+  <div class="legend-title">추천 MVP 조합: 1단계 + 2단계 + 4단계 통합 SaaS</div>
+  <div class="legend-grid">
+    <div class="legend-item green">
+      <h4>✅ 진단 + 구조화 (핵심)</h4>
+      <p>셀러의 Pain Point "모르겠다 → 개선된다" 완결 루프. 바이브코딩 6-8주 MVP. $79-149/월 Shopify 앱스토어.</p>
+    </div>
+    <div class="legend-item green">
+      <h4>✅ 모니터링 추가 (Stickiness)</h4>
+      <p>월 단위 리텐션 확보. "지난달보다 ChatGPT 노출 +23%" 같은 수치가 구독 유지 이유가 됨.</p>
+    </div>
+    <div class="legend-item red">
+      <h4>❌ 연동 단독 진입 금지</h4>
+      <p>Shopify 자동 처리로 가치 소멸. Shopify 외 플랫폼(WooCommerce) 틈새는 수요 먼저 검증 후 진행.</p>
+    </div>
+    <div class="legend-item yellow">
+      <h4>⚠️ 최적화는 Phase 2</h4>
+      <p>데이터가 쌓인 후(6개월+) 최적화 알고리즘 추가. 초기에는 "권고사항 제안" 수준으로 충분.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleDetail(card) {
+  // 클릭 시 하이라이트 토글 (시각적 피드백)
+  card.style.transform = 'scale(0.98)';
+  setTimeout(() => card.style.transform = '', 150);
+}
+</script>
+</body>
+</html>

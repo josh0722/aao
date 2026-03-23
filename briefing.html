@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AAO 시장 조사 — 공동창업자 브리핑</title>
+<style>
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface2: #263348;
+  --border: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --accent-blue: #3b82f6;
+  --accent-green: #22c55e;
+  --accent-red: #ef4444;
+  --accent-yellow: #eab308;
+  --accent-purple: #a855f7;
+  --sidebar-width: 210px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+#sidebar {
+  width: var(--sidebar-width);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  overflow-y: auto;
+  z-index: 100;
+  padding: 1.5rem 0;
+}
+
+.sidebar-header {
+  padding: 0 1.2rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.8rem;
+}
+
+.sidebar-header h1 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-green);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.sidebar-header p {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-top: 0.3rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1.2rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border-left: 3px solid transparent;
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.nav-item:hover { background: rgba(255,255,255,0.05); color: var(--text-primary); }
+
+.nav-item.active {
+  color: var(--accent-green);
+  border-left-color: var(--accent-green);
+  background: rgba(34, 197, 94, 0.08);
+  font-weight: 600;
+}
+
+.nav-num {
+  font-size: 0.65rem;
+  background: var(--border);
+  color: var(--text-secondary);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-weight: 700;
+  min-width: 18px;
+  text-align: center;
+}
+
+.nav-item.active .nav-num {
+  background: var(--accent-green);
+  color: #000;
+}
+
+.sidebar-footer {
+  padding: 1rem 1.2rem 0;
+  border-top: 1px solid var(--border);
+  margin-top: 0.8rem;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ===== MAIN ===== */
+#main {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  padding: 2rem 2.5rem;
+  max-width: 1100px;
+}
+
+.section {
+  margin-bottom: 5rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.section-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.section-title .badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  vertical-align: middle;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card-grid-4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* ===== VERDICT CARD ===== */
+.verdict-hero {
+  background: linear-gradient(135deg, #1e293b 0%, #0f2a1a 100%);
+  border: 2px solid var(--accent-green);
+  border-radius: 14px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.verdict-badge {
+  display: inline-block;
+  background: var(--accent-green);
+  color: #000;
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 0.5rem 1.8rem;
+  border-radius: 30px;
+  margin-bottom: 1rem;
+  letter-spacing: 0.03em;
+}
+
+.verdict-sub {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ===== 4-QUESTION CARDS ===== */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.3rem;
+  border-left: 4px solid var(--accent-blue);
+}
+
+.q-card.green { border-left-color: var(--accent-green); }
+.q-card.yellow { border-left-color: var(--accent-yellow); }
+.q-card.purple { border-left-color: var(--accent-purple); }
+
+.q-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.q-answer {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-bottom: 0.3rem;
+}
+
+.q-detail {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ===== STAT CALLOUT ===== */
+.stat-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.stat-callout {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.4rem;
+  flex: 1;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent-blue);
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+
+.stat-num.green { color: var(--accent-green); }
+.stat-num.yellow { color: var(--accent-yellow); }
+
+.stat-desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 0.4rem;
+}
+
+.stat-source {
+  font-size: 0.6rem;
+  color: var(--text-secondary);
+  background: var(--border);
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 3px;
+}
+
+/* ===== TABLES ===== */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+thead th {
+  background: var(--surface2);
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.65rem;
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody td {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+  color: var(--text-primary);
+  vertical-align: top;
+  line-height: 1.45;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: rgba(255,255,255,0.02); }
+
+.tag {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.tag-green { background: rgba(34,197,94,0.15); color: var(--accent-green); }
+.tag-yellow { background: rgba(234,179,8,0.15); color: var(--accent-yellow); }
+.tag-red { background: rgba(239,68,68,0.15); color: var(--accent-red); }
+.tag-blue { background: rgba(59,130,246,0.15); color: var(--accent-blue); }
+.tag-gray { background: rgba(100,116,139,0.2); color: var(--text-secondary); }
+.tag-purple { background: rgba(168,85,247,0.15); color: var(--accent-purple); }
+
+/* ===== DETAILS / SUMMARY ===== */
+details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 0.8rem;
+  overflow: hidden;
+}
+
+summary {
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  user-select: none;
+}
+
+summary:hover { color: var(--text-primary); background: rgba(255,255,255,0.03); }
+summary::before { content: '▶'; font-size: 0.6rem; transition: transform 0.2s; }
+details[open] summary::before { transform: rotate(90deg); }
+details[open] summary { color: var(--text-primary); border-bottom: 1px solid var(--border); }
+
+.details-body {
+  padding: 1rem 1.2rem;
+}
+
+/* ===== DISCUSSION PROMPT ===== */
+.discussion-prompt {
+  background: #1a2744;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-left: 4px solid var(--accent-blue);
+  border-radius: 8px;
+  padding: 0.9rem 1.2rem;
+  margin-top: 1.2rem;
+  font-size: 0.8rem;
+}
+
+.discussion-prompt .dp-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-blue);
+  margin-bottom: 0.4rem;
+}
+
+.discussion-prompt p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.discussion-prompt strong { color: var(--text-primary); }
+
+/* ===== IFRAME ===== */
+.iframe-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.iframe-wrap iframe {
+  width: 100%;
+  border: none;
+  display: block;
+}
+
+/* ===== SCENARIO CARDS ===== */
+.scenario-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.scenario-card:hover { border-color: var(--accent-blue); }
+.scenario-card.winner { border-color: var(--accent-green); background: linear-gradient(135deg, #1e293b, #0f2a1a); }
+.scenario-card.active { border-color: var(--accent-blue); }
+
+.scenario-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.scenario-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.scenario-card.winner .scenario-title { color: var(--accent-green); }
+
+.scenario-price {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.scenario-desc {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+
+.scenario-body {
+  display: none;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.scenario-card.active .scenario-body { display: block; }
+
+.scenario-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.meta-item label {
+  display: block;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-secondary);
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.meta-item p {
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.action-list {
+  list-style: none;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.action-list li::before { content: '→ '; color: var(--accent-green); font-weight: 700; }
+
+/* ===== PLATFORM CARDS ===== */
+.platform-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+}
+
+.platform-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  color: var(--text-primary);
+}
+
+.platform-status {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ===== RISK MATRIX ===== */
+.risk-row-high td:first-child { border-left: 3px solid var(--accent-red); }
+.risk-row-mid td:first-child { border-left: 3px solid var(--accent-yellow); }
+.risk-row-low td:first-child { border-left: 3px solid var(--accent-green); }
+
+/* ===== GO/NO-GO ===== */
+.gonogo {
+  background: linear-gradient(135deg, #0f2a1a, #1e293b);
+  border: 2px solid var(--accent-green);
+  border-radius: 12px;
+  padding: 1.8rem 2rem;
+  margin-bottom: 1rem;
+}
+
+.gonogo-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent-green);
+  margin-bottom: 1rem;
+}
+
+.gonogo-conditions {
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.gonogo-conditions strong { color: var(--text-primary); }
+
+.checklist {
+  list-style: none;
+  font-size: 0.82rem;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
+.checklist li::before { content: '✅ '; }
+.checklist li.risk::before { content: '❌ '; }
+.checklist li.warn::before { content: '⚠️ '; }
+
+/* ===== ACTION ITEMS ===== */
+.action-box {
+  background: var(--surface);
+  border: 1px solid var(--accent-blue);
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.action-box h3 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-blue);
+  margin-bottom: 0.8rem;
+}
+
+.action-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.action-step {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 0.9rem;
+}
+
+.action-step .step-num {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--accent-blue);
+  margin-bottom: 0.3rem;
+}
+
+.action-step p {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.action-step strong { color: var(--text-primary); }
+
+/* ===== INSIGHT BOX ===== */
+.insight-box {
+  background: rgba(59,130,246,0.08);
+  border: 1px solid rgba(59,130,246,0.3);
+  border-radius: 8px;
+  padding: 0.9rem 1.2rem;
+  margin-bottom: 1rem;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.insight-box.green {
+  background: rgba(34,197,94,0.08);
+  border-color: rgba(34,197,94,0.3);
+}
+
+.insight-box.yellow {
+  background: rgba(234,179,8,0.08);
+  border-color: rgba(234,179,8,0.3);
+}
+
+/* ===== MVP TIMELINE ===== */
+.mvp-timeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.mvp-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.8rem;
+}
+
+.mvp-week {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent-blue);
+  margin-bottom: 0.3rem;
+}
+
+.mvp-task {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* ===== PRICE MAP ===== */
+.price-map {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  background: var(--surface2);
+  border-radius: 6px;
+  padding: 1rem;
+  line-height: 1.8;
+}
+
+.price-map .highlight { color: var(--accent-green); font-weight: 700; }
+
+/* ===== MOAT TABLE ===== */
+.bar-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bar-bg {
+  width: 80px;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar-fill { height: 100%; border-radius: 3px; background: var(--accent-blue); }
+
+/* ===== KEYBOARD HINT ===== */
+#kb-hint {
+  position: fixed;
+  bottom: 1rem;
+  left: calc(var(--sidebar-width) + 1rem);
+  font-size: 0.6rem;
+  color: var(--border);
+  pointer-events: none;
+}
+
+kbd {
+  display: inline-block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0 4px;
+  font-family: inherit;
+  font-size: 0.6rem;
+  color: var(--text-secondary);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <h1>AAO 리서치</h1>
+    <p>2026-03-23 · 6개 리포트</p>
+  </div>
+  <div class="nav-item active" data-section="s0" onclick="scrollTo('s0')">
+    <span class="nav-num">★</span> 한눈에 보기
+  </div>
+  <div class="nav-item" data-section="s1" onclick="scrollTo('s1')">
+    <span class="nav-num">1</span> 시장 규모
+  </div>
+  <div class="nav-item" data-section="s2" onclick="scrollTo('s2')">
+    <span class="nav-num">2</span> 경쟁 환경
+  </div>
+  <div class="nav-item" data-section="s3" onclick="scrollTo('s3')">
+    <span class="nav-num">3</span> 기술 스택
+  </div>
+  <div class="nav-item" data-section="s4" onclick="scrollTo('s4')">
+    <span class="nav-num">4</span> 한국 시장
+  </div>
+  <div class="nav-item" data-section="s5" onclick="scrollTo('s5')">
+    <span class="nav-num">5</span> 밸류체인
+  </div>
+  <div class="nav-item" data-section="s6" onclick="scrollTo('s6')">
+    <span class="nav-num">6</span> 최종 판단
+  </div>
+  <div class="sidebar-footer">
+    <kbd>↑↓</kbd> 섹션 이동<br>
+    <kbd>1</kbd>~<kbd>6</kbd> 바로 이동<br>
+    클릭으로 시나리오 상세 보기
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+<!-- ===== 섹션 0: 한눈에 보기 ===== -->
+<section class="section" id="s0">
+  <div class="section-label">종합 결론</div>
+  <div class="section-title">한눈에 보기</div>
+
+  <div class="verdict-hero">
+    <div class="verdict-badge">✅ 조건부 진입 추천</div>
+    <p class="verdict-sub">
+      시나리오 A — <strong>Shopify AI 가시성 SaaS ($79-149/월)</strong>를 우선 추진.<br>
+      2주 내 Shopify 셀러 20명 인터뷰 → <strong>5명+ "낼 의향 있음"</strong> 확인 시 전면 진행.
+    </p>
+  </div>
+
+  <div class="card-grid-2">
+    <div class="q-card green">
+      <div class="q-label">① 타이밍</div>
+      <div class="q-answer">지금이 최적 — 2026 Q1 윈도우</div>
+      <div class="q-detail">Shopify Agentic Storefronts 3월 말 전체 활성화. AI 경유 매출 ~1.5-2%로 "진입 적기 구간 초입". 2027년이면 빅테크 번들이 채울 수 있음.</div>
+    </div>
+    <div class="q-card" style="border-left-color:var(--accent-green)">
+      <div class="q-label">② 경쟁 강도</div>
+      <div class="q-answer">SMB 구간 사실상 공백</div>
+      <div class="q-detail">엔터프라이즈(Azoma, Profound $399+)는 경쟁 시작. <strong>$50-200/월 Shopify SMB 특화 SaaS = 경쟁자 0</strong>. 에이전시가 SaaS보다 2배 많아 도구 공백 존재.</div>
+    </div>
+    <div class="q-card yellow">
+      <div class="q-label">③ 기술 난이도</div>
+      <div class="q-answer">바이브코딩 MVP 6-10주 가능</div>
+      <div class="q-detail">핵심 기능(AI 가시성 진단, 상품 설명 자동생성, Schema.org 검증)은 LLM API 활용으로 구현 가능. ACP/UCP 직접 구현은 Shopify가 자동 처리.</div>
+    </div>
+    <div class="q-card purple">
+      <div class="q-label">④ 시장 선택</div>
+      <div class="q-answer">글로벌(Shopify) 우선, 한국 모니터링</div>
+      <div class="q-detail">ChatGPT/Rufus/Perplexity 모두 영어권에서 이미 작동 중. 한국은 ChatGPT Shopping 미지원, 네이버 Agent N 출시 후 재평가.</div>
+    </div>
+  </div>
+
+  <div class="card" style="border-color: var(--accent-green);">
+    <div style="font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent-green); margin-bottom:0.8rem;">최우선 추천: 시나리오 A</div>
+    <div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap:1rem; align-items:start;">
+      <div>
+        <div style="font-size:0.95rem; font-weight:700; margin-bottom:0.4rem;">Shopify AI 가시성 SaaS</div>
+        <div style="font-size:0.78rem; color:var(--text-secondary); line-height:1.6;">Shopify SMB 셀러가 ChatGPT·Rufus·Perplexity에서 상품이 어떻게 노출되는지 진단하고 자동으로 최적화해주는 월정액 SaaS</div>
+      </div>
+      <div>
+        <div style="font-size:0.62rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--text-secondary); margin-bottom:0.3rem;">가격</div>
+        <div style="font-size:1.1rem; font-weight:800; color:var(--accent-green);">$79-149<span style="font-size:0.7rem; font-weight:400;">/월</span></div>
+        <div style="font-size:0.62rem; color:var(--text-secondary);">Shopify 앱스토어</div>
+      </div>
+      <div>
+        <div style="font-size:0.62rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--text-secondary); margin-bottom:0.3rem;">MVP 기간</div>
+        <div style="font-size:1.1rem; font-weight:800; color:var(--accent-yellow);">8-10주</div>
+        <div style="font-size:0.62rem; color:var(--text-secondary);">바이브코딩 기준</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 섹션 1: 시장 규모 ===== -->
+<section class="section" id="s1">
+  <div class="section-label">리포트 01</div>
+  <div class="section-title">시장 규모 & 성장률</div>
+
+  <div class="stat-row">
+    <div class="stat-callout">
+      <div class="stat-num">$3T-$5T</div>
+      <div class="stat-desc">2030년 글로벌 Agentic Commerce 예측 규모</div>
+      <span class="stat-source">🟢 McKinsey 2025.10</span>
+    </div>
+    <div class="stat-callout">
+      <div class="stat-num green">1.5~2%</div>
+      <div class="stat-desc">현재 AI 에이전트 경유 셀러 매출 비중 (ChatGPT 기준)</div>
+      <span class="stat-source">🟡 Search Engine Land</span>
+    </div>
+    <div class="stat-callout">
+      <div class="stat-num yellow">15×</div>
+      <div class="stat-desc">Shopify AI 주문 증가 (2025년 1월 이후)</div>
+      <span class="stat-source">🟢 Shopify 공식</span>
+    </div>
+  </div>
+
+  <details>
+    <summary>플랫폼별 상세 현황 (Rufus / ChatGPT / Perplexity / Google)</summary>
+    <div class="details-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>플랫폼</th><th>핵심 수치</th><th>의미</th><th>신뢰도</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Amazon Rufus</strong></td>
+              <td>$120억 매출 기여 (2025 annualized)<br>BF 세션 38%, 구매 기여 66%</td>
+              <td>현재 가장 큰 AI 쇼핑 채널. 셀러에게 이미 필수 과제.</td>
+              <td><span class="tag tag-yellow">🟡 Fortune</span></td>
+            </tr>
+            <tr>
+              <td><strong>ChatGPT Shopping</strong></td>
+              <td>일 5,300만 쿼리<br>전환율 +31% vs 유기 검색</td>
+              <td>절대 규모는 작지만 전환율 이미 검색 능가. OpenAI 4% 수수료.</td>
+              <td><span class="tag tag-yellow">🟡 Search Engine Land</span></td>
+            </tr>
+            <tr>
+              <td><strong>Perplexity</strong></td>
+              <td>5,000+ 가맹점 (PayPal 통해)<br>수수료 현재 0%</td>
+              <td>쇼핑 쿼리 런칭 후 5배 증가. 무료지만 매출 수치 미공개.</td>
+              <td><span class="tag tag-green">🟢 PayPal 공식</span></td>
+            </tr>
+            <tr>
+              <td><strong>Google AI Mode</strong></td>
+              <td>쇼핑 쿼리 커버 14%<br>인용 브랜드 클릭 +35%</td>
+              <td>4개월간 5.6배 증가. 현재 미국만. 수수료 0%.</td>
+              <td><span class="tag tag-yellow">🟡 ALM Corp</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>시장 규모 추정 테이블 (출처별 — 정의마다 80배 차이)</summary>
+    <div class="details-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>연도</th><th>규모</th><th>출처</th><th>신뢰도</th></tr></thead>
+          <tbody>
+            <tr><td>2025</td><td>$547M (Agentic Commerce 전용)</td><td>Sanbi.ai</td><td><span class="tag tag-red">🔴 미검증</span></td></tr>
+            <tr><td>2025</td><td>$8.65B (AI-enabled ecommerce 전체)</td><td>Precedence Research</td><td><span class="tag tag-yellow">🟡</span></td></tr>
+            <tr><td>2026</td><td>$60.43B (AI in Retail & Ecommerce)</td><td>Mordor Intelligence</td><td><span class="tag tag-yellow">🟡</span></td></tr>
+            <tr><td>2030</td><td><strong>$3T~$5T (글로벌)</strong></td><td>McKinsey</td><td><span class="tag tag-green">🟢 공식</span></td></tr>
+            <tr><td>2030</td><td>$190B~$385B (미국 10~20%)</td><td>Morgan Stanley</td><td><span class="tag tag-yellow">🟡</span></td></tr>
+            <tr><td>2030</td><td>$300B~$500B (미국 15~25%)</td><td>Bain</td><td><span class="tag tag-yellow">🟡</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="insight-box yellow">
+        ⚠️ "Agentic Commerce" 정의마다 수치 범위가 $547M~$60.43B으로 <strong>80배</strong> 차이. 논의 시 "우리가 타겟하는 시장 범위"를 먼저 합의해야 함.
+      </div>
+    </div>
+  </details>
+
+  <div class="iframe-wrap">
+    <iframe src="visuals/market-timeline.html" height="480" title="시장 진화 타임라인"></iframe>
+  </div>
+
+  <div class="discussion-prompt">
+    <div class="dp-label">💬 논의 포인트</div>
+    <p>수치 정의에 따라 시장 규모가 80배 다르다. <strong>McKinsey의 $3T-$5T는 AI 에이전트가 구매 결정 전체를 대리하는 시나리오</strong>, Sanbi.ai의 $547M은 순수 Agentic Commerce만 집계한 수치. 우리가 실제로 공략할 "Shopify SMB 셀러의 AAO 도구 시장"은 어떻게 정의할 것인가?</p>
+  </div>
+</section>
+
+<!-- ===== 섹션 2: 경쟁 환경 ===== -->
+<section class="section" id="s2">
+  <div class="section-label">리포트 02</div>
+  <div class="section-title">경쟁 환경 분석</div>
+
+  <div class="insight-box green">
+    🎯 <strong>핵심 발견: $50-200/월 Shopify SMB ecommerce 특화 SaaS = 공백.</strong> 에이전시가 SaaS보다 2배 많고, 가장 근접한 Profound는 $399+로 SMB엔 부적합.
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>회사</th><th>타겟</th><th>유형</th><th>가격</th><th>포지셔닝</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Azoma</strong></td>
+          <td><span class="tag tag-purple">엔터프라이즈</span></td>
+          <td><span class="tag tag-blue">SaaS</span></td>
+          <td>맞춤견적</td>
+          <td>ecommerce 특화 GEO (Amazon+ChatGPT)</td>
+        </tr>
+        <tr>
+          <td><strong>Profound</strong></td>
+          <td><span class="tag tag-purple">엔터프라이즈</span></td>
+          <td><span class="tag tag-blue">SaaS</span></td>
+          <td>$399+/월</td>
+          <td>AI 브랜드 visibility 모니터링</td>
+        </tr>
+        <tr>
+          <td><strong>Semrush</strong></td>
+          <td><span class="tag tag-yellow">SMB~Enterprise</span></td>
+          <td><span class="tag tag-blue">SaaS</span></td>
+          <td>$130-500/월</td>
+          <td>기존 SEO 도구에 AI 가시성 추가 (번들)</td>
+        </tr>
+        <tr>
+          <td><strong>Writesonic</strong></td>
+          <td><span class="tag tag-green">SMB</span></td>
+          <td><span class="tag tag-blue">SaaS</span></td>
+          <td>$20-499/월</td>
+          <td>AI 콘텐츠 생성 + GEO 분석 (ecommerce 비특화)</td>
+        </tr>
+        <tr>
+          <td><strong>First Page Sage</strong></td>
+          <td><span class="tag tag-purple">엔터프라이즈</span></td>
+          <td><span class="tag tag-gray">에이전시</span></td>
+          <td>리테이너</td>
+          <td>AEO 선도 에이전시 (2023년 최초)</td>
+        </tr>
+        <tr>
+          <td><strong>MaximusLabs</strong></td>
+          <td><span class="tag tag-purple">B2B SaaS</span></td>
+          <td><span class="tag tag-gray">에이전시</span></td>
+          <td>미발견</td>
+          <td>매출 집중 B2B AEO/GEO</td>
+        </tr>
+        <tr>
+          <td><strong>Gen-Optima</strong></td>
+          <td><span class="tag tag-yellow">SMB~Enterprise</span></td>
+          <td><span class="tag tag-gray">SaaS+에이전시</span></td>
+          <td>미발견</td>
+          <td>GEO 서비스 #1 (2024 설립)</td>
+        </tr>
+        <tr>
+          <td><strong>Passionfruit Labs</strong></td>
+          <td><span class="tag tag-green">SMB</span></td>
+          <td><span class="tag tag-blue">SaaS</span></td>
+          <td>미발견</td>
+          <td>ecommerce AI visibility 특화 — <strong>주목 경쟁자</strong></td>
+        </tr>
+        <tr>
+          <td><strong>1Digital Agency</strong></td>
+          <td><span class="tag tag-purple">엔터프라이즈</span></td>
+          <td><span class="tag tag-gray">에이전시</span></td>
+          <td>프로젝트</td>
+          <td>Magento/BigCommerce 전문 디지털 에이전시</td>
+        </tr>
+        <tr>
+          <td><strong>Magebit</strong></td>
+          <td><span class="tag tag-purple">엔터프라이즈</span></td>
+          <td><span class="tag tag-gray">개발 에이전시</span></td>
+          <td>프로젝트</td>
+          <td>ACP/UCP 구현 전문</td>
+        </tr>
+        <tr style="background:rgba(34,197,94,0.05)">
+          <td><strong>🎯 우리</strong></td>
+          <td><span class="tag tag-green">SMB</span></td>
+          <td><span class="tag tag-blue">SaaS</span></td>
+          <td><strong style="color:var(--accent-green)">$79-149/월</strong></td>
+          <td><strong style="color:var(--accent-green)">Shopify 특화 AAO — 공백 구간</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="iframe-wrap">
+    <iframe src="visuals/competitor-map.html" height="560" title="경쟁사 포지셔닝 맵"></iframe>
+  </div>
+
+  <details>
+    <summary>가격대 공백 맵 & 플랫폼별 지원 현황</summary>
+    <div class="details-body">
+      <div class="price-map">
+        $0-50/월&nbsp;&nbsp;&nbsp;: 공백 (자체 학습 필요)<br>
+        $50-200/월 : <span class="highlight">★ 공백 ★ — SMB ecommerce 특화 SaaS 없음</span><br>
+        $200-400/월: Semrush 상위 플랜<br>
+        $400+/월&nbsp;&nbsp;&nbsp;: Profound ($399), 기타 프리미엄<br>
+        맞춤견적&nbsp;&nbsp;&nbsp;: Azoma, 에이전시들
+      </div>
+      <div class="table-wrap" style="margin-top:0.8rem">
+        <table>
+          <thead><tr><th>플랫폼</th><th>지원 업체 수</th><th>특이사항</th></tr></thead>
+          <tbody>
+            <tr><td>Shopify</td><td>Azoma, Magebit</td><td><strong>Shopify 특화 SMB SaaS 도구 희소</strong></td></tr>
+            <tr><td>Amazon</td><td>Azoma</td><td>Rufus 특화 거의 Azoma 독점</td></tr>
+            <tr><td>WooCommerce</td><td>거의 없음</td><td><span class="tag tag-green">공백</span></td></tr>
+            <tr><td>Magento</td><td>1Digital, Magebit</td><td>에이전시 중심</td></tr>
+            <tr><td>카페24</td><td><strong>0</strong></td><td><span class="tag tag-green">한국 로컬 완전 공백</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <div class="discussion-prompt">
+    <div class="dp-label">💬 논의 포인트</div>
+    <p><strong>Passionfruit Labs</strong>가 SMB ecommerce 특화를 시도 중이나 가격과 기능이 미파악 상태. 진정한 잠재 경쟁자일 수 있음 — 추가 조사할 것인가? 또한 <strong>Semrush가 번들로 AI visibility를 제공하기 시작한 것이 우리 시장에 미칠 영향</strong>은 어느 정도로 볼 것인가?</p>
+  </div>
+</section>
+
+<!-- ===== 섹션 3: 기술 스택 ===== -->
+<section class="section" id="s3">
+  <div class="section-label">리포트 03</div>
+  <div class="section-title">기술 스택 & 프로토콜</div>
+
+  <div class="insight-box green">
+    🔧 <strong>핵심: Shopify Agentic Storefronts가 3월 말 자동 활성화 → ACP/UCP 직접 구현 불필요.</strong> MVP는 LLM API + Shopify API 활용으로 6-10주 내 가능.
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>프로토콜</th><th>주체</th><th>상태</th><th>난이도</th><th>AAO 관련성</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>ACP</strong></td>
+          <td>OpenAI + Stripe</td>
+          <td><span class="tag tag-yellow">Beta</span></td>
+          <td>보통</td>
+          <td>ChatGPT Instant Checkout 핵심. <strong>Shopify가 자동 처리</strong></td>
+        </tr>
+        <tr>
+          <td><strong>UCP</strong></td>
+          <td>Google + Shopify</td>
+          <td><span class="tag tag-green">Production</span></td>
+          <td>보통~어려움</td>
+          <td>Google AI Mode 인앱 결제 핵심. Walmart, Target 등 20개+ 참여</td>
+        </tr>
+        <tr>
+          <td><strong>Shopify Agentic Storefronts</strong></td>
+          <td>Shopify</td>
+          <td><span class="tag tag-green">2026.03 말 전체 활성화</span></td>
+          <td><strong style="color:var(--accent-green)">쉬움 (자동)</strong></td>
+          <td>Shopify 셀러는 ACP/UCP 직접 구현 없이 자동 참여. <strong>최적화만 별도 필요</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Schema.org</strong></td>
+          <td>Google/MS/Yahoo</td>
+          <td><span class="tag tag-green">Production</span></td>
+          <td>쉬움</td>
+          <td>AI 에이전트가 상품 파싱하는 기반. Product/Offer/Review 스키마 핵심</td>
+        </tr>
+        <tr>
+          <td><strong>MCP</strong></td>
+          <td>Anthropic</td>
+          <td><span class="tag tag-green">Production</span></td>
+          <td>보통</td>
+          <td>ACP 구현 옵션 중 하나. 셀러 MCP 서버 → 여러 AI와 통신</td>
+        </tr>
+        <tr>
+          <td><strong>llms.txt</strong></td>
+          <td>개인 제안</td>
+          <td><span class="tag tag-gray">비공식 초안</span></td>
+          <td>쉬움</td>
+          <td>효과 미입증 (seranking.com 연구). Schema.org가 더 중요</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-bottom:0.5rem; font-size:0.75rem; color:var(--text-secondary); font-weight:600;">MVP 개발 타임라인 (바이브코딩 기준)</div>
+  <div class="mvp-timeline">
+    <div class="mvp-block">
+      <div class="mvp-week">Week 1-2</div>
+      <div class="mvp-task">Shopify 앱 기본 구조<br>(OAuth, Admin API)</div>
+    </div>
+    <div class="mvp-block">
+      <div class="mvp-week">Week 3-4</div>
+      <div class="mvp-task">AI 진단 기능<br>(ChatGPT/Perplexity 쿼리 → 응답 파싱)</div>
+    </div>
+    <div class="mvp-block">
+      <div class="mvp-week">Week 5-6</div>
+      <div class="mvp-task">AI 친화적 상품 설명<br>자동 생성 (Claude API)</div>
+    </div>
+    <div class="mvp-block">
+      <div class="mvp-week">Week 7-8</div>
+      <div class="mvp-task">Schema.org 마크업<br>자동 생성·검증</div>
+    </div>
+    <div class="mvp-block">
+      <div class="mvp-week">Week 9-10</div>
+      <div class="mvp-task">대시보드 & 리포트<br>(React + Recharts)</div>
+    </div>
+  </div>
+
+  <details>
+    <summary>기술적 해자(moat) 가능성 분석</summary>
+    <div class="details-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>영역</th><th>해자 가능성</th><th>이유</th></tr></thead>
+          <tbody>
+            <tr><td>프로토콜 구현</td><td><span class="tag tag-red">낮음</span></td><td>오픈소스, 누구나 구현 가능</td></tr>
+            <tr><td>데이터 품질 최적화 알고리즘</td><td><span class="tag tag-yellow">중간</span></td><td>AI 알고리즘 블랙박스 → 경험적 know-how 축적 가능</td></tr>
+            <tr><td>다중 플랫폼 통합</td><td><span class="tag tag-yellow">중간</span></td><td>통합 복잡도 자체가 진입 장벽</td></tr>
+            <tr><td>실시간 AI 인용 모니터링</td><td><span class="tag tag-green">높음</span></td><td>데이터 수집 인프라 구축에 시간·비용 필요</td></tr>
+            <tr><td>셀러별 최적화 데이터 누적</td><td><span class="tag tag-green">높음</span></td><td>네트워크 효과 가능 — <strong>장기 핵심 해자</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <div class="discussion-prompt">
+    <div class="dp-label">💬 논의 포인트</div>
+    <p><strong>AI 알고리즘이 블랙박스</strong>이므로 최적화 효과를 인과관계로 보장할 수 없음. "보장" 대신 <strong>"상관관계 기반 최적화 제안"</strong>으로 포지셔닝해야 함. 또한 ACP vs UCP 표준 경쟁이 아직 진행 중 — 어느 쪽이 주류가 될지 모르는 상황에서 어떻게 양쪽을 커버할 것인가?</p>
+  </div>
+</section>
+
+<!-- ===== 섹션 4: 한국 시장 ===== -->
+<section class="section" id="s4">
+  <div class="section-label">리포트 04</div>
+  <div class="section-title">한국 시장 특수성</div>
+
+  <div class="insight-box">
+    🇰🇷 <strong>결론: 글로벌(Shopify 영어권) 우선, 한국은 2nd Phase.</strong> 글로벌 AI 쇼핑 에이전트 한국 미지원 + 네이버·카카오 자체 에이전트 구축 중.
+  </div>
+
+  <div style="margin-bottom:0.5rem; font-size:0.75rem; color:var(--text-secondary); font-weight:600;">한국 플랫폼 AI 에이전트 현황</div>
+  <div class="card-grid-2">
+    <div class="platform-card" style="border-left:3px solid var(--accent-blue)">
+      <div class="platform-name">네이버 쇼핑 — Agent N</div>
+      <div class="platform-status">2026 Q1 쇼핑 에이전트 배포. GPU 1조 원 투자. 예산·선호·리뷰 분석해 탐색~구매 안내. AI Tab 상반기 추가 예정.</div>
+    </div>
+    <div class="platform-card" style="border-left:3px solid var(--accent-yellow)">
+      <div class="platform-name">카카오 — Kanana</div>
+      <div class="platform-status">2026 Q1 iOS+Android 정식 출시. 카톡 대화 문맥으로 선제적 선물·쇼핑 추천. 테스터 80%+ 앱 다운로드.</div>
+    </div>
+    <div class="platform-card" style="border-left:3px solid var(--border)">
+      <div class="platform-name">쿠팡</div>
+      <div class="platform-status">독립 AI 에이전트 미발표. 추천 알고리즘 내재화 수준. Amazon 모델 유사 — Rufus 같은 어시스턴트 출시 가능성 미확인.</div>
+    </div>
+    <div class="platform-card" style="border-left:3px solid var(--border)">
+      <div class="platform-name">카페24</div>
+      <div class="platform-status">스토어 200만 개. Gentoo AI 쇼핑 어시스턴트 파트너십 (2024.11). 일부 셀러는 글로벌 판매 위해 Shopify로 이전 중.</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>플랫폼</th><th>한국 지원 수준</th><th>특이사항</th></tr></thead>
+      <tbody>
+        <tr><td>ChatGPT Shopping</td><td><span class="tag tag-red">제한적 (미국 우선)</span></td><td>Instant Checkout 한국 미지원</td></tr>
+        <tr><td>Google AI Mode</td><td><span class="tag tag-red">미국 한정</span></td><td>한국 출시 일정 미발표</td></tr>
+        <tr><td>Perplexity Shopping</td><td><span class="tag tag-yellow">제한적 (영어권 우선)</span></td><td>한국어 쿼리 지원 미확인</td></tr>
+        <tr><td>Amazon Rufus</td><td><span class="tag tag-red">한국 미지원</span></td><td>Amazon.co.kr 별도 서비스 없음</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details>
+    <summary>한국 내 AEO/GEO/AAO 서비스 현황 (3개사)</summary>
+    <div class="details-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>업체</th><th>서비스</th><th>특징</th><th>상태</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>블루닷에이아이</strong></td>
+              <td>블루닷 인텔리전스</td>
+              <td>한국 최초 AI 검색 최적화 플랫폼. <strong>ecommerce 특화 아님</strong> (브랜드/콘텐츠 중심)</td>
+              <td><span class="tag tag-yellow">2025.04 베타</span></td>
+            </tr>
+            <tr>
+              <td><strong>리드젠랩</strong></td>
+              <td>AEO 에이전시</td>
+              <td>Google AI Overview 노출 전문. ecommerce 특화 아님.</td>
+              <td><span class="tag tag-green">운영 중</span></td>
+            </tr>
+            <tr>
+              <td><strong>ChainShift</strong></td>
+              <td>GEO 최적화 에이전시</td>
+              <td>ChatGPT, Perplexity, Google AI Overview 최적화. ecommerce 특화 아님.</td>
+              <td><span class="tag tag-green">운영 중</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="insight-box" style="margin-top:0.8rem">
+        💡 3개사 모두 <strong>ecommerce 상품 최적화 특화 아님</strong>. 이커머스 셀러 대상 AAO 서비스 = 한국 내 사실상 0.
+      </div>
+    </div>
+  </details>
+
+  <div class="discussion-prompt">
+    <div class="dp-label">💬 논의 포인트</div>
+    <p>한국 AAO 경쟁자가 0인 것은 <strong>기회일까, 수요 부재일까?</strong> K-뷰티·K-패션 브랜드 중 글로벌 Shopify 스토어를 운영하는 곳을 타겟으로 한 시나리오 C(에이전시+SaaS 하이브리드)로 수요를 먼저 테스트하는 방법도 있음. 네이버 Agent N 정식 출시 이후 셀러 반응을 보고 한국 진입 시기 결정하는 것이 리스크 낮음.</p>
+  </div>
+</section>
+
+<!-- ===== 섹션 5: 밸류체인 ===== -->
+<section class="section" id="s5">
+  <div class="section-label">리포트 05</div>
+  <div class="section-title">밸류체인 & 기회 분석</div>
+
+  <div class="iframe-wrap">
+    <iframe src="visuals/value-chain.html" height="580" title="밸류체인 기회 다이어그램"></iframe>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>단계</th><th>매력도</th><th>경쟁 강도</th><th>기술 난이도</th><th>바이브코딩</th><th>추천</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>① 진단 (Audit)</strong></td>
+          <td>⭐⭐⭐⭐ 4/5</td>
+          <td><span class="tag tag-green">낮음</span></td>
+          <td><span class="tag tag-green">낮음</span></td>
+          <td><span class="tag tag-green">높음</span></td>
+          <td><span class="tag tag-green">✅ 진입 추천</span></td>
+        </tr>
+        <tr style="background:rgba(34,197,94,0.04)">
+          <td><strong>② 구조화 (Structuring)</strong></td>
+          <td>⭐⭐⭐⭐⭐ 5/5</td>
+          <td><span class="tag tag-green">매우 낮음</span></td>
+          <td><span class="tag tag-yellow">중간</span></td>
+          <td><span class="tag tag-green">높음</span></td>
+          <td><span class="tag tag-green">✅✅ 최우선</span></td>
+        </tr>
+        <tr>
+          <td><strong>③ 연동 (Integration)</strong></td>
+          <td>⭐⭐ 2/5</td>
+          <td><span class="tag tag-yellow">중간 (Shopify 장악)</span></td>
+          <td><span class="tag tag-red">높음</span></td>
+          <td><span class="tag tag-red">낮음</span></td>
+          <td><span class="tag tag-red">❌ 비추천</span></td>
+        </tr>
+        <tr>
+          <td><strong>④ 모니터링 (Monitoring)</strong></td>
+          <td>⭐⭐⭐⭐ 4/5</td>
+          <td><span class="tag tag-green">낮음</span></td>
+          <td><span class="tag tag-yellow">중간</span></td>
+          <td><span class="tag tag-yellow">중간</span></td>
+          <td><span class="tag tag-green">✅ 진입 추천</span></td>
+        </tr>
+        <tr>
+          <td><strong>⑤ 최적화 (Optimization)</strong></td>
+          <td>⭐⭐⭐ 3/5</td>
+          <td><span class="tag tag-green">낮음</span></td>
+          <td><span class="tag tag-red">높음</span></td>
+          <td><span class="tag tag-red">낮음</span></td>
+          <td><span class="tag tag-yellow">⚠️ 조건부</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="border-color:var(--accent-green)">
+    <div style="font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent-green); margin-bottom:0.8rem;">추천 조합: 진단 + 구조화 + 모니터링 통합 SaaS</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+      <div>
+        <div style="font-size:0.78rem; color:var(--text-secondary); line-height:1.8;">
+          <strong style="color:var(--text-primary)">Pain Point 해결 루프:</strong><br>
+          "내 상품이 ChatGPT에 나오는지 모름" → <em>진단</em><br>
+          "어떻게 개선하는지 모름" → <em>구조화</em><br>
+          "개선 효과를 모름" → <em>모니터링</em>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:0.78rem; color:var(--text-secondary); line-height:1.8;">
+          <strong style="color:var(--text-primary)">타겟 & 가격:</strong><br>
+          Shopify SMB 셀러 (월매출 $10K-$500K)<br>
+          <strong style="color:var(--accent-green)">$79-149/월</strong> (Profound $399 대비 1/3 가격)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="discussion-prompt">
+    <div class="dp-label">💬 논의 포인트</div>
+    <p>밸류체인 5단계 중 <strong>연동(Integration) 단계를 스킵하는 것</strong>이 맞는가? Shopify 셀러는 자동 처리되지만, WooCommerce나 Cafe24 사용자는 연동이 여전히 Pain Point임. 초기에는 Shopify만 집중하고, 추후 다른 플랫폼으로 확장 시 연동 기능을 추가하는 로드맵이 현실적인가?</p>
+  </div>
+</section>
+
+<!-- ===== 섹션 6: 최종 판단 ===== -->
+<section class="section" id="s6">
+  <div class="section-label">리포트 06</div>
+  <div class="section-title">최종 판단 & 추천</div>
+
+  <div class="iframe-wrap">
+    <iframe src="visuals/decision-matrix.html" height="680" title="최종 의사결정 매트릭스"></iframe>
+  </div>
+
+  <div style="margin-bottom:0.5rem; font-size:0.75rem; color:var(--text-secondary); font-weight:600;">추천 시나리오 3개 (클릭하여 상세 보기)</div>
+
+  <!-- 시나리오 A -->
+  <div class="scenario-card winner active" onclick="toggleScenario(this)">
+    <div class="scenario-header">
+      <div class="scenario-title">⭐ 시나리오 A — Shopify AI 가시성 SaaS</div>
+      <div class="scenario-price">$79-149/월 · 최우선 추천</div>
+    </div>
+    <div class="scenario-desc">Shopify SMB 셀러가 ChatGPT·Rufus·Perplexity에서 상품 노출을 진단하고 자동으로 최적화해주는 월정액 SaaS</div>
+    <div class="scenario-body">
+      <div class="scenario-meta">
+        <div class="meta-item">
+          <label>타겟 고객</label>
+          <p>Shopify SMB (월매출 $10K-$500K)</p>
+        </div>
+        <div class="meta-item">
+          <label>MVP 범위</label>
+          <p>AI 가시성 진단 대시보드 + AI 친화적 상품 설명 자동생성 + Schema.org 검증</p>
+        </div>
+        <div class="meta-item">
+          <label>장점</label>
+          <p>명확한 공백 구간, Shopify 앱스토어 유통, 수요 현실화</p>
+        </div>
+        <div class="meta-item">
+          <label>리스크</label>
+          <p>Shopify 자체 도구 강화 시 경쟁 심화, 알고리즘 블랙박스</p>
+        </div>
+      </div>
+      <div style="font-size:0.72rem; color:var(--text-secondary); font-weight:700; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:0.5rem;">첫 30일 액션 플랜</div>
+      <ul class="action-list">
+        <li>Week 1: Shopify 셀러 20명 인터뷰 ("ChatGPT에서 내 상품 찾아봤나?")</li>
+        <li>Week 2: 바이브코딩으로 MVP 진단 기능 프로토타입</li>
+        <li>Week 3-4: 베타 사용자 10명 모집 → 무료 진단 제공</li>
+        <li>Week 5-6: 피드백 기반 개선 + Shopify 앱스토어 제출 준비</li>
+        <li>Week 7-8: 유료 전환 테스트 ($79/월)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 시나리오 B -->
+  <div class="scenario-card" onclick="toggleScenario(this)">
+    <div class="scenario-header">
+      <div class="scenario-title">시나리오 B — Amazon Rufus 특화 SaaS</div>
+      <div class="scenario-price">$99-199/월</div>
+    </div>
+    <div class="scenario-desc">Amazon 셀러가 Rufus에서 경쟁 상품 대비 더 자주 추천받도록 상품 데이터 분석 및 개선 제안</div>
+    <div class="scenario-body">
+      <div class="scenario-meta">
+        <div class="meta-item">
+          <label>타겟 고객</label>
+          <p>Amazon 셀러 (FBA 포함), Rufus 도입 후 판매 변화 체감 중인 셀러</p>
+        </div>
+        <div class="meta-item">
+          <label>MVP 범위</label>
+          <p>Rufus 노출 모니터링 + 상품 타이틀·설명 최적화 권고 + 경쟁사 비교</p>
+        </div>
+        <div class="meta-item">
+          <label>장점</label>
+          <p>Rufus $120억 매출 기여 — 셀러 Pain Point 명확</p>
+        </div>
+        <div class="meta-item">
+          <label>리스크</label>
+          <p>Amazon API 제약 큼 (Rufus 전용 API 없음), Azoma가 엔터프라이즈 선점 중</p>
+        </div>
+      </div>
+      <div style="font-size:0.72rem; color:var(--text-secondary); font-weight:700; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:0.5rem;">첫 30일 액션 플랜</div>
+      <ul class="action-list">
+        <li>Week 1-2: Amazon 셀러 20명 인터뷰, Azoma 가격 확인</li>
+        <li>Week 2-3: Rufus 모니터링 방법론 실험 (Product listing + Rufus 쿼리)</li>
+        <li>Week 3-4: MVP 프로토타입 (10개 ASIN 모니터링)</li>
+        <li>Week 5-6: Amazon 셀러 커뮤니티 (SellerCentral 포럼) 베타 모집</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 시나리오 C -->
+  <div class="scenario-card" onclick="toggleScenario(this)">
+    <div class="scenario-header">
+      <div class="scenario-title">시나리오 C — K-Commerce 글로벌 에이전시+SaaS</div>
+      <div class="scenario-price">에이전시 $3K-5K/월 리테이너</div>
+    </div>
+    <div class="scenario-desc">해외 Shopify 스토어를 운영하는 K-뷰티·K-패션 브랜드의 ChatGPT·Perplexity 노출 최적화</div>
+    <div class="scenario-body">
+      <div class="scenario-meta">
+        <div class="meta-item">
+          <label>타겟 고객</label>
+          <p>글로벌 Shopify 스토어 운영 중인 한국 브랜드 (K-뷰티, K-패션)</p>
+        </div>
+        <div class="meta-item">
+          <label>MVP 범위</label>
+          <p>에이전시: 영문 AI 친화적 상품 설명 재작성; SaaS: 노출 모니터링 대시보드</p>
+        </div>
+        <div class="meta-item">
+          <label>장점</label>
+          <p>한국어 커뮤니케이션 강점, K-브랜드 네트워크 활용, 즉시 에이전시 시작 가능</p>
+        </div>
+        <div class="meta-item">
+          <label>리스크</label>
+          <p>수요 규모 작음, 에이전시 모델로 스케일업 어려움</p>
+        </div>
+      </div>
+      <div style="font-size:0.72rem; color:var(--text-secondary); font-weight:700; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:0.5rem;">첫 30일 액션 플랜</div>
+      <ul class="action-list">
+        <li>Week 1: Shopify 사용 K-뷰티/K-패션 브랜드 10곳 리스트업</li>
+        <li>Week 2: "ChatGPT에서 귀사 상품 노출" 무료 진단 콜드 아웃리치</li>
+        <li>Week 3-4: 2-3개 고객사 확보 → 에이전시 서비스 시작</li>
+        <li>Week 5-8: 에이전시 수행하며 SaaS MVP 개발 병행</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 리스크 매트릭스 -->
+  <details style="margin-top:1rem">
+    <summary>리스크 매트릭스 (5개 핵심 리스크)</summary>
+    <div class="details-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>리스크</th><th>발생 가능성</th><th>영향도</th><th>대응 방법</th></tr></thead>
+          <tbody>
+            <tr class="risk-row-mid">
+              <td><strong>Shopify 자체 AI 최적화 도구 번들</strong></td>
+              <td><span class="tag tag-yellow">중간</span></td>
+              <td><span class="tag tag-red">높음</span></td>
+              <td>출시 전 선점; Shopify가 커버 못하는 Amazon Rufus 영역 강화</td>
+            </tr>
+            <tr class="risk-row-high">
+              <td><strong>AI 알고리즘 블랙박스</strong></td>
+              <td><span class="tag tag-red">높음</span></td>
+              <td><span class="tag tag-yellow">중간</span></td>
+              <td>경험적 데이터 누적; "보장" 아닌 "상관관계 기반" 포지셔닝</td>
+            </tr>
+            <tr class="risk-row-mid">
+              <td><strong>수요 과대평가</strong></td>
+              <td><span class="tag tag-yellow">중간</span></td>
+              <td><span class="tag tag-red">높음</span></td>
+              <td>인터뷰 20명 → 유료 전환 5명 기준 go/no-go 결정</td>
+            </tr>
+            <tr class="risk-row-high">
+              <td><strong>ACP vs UCP 표준 경쟁</strong></td>
+              <td><span class="tag tag-red">높음</span></td>
+              <td><span class="tag tag-yellow">중간</span></td>
+              <td>두 표준 모두 지원; Shopify 통해 간접 처리</td>
+            </tr>
+            <tr class="risk-row-mid">
+              <td><strong>빅테크 직접 경쟁</strong></td>
+              <td><span class="tag tag-yellow">중간</span></td>
+              <td><span class="tag tag-red">높음</span></td>
+              <td>빠른 실행으로 시장 선점; SMB 특화 집중</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <!-- Go/No-Go -->
+  <div class="gonogo" style="margin-top:1.5rem">
+    <div class="gonogo-title">✅ 조건부 진입 추천</div>
+    <div class="gonogo-conditions">
+      <ul class="checklist">
+        <li>시나리오 A(Shopify AI 가시성 SaaS)를 우선 추진</li>
+        <li>첫 2주 내 Shopify 셀러 20명 인터뷰로 수요 검증 완료</li>
+        <li>인터뷰 중 5명 이상이 "$79-149/월 낼 의향 있다"고 답할 경우 전면 진행</li>
+      </ul>
+      <div style="margin-top:1rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.1)">
+        <ul class="checklist">
+          <li>타이밍: Shopify 3월 활성화, AI 쇼핑 수요 현실화 — 지금이 최적</li>
+          <li>경쟁: SMB 구간 공백 확인</li>
+          <li>기술: 바이브코딩 MVP 가능</li>
+          <li>시장: 수요 신호 명확 (Rufus 38%, ChatGPT +15x)</li>
+        </ul>
+        <ul class="checklist" style="margin-top:0.8rem">
+          <li class="risk">ACP/UCP 직접 구현 시작 금지 (Shopify 자동 처리 활용)</li>
+          <li class="risk">한국 플랫폼 특화 개발 즉시 시작 금지 (수요 미검증)</li>
+          <li class="warn">Shopify의 자체 도구 강화 모니터링 지속 필요</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 즉시 실행 액션 -->
+  <div class="action-box">
+    <h3>합의 후 즉시 실행할 3가지</h3>
+    <div class="action-steps">
+      <div class="action-step">
+        <div class="step-num">1</div>
+        <p><strong>Week 1</strong><br>Shopify 셀러 20명 인터뷰 리스트 작성<br><span style="color:var(--accent-green)">"ChatGPT에서 내 상품 찾아봤나?"</span></p>
+      </div>
+      <div class="action-step">
+        <div class="step-num">2</div>
+        <p><strong>Week 2</strong><br>바이브코딩 MVP 프로토타입 시작<br><span style="color:var(--accent-blue)">진단 기능부터 (AI 가시성 스코어)</span></p>
+      </div>
+      <div class="action-step">
+        <div class="step-num">3</div>
+        <p><strong>Week 3-4</strong><br>베타 사용자 10명 모집<br><span style="color:var(--accent-yellow)">무료 진단 제공 → 유료 전환 테스트</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="kb-hint">
+  <kbd>↑</kbd><kbd>↓</kbd> 섹션 이동 &nbsp; <kbd>1</kbd>~<kbd>6</kbd> 바로 이동
+</div>
+
+<script>
+const sections = ['s0','s1','s2','s3','s4','s5','s6'];
+let currentIdx = 0;
+
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function setActive(id) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const nav = document.querySelector(`[data-section="${id}"]`);
+  if (nav) nav.classList.add('active');
+  currentIdx = sections.indexOf(id);
+}
+
+// IntersectionObserver for auto-highlight
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) setActive(entry.target.id);
+  });
+}, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+
+sections.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) observer.observe(el);
+});
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+  if (e.key === 'ArrowDown' || e.key === 'j') {
+    e.preventDefault();
+    const next = Math.min(currentIdx + 1, sections.length - 1);
+    scrollTo(sections[next]);
+  } else if (e.key === 'ArrowUp' || e.key === 'k') {
+    e.preventDefault();
+    const prev = Math.max(currentIdx - 1, 0);
+    scrollTo(sections[prev]);
+  } else if (e.key >= '1' && e.key <= '6') {
+    scrollTo(sections[parseInt(e.key)]);
+  } else if (e.key === '0') {
+    scrollTo('s0');
+  } else if (e.key === 'Escape') {
+    document.querySelectorAll('details[open]').forEach(d => d.removeAttribute('open'));
+  }
+});
+
+// Scenario card toggle
+function toggleScenario(card) {
+  const isActive = card.classList.contains('active');
+  document.querySelectorAll('.scenario-card').forEach(c => c.classList.remove('active'));
+  if (!isActive) card.classList.add('active');
+}
+</script>
+</body>
+</html>

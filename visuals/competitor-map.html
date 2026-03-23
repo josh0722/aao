@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>경쟁사 포지셔닝 맵 — AAO 리서치</title>
+<style>
+:root {
+  --bg: #0f172a; --surface: #1e293b; --border: #334155;
+  --text-primary: #f1f5f9; --text-secondary: #94a3b8;
+  --accent-blue: #3b82f6; --accent-green: #22c55e;
+  --accent-red: #ef4444; --accent-yellow: #eab308; --accent-purple: #a855f7;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text-primary); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; padding: 2rem; min-height: 100vh; }
+h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+.subtitle { color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 2rem; }
+.chart-container { position: relative; width: 100%; max-width: 900px; margin: 0 auto; }
+.matrix { position: relative; width: 100%; padding-bottom: 100%; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); }
+.matrix-inner { position: absolute; inset: 0; }
+/* 축선 */
+.axis-h { position: absolute; left: 5%; right: 5%; top: 50%; height: 1px; background: var(--border); }
+.axis-v { position: absolute; top: 5%; bottom: 5%; left: 50%; width: 1px; background: var(--border); }
+/* 사분면 레이블 */
+.quad-label { position: absolute; font-size: 0.7rem; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+/* 기회 영역 강조 */
+.opportunity { position: absolute; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; text-align: center; pointer-events: none; }
+/* 경쟁사 점 */
+.competitor { position: absolute; transform: translate(-50%, -50%); cursor: pointer; }
+.dot { border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 700; color: white; transition: transform 0.2s; }
+.dot:hover { transform: scale(1.3); }
+.label { position: absolute; font-size: 0.65rem; white-space: nowrap; color: var(--text-primary); background: rgba(15,23,42,0.85); padding: 2px 5px; border-radius: 4px; pointer-events: none; }
+/* 툴팁 */
+.tooltip { display: none; position: fixed; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; max-width: 260px; z-index: 100; font-size: 0.8rem; line-height: 1.5; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+.tooltip.show { display: block; }
+.tooltip h3 { color: var(--accent-blue); margin-bottom: 0.4rem; font-size: 0.9rem; }
+.tooltip .tag { display: inline-block; background: var(--border); border-radius: 4px; padding: 1px 6px; font-size: 0.7rem; margin: 2px; color: var(--text-secondary); }
+/* 축 레이블 */
+.x-left, .x-right, .y-top, .y-bottom { position: absolute; font-size: 0.75rem; color: var(--text-secondary); font-weight: 600; }
+.x-left { left: 2%; top: 50%; transform: translateY(-50%); }
+.x-right { right: 2%; top: 50%; transform: translateY(-50%); }
+.y-top { top: 2%; left: 50%; transform: translateX(-50%); }
+.y-bottom { bottom: 2%; left: 50%; transform: translateX(-50%); }
+/* 범례 */
+.legend { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.5rem; justify-content: center; }
+.legend-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--text-secondary); }
+.legend-dot { width: 12px; height: 12px; border-radius: 50%; }
+</style>
+</head>
+<body>
+<h1>경쟁사 포지셔닝 맵</h1>
+<p class="subtitle">AAO / AEO / GEO 시장 — 2026년 3월 기준 | X축: 타겟 고객 규모, Y축: 서비스 범위</p>
+
+<div class="chart-container">
+  <div class="matrix" id="matrix">
+    <div class="matrix-inner">
+      <div class="axis-h"></div>
+      <div class="axis-v"></div>
+
+      <!-- 기회 영역 강조 (SMB + 도구 구간) -->
+      <div class="opportunity" style="left:5%;top:50%;width:44%;height:44%;background:rgba(34,197,94,0.07);border:2px dashed rgba(34,197,94,0.4);">
+        <span style="color:rgba(34,197,94,0.7);font-size:0.8rem;padding:8px;text-align:center;">★ 기회 영역<br>SMB + SaaS 도구<br>경쟁자 없음</span>
+      </div>
+
+      <!-- 축 레이블 -->
+      <div class="x-left">SMB</div>
+      <div class="x-right">엔터프라이즈</div>
+      <div class="y-top">풀서비스 에이전시</div>
+      <div class="y-bottom">SaaS 도구</div>
+
+      <!-- 사분면 레이블 -->
+      <div class="quad-label" style="left:8%;top:8%;">SMB + 에이전시</div>
+      <div class="quad-label" style="right:8%;top:8%;text-align:right;">엔터프라이즈 + 에이전시</div>
+      <div class="quad-label" style="left:8%;bottom:8%;">SMB + 도구 ← 기회</div>
+      <div class="quad-label" style="right:8%;bottom:8%;text-align:right;">엔터프라이즈 + 도구</div>
+
+      <!-- 경쟁사들 -->
+      <!-- Azoma: 엔터프라이즈, SaaS 도구 -->
+      <div class="competitor" style="left:82%;top:65%;" onclick="showTip(event,'azoma')">
+        <div class="dot" style="width:44px;height:44px;background:#3b82f6;">AZ</div>
+        <div class="label" style="top:-22px;left:50%;transform:translateX(-50%);">Azoma</div>
+      </div>
+
+      <!-- Profound: 엔터프라이즈, SaaS 도구 -->
+      <div class="competitor" style="left:75%;top:72%;" onclick="showTip(event,'profound')">
+        <div class="dot" style="width:38px;height:38px;background:#a855f7;">PR</div>
+        <div class="label" style="top:-22px;left:50%;transform:translateX(-50%);">Profound</div>
+      </div>
+
+      <!-- Semrush: 중간, SaaS 도구 -->
+      <div class="competitor" style="left:60%;top:78%;" onclick="showTip(event,'semrush')">
+        <div class="dot" style="width:50px;height:50px;background:#f97316;">SE</div>
+        <div class="label" style="top:-22px;left:50%;transform:translateX(-50%);">Semrush</div>
+      </div>
+
+      <!-- Writesonic: SMB, SaaS 도구 -->
+      <div class="competitor" style="left:38%;top:82%;" onclick="showTip(event,'writesonic')">
+        <div class="dot" style="width:36px;height:36px;background:#06b6d4;">WS</div>
+        <div class="label" style="top:-22px;left:50%;transform:translateX(-50%);">Writesonic</div>
+      </div>
+
+      <!-- First Page Sage: 엔터프라이즈, 에이전시 -->
+      <div class="competitor" style="left:78%;top:22%;" onclick="showTip(event,'fps')">
+        <div class="dot" style="width:36px;height:36px;background:#eab308;">FP</div>
+        <div class="label" style="top:-22px;left:50%;transform:translateX(-50%);">First Page Sage</div>
+      </div>
+
+      <!-- MaximusLabs: B2B, 에이전시 -->
+      <div class="competitor" style="left:68%;top:28%;" onclick="showTip(event,'maximus')">
+        <div class="dot" style="width:32px;height:32px;background:#ef4444;">ML</div>
+        <div class="label" style="top:-22px;left:50%;transform:translateX(-50%);">MaximusLabs</div>
+      </div>
+
+      <!-- 1Digital Agency: 엔터프라이즈, 에이전시 -->
+      <div class="competitor" style="left:85%;top:30%;" onclick="showTip(event,'1digital')">
+        <div class="dot" style="width:30px;height:30px;background:#64748b;">1D</div>
+        <div class="label" style="top:-22px;left:50%;transform:translateX(-50%);">1Digital</div>
+      </div>
+
+      <!-- Gen-Optima: 중간, 에이전시+SaaS -->
+      <div class="competitor" style="left:55%;top:42%;" onclick="showTip(event,'genoptima')">
+        <div class="dot" style="width:30px;height:30px;background:#10b981;">GO</div>
+        <div class="label" style="top:-22px;left:50%;transform:translateX(-50%);">Gen-Optima</div>
+      </div>
+
+      <!-- Passionfruit: SMB, SaaS 도구 -->
+      <div class="competitor" style="left:28%;top:78%;" onclick="showTip(event,'passionfruit')">
+        <div class="dot" style="width:28px;height:28px;background:#ec4899;">PF</div>
+        <div class="label" style="top:-22px;left:50%;transform:translateX(-50%);">Passionfruit</div>
+      </div>
+
+      <!-- 우리의 포지션 (목표) -->
+      <div class="competitor" style="left:22%;top:68%;" onclick="showTip(event,'us')">
+        <div class="dot" style="width:46px;height:46px;background:#22c55e;border:3px solid white;">US</div>
+        <div class="label" style="top:-24px;left:50%;transform:translateX(-50%);color:#22c55e;font-weight:700;">← 우리 목표</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 범례 -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#3b82f6;"></div>ecommerce 특화 SaaS</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f97316;"></div>기존 SEO 도구 확장</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#eab308;"></div>에이전시 서비스</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#22c55e;border:2px solid white;"></div>우리 목표 포지션</div>
+  </div>
+</div>
+
+<!-- 툴팁 -->
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const data = {
+  azoma: { name: 'Azoma', target: '엔터프라이즈', type: 'SaaS', price: '맞춤견적', features: ['Amazon Rufus 최적화', 'ChatGPT 가시성', '대량 SKU 자동화'], note: 'ecommerce 특화. 가격 불투명.' },
+  profound: { name: 'Profound', target: '엔터프라이즈', type: 'SaaS', price: '$399/월+', features: ['AI 봇 로그 분석', '인용 분석', 'Shopping Analysis'], note: '프리미엄. SMB 부적합.' },
+  semrush: { name: 'Semrush', target: 'SMB~Enterprise', type: 'SaaS', price: '$130-500/월', features: ['AI Visibility Toolkit', 'SEO+GEO 통합'], note: '기존 SEO 도구에 AI 기능 추가.' },
+  writesonic: { name: 'Writesonic', target: 'SMB', type: 'SaaS', price: '$20-499/월', features: ['AI 콘텐츠 생성', 'GEO 분석'], note: '콘텐츠 마케팅 중심. ecommerce 약함.' },
+  fps: { name: 'First Page Sage', target: '엔터프라이즈·B2B', type: '에이전시', price: '리테이너', features: ['AEO 전략', '분기별 연구'], note: '2023년 AEO 최초. 권위 있음.' },
+  maximus: { name: 'MaximusLabs', target: 'B2B SaaS', type: '에이전시', price: '미공개', features: ['매출 집중 AEO/GEO'], note: '신뢰도 기반 방법론.' },
+  '1digital': { name: '1Digital Agency', target: '엔터프라이즈', type: '에이전시', price: '프로젝트', features: ['Magento/BigCommerce 전문'], note: 'ecommerce 전문 에이전시.' },
+  genoptima: { name: 'Gen-Optima', target: 'SMB~Enterprise', type: 'SaaS+에이전시', price: '미공개', features: ['GEO 서비스'], note: '2024 설립. "GEO #1" 자칭.' },
+  passionfruit: { name: 'Passionfruit Labs', target: 'SMB ecommerce', type: 'SaaS', price: '미공개', features: ['ecommerce AI visibility'], note: '희소한 포지션. 정보 부족.' },
+  us: { name: '우리 목표 포지션', target: 'Shopify SMB', type: 'SaaS', price: '$79-149/월', features: ['AI 가시성 진단', 'AI 상품 설명 자동 생성', 'ChatGPT·Rufus 모니터링'], note: '★ 이 구간에 경쟁자 없음!' },
+};
+
+function showTip(e, key) {
+  const d = data[key];
+  const t = document.getElementById('tooltip');
+  t.innerHTML = `<h3>${d.name}</h3>
+    <span class="tag">${d.target}</span>
+    <span class="tag">${d.type}</span>
+    <span class="tag">${d.price}</span>
+    <div style="margin-top:0.5rem;color:#94a3b8;">
+      ${d.features.map(f=>`• ${f}`).join('<br>')}
+    </div>
+    <div style="margin-top:0.5rem;font-style:italic;color:${key==='us'?'#22c55e':'#94a3b8'};">${d.note}</div>`;
+  t.style.left = Math.min(e.clientX + 12, window.innerWidth - 280) + 'px';
+  t.style.top = Math.min(e.clientY + 12, window.innerHeight - 200) + 'px';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.competitor')) document.getElementById('tooltip').classList.remove('show');
+});
+</script>
+</body>
+</html>
