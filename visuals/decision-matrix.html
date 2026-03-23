@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시나리오 의사결정 매트릭스 — AAO 리서치</title>
+<style>
+:root {
+  --bg: #0f172a; --surface: #1e293b; --border: #334155;
+  --text-primary: #f1f5f9; --text-secondary: #94a3b8;
+  --accent-blue: #3b82f6; --accent-green: #22c55e;
+  --accent-red: #ef4444; --accent-yellow: #eab308; --accent-purple: #a855f7;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text-primary); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; padding: 2rem; min-height: 100vh; }
+h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+.subtitle { color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 2.5rem; }
+
+.layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+/* 스코어카드 테이블 */
+.scorecard { width: 100%; border-collapse: collapse; }
+.scorecard th { background: var(--surface); padding: 0.6rem 0.75rem; text-align: left; font-size: 0.75rem; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border); }
+.scorecard td { padding: 0.6rem 0.75rem; font-size: 0.8rem; border-bottom: 1px solid rgba(51,65,85,0.5); }
+.scorecard tbody tr:hover { background: rgba(255,255,255,0.03); }
+
+.criteria-name { color: var(--text-primary); font-weight: 500; }
+.criteria-weight { color: var(--text-secondary); font-size: 0.7rem; }
+
+.score-cell { text-align: center; }
+.score-bar-wrap { display: flex; align-items: center; gap: 6px; justify-content: center; }
+.score-num { font-weight: 700; font-size: 0.85rem; min-width: 16px; }
+.score-dots { display: flex; gap: 3px; }
+.dot { width: 8px; height: 8px; border-radius: 2px; }
+.dot.filled { }
+.dot.empty { background: var(--border); }
+
+.total-row td { background: rgba(255,255,255,0.04); font-weight: 700; border-top: 2px solid var(--border); }
+.total-score { font-size: 1.1rem; }
+
+.rank-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+.rank-1 { background: rgba(34,197,94,0.2); color: #22c55e; }
+.rank-2 { background: rgba(234,179,8,0.2); color: #eab308; }
+.rank-3 { background: rgba(239,68,68,0.2); color: #ef4444; }
+
+/* 시나리오 헤더 색상 */
+.col-a { color: #22c55e; }
+.col-b { color: #3b82f6; }
+.col-c { color: #a855f7; }
+
+/* 레이더 차트 */
+.radar-container { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+.radar-title { font-size: 0.875rem; font-weight: 600; margin-bottom: 1rem; color: var(--text-secondary); }
+canvas { display: block; margin: 0 auto; }
+
+/* 시나리오 카드 */
+.scenarios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+@media (max-width: 700px) { .scenarios { grid-template-columns: 1fr; } }
+.scenario-card { background: var(--surface); border: 2px solid var(--border); border-radius: 10px; padding: 1rem; }
+.scenario-card.winner { border-color: #22c55e; box-shadow: 0 0 16px rgba(34,197,94,0.15); }
+.sc-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+.sc-tag { font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+.sc-name { font-size: 0.85rem; font-weight: 700; }
+.sc-desc { font-size: 0.72rem; color: var(--text-secondary); line-height: 1.4; }
+.sc-price { font-size: 0.72rem; color: var(--text-secondary); margin-top: 0.4rem; }
+.sc-price strong { color: var(--text-primary); }
+</style>
+</head>
+<body>
+<h1>시나리오 의사결정 매트릭스</h1>
+<p class="subtitle">3개 시나리오 × 6개 기준 가중 평가 | 2026년 3월 기준</p>
+
+<div class="layout">
+  <!-- 스코어카드 테이블 -->
+  <div>
+    <table class="scorecard">
+      <thead>
+        <tr>
+          <th style="width:38%">평가 기준</th>
+          <th class="score-cell col-a">A. Shopify SaaS</th>
+          <th class="score-cell col-b">B. Amazon SaaS</th>
+          <th class="score-cell col-c">C. K-Commerce</th>
+        </tr>
+      </thead>
+      <tbody id="scoreBody">
+        <!-- JS로 렌더링 -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 레이더 차트 -->
+  <div class="radar-container">
+    <div class="radar-title">레이더 차트 — 시나리오별 강점 비교</div>
+    <canvas id="radarChart" width="380" height="360"></canvas>
+    <div style="display:flex;gap:1.5rem;justify-content:center;margin-top:1rem;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:6px;font-size:0.75rem;"><span style="display:inline-block;width:16px;height:3px;background:#22c55e;border-radius:2px;"></span><span style="color:#22c55e;">A. Shopify SaaS</span></div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:0.75rem;"><span style="display:inline-block;width:16px;height:3px;background:#3b82f6;border-radius:2px;"></span><span style="color:#3b82f6;">B. Amazon SaaS</span></div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:0.75rem;"><span style="display:inline-block;width:16px;height:3px;background:#a855f7;border-radius:2px;"></span><span style="color:#a855f7;">C. K-Commerce</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 시나리오 요약 카드 -->
+<div class="scenarios" id="scenarioCards"></div>
+
+<script>
+const criteria = [
+  { name: '시장 크기', weight: 0.20, desc: '타겟 가능 전체 시장(TAM) 규모' },
+  { name: '경쟁 강도', weight: 0.20, desc: '낮을수록 좋음 — 역점수 적용' },
+  { name: '기술 난이도', weight: 0.15, desc: '낮을수록 좋음 — 역점수 적용' },
+  { name: '바이브코딩 적합성', weight: 0.20, desc: '빠른 MVP 가능성' },
+  { name: '타이밍', weight: 0.15, desc: '지금 진입의 시의성' },
+  { name: '수익 잠재력', weight: 0.10, desc: '12개월 내 매출화 가능성' },
+];
+
+// 원점수 (1-5, 경쟁강도/기술난이도는 낮을수록 좋으므로 이미 역산 적용)
+const scenarios = [
+  {
+    id: 'A',
+    name: 'Shopify AI 가시성 SaaS',
+    shortName: 'A. Shopify SaaS',
+    color: '#22c55e',
+    tag: '★ 최우선',
+    tagBg: 'rgba(34,197,94,0.2)', tagColor: '#22c55e',
+    price: '$79-149/월',
+    desc: 'Shopify SMB 셀러를 위한 AI 가시성 진단 + 상품 설명 자동 생성 + ChatGPT/Rufus 모니터링 통합 SaaS',
+    scores: [5, 5, 5, 5, 5, 4], // 시장크기, 경쟁강도역, 기술역, 바이브코딩, 타이밍, 수익
+  },
+  {
+    id: 'B',
+    name: 'Amazon Rufus 특화 SaaS',
+    shortName: 'B. Amazon SaaS',
+    color: '#3b82f6',
+    tag: '2순위',
+    tagBg: 'rgba(59,130,246,0.2)', tagColor: '#3b82f6',
+    price: '$99-199/월',
+    desc: 'Amazon 셀러가 Rufus에서 경쟁 상품 대비 더 많이 추천받도록 상품 데이터 분석·개선 제안',
+    scores: [4, 3, 3, 3, 4, 4],
+  },
+  {
+    id: 'C',
+    name: 'K-Commerce 글로벌 에이전시',
+    shortName: 'C. K-Commerce',
+    color: '#a855f7',
+    tag: '3순위',
+    tagBg: 'rgba(168,85,247,0.2)', tagColor: '#a855f7',
+    price: '$3,000-5,000/월 리테이너',
+    desc: '글로벌 Shopify 운영 한국 브랜드(K-뷰티·K-패션) ChatGPT·Perplexity 노출 최적화 에이전시+SaaS',
+    scores: [2, 4, 4, 3, 4, 3],
+  },
+];
+
+function weightedScore(sc) {
+  return sc.scores.reduce((sum, s, i) => sum + s * criteria[i].weight, 0);
+}
+
+// 가중 합계 계산
+scenarios.forEach(sc => { sc.total = weightedScore(sc); });
+const sorted = [...scenarios].sort((a, b) => b.total - a.total);
+scenarios.forEach(sc => {
+  sc.rank = sorted.findIndex(s => s.id === sc.id) + 1;
+});
+
+// 점수 렌더
+const dotColors = ['#22c55e', '#3b82f6', '#a855f7'];
+function renderDots(score, color) {
+  let html = '<div class="score-dots">';
+  for (let i = 1; i <= 5; i++) {
+    html += `<div class="dot ${i <= score ? 'filled' : 'empty'}" style="${i <= score ? 'background:' + color : ''}"></div>`;
+  }
+  return html + '</div>';
+}
+
+const tbody = document.getElementById('scoreBody');
+let html = '';
+criteria.forEach((cr, ci) => {
+  html += `<tr>
+    <td>
+      <div class="criteria-name">${cr.name}</div>
+      <div class="criteria-weight">가중치 ${Math.round(cr.weight * 100)}%</div>
+    </td>`;
+  scenarios.forEach((sc, si) => {
+    const s = sc.scores[ci];
+    html += `<td class="score-cell">
+      <div class="score-bar-wrap">
+        <span class="score-num" style="color:${sc.color}">${s}</span>
+        ${renderDots(s, sc.color)}
+      </div>
+    </td>`;
+  });
+  html += '</tr>';
+});
+
+// 합계 행
+html += '<tr class="total-row"><td><div class="criteria-name">종합 점수</div><div class="criteria-weight">가중 평균</div></td>';
+scenarios.forEach(sc => {
+  const rankClass = `rank-${sc.rank}`;
+  const rankLabel = sc.rank === 1 ? '1위' : sc.rank === 2 ? '2위' : '3위';
+  html += `<td class="score-cell">
+    <div class="total-score" style="color:${sc.color}">${sc.total.toFixed(2)}</div>
+    <span class="rank-badge ${rankClass}">${rankLabel}</span>
+  </td>`;
+});
+html += '</tr>';
+tbody.innerHTML = html;
+
+// 시나리오 카드
+const cardsEl = document.getElementById('scenarioCards');
+let cardsHtml = '';
+sorted.forEach(sc => {
+  const isWinner = sc.rank === 1;
+  cardsHtml += `<div class="scenario-card ${isWinner ? 'winner' : ''}">
+    <div class="sc-header">
+      <span class="sc-tag" style="background:${sc.tagBg};color:${sc.tagColor}">${sc.tag}</span>
+      <span class="sc-name" style="color:${sc.color}">${sc.id}. ${sc.id === 'A' ? 'Shopify SaaS' : sc.id === 'B' ? 'Amazon SaaS' : 'K-Commerce'}</span>
+    </div>
+    <div class="sc-desc">${sc.desc}</div>
+    <div class="sc-price">목표 가격: <strong>${sc.price}</strong></div>
+  </div>`;
+});
+cardsEl.innerHTML = cardsHtml;
+
+// 레이더 차트 (Canvas)
+(function drawRadar() {
+  const canvas = document.getElementById('radarChart');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W / 2, cy = H / 2 + 10;
+  const R = Math.min(W, H) * 0.36;
+  const N = criteria.length;
+  const angleStep = (2 * Math.PI) / N;
+  const startAngle = -Math.PI / 2;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // 배경 격자
+  for (let level = 1; level <= 5; level++) {
+    const r = (R * level) / 5;
+    ctx.beginPath();
+    for (let i = 0; i < N; i++) {
+      const angle = startAngle + i * angleStep;
+      const x = cx + r * Math.cos(angle);
+      const y = cy + r * Math.sin(angle);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = level === 5 ? '#334155' : 'rgba(51,65,85,0.5)';
+    ctx.lineWidth = level === 5 ? 1.5 : 1;
+    ctx.stroke();
+    // 레벨 숫자
+    ctx.fillStyle = '#475569';
+    ctx.font = '10px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(level, cx, cy - r + 4);
+  }
+
+  // 축선
+  for (let i = 0; i < N; i++) {
+    const angle = startAngle + i * angleStep;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + R * Math.cos(angle), cy + R * Math.sin(angle));
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // 축 레이블
+  const labelOffset = 22;
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '11px sans-serif';
+  for (let i = 0; i < N; i++) {
+    const angle = startAngle + i * angleStep;
+    const lx = cx + (R + labelOffset) * Math.cos(angle);
+    const ly = cy + (R + labelOffset) * Math.sin(angle);
+    ctx.textAlign = Math.abs(lx - cx) < 5 ? 'center' : lx < cx ? 'right' : 'left';
+    ctx.fillText(criteria[i].name, lx, ly + 4);
+  }
+
+  // 시나리오 폴리곤
+  scenarios.forEach(sc => {
+    ctx.beginPath();
+    sc.scores.forEach((s, i) => {
+      const r = (R * s) / 5;
+      const angle = startAngle + i * angleStep;
+      const x = cx + r * Math.cos(angle);
+      const y = cy + r * Math.sin(angle);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = sc.color + '22';
+    ctx.fill();
+    ctx.strokeStyle = sc.color;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 점
+    sc.scores.forEach((s, i) => {
+      const r = (R * s) / 5;
+      const angle = startAngle + i * angleStep;
+      ctx.beginPath();
+      ctx.arc(cx + r * Math.cos(angle), cy + r * Math.sin(angle), 4, 0, Math.PI * 2);
+      ctx.fillStyle = sc.color;
+      ctx.fill();
+    });
+  });
+})();
+</script>
+</body>
+</html>

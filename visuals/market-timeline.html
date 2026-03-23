@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시장 진화 타임라인 — AAO 리서치</title>
+<style>
+:root {
+  --bg: #0f172a; --surface: #1e293b; --border: #334155;
+  --text-primary: #f1f5f9; --text-secondary: #94a3b8;
+  --accent-blue: #3b82f6; --accent-green: #22c55e;
+  --accent-red: #ef4444; --accent-yellow: #eab308; --accent-purple: #a855f7;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text-primary); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; padding: 2rem; min-height: 100vh; }
+h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+.subtitle { color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 2.5rem; }
+
+/* 진화 단계 바 */
+.evolution-bar { display: flex; height: 40px; border-radius: 8px; overflow: hidden; margin-bottom: 2.5rem; }
+.evo-stage { display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex: 1; }
+
+/* 타임라인 */
+.timeline { position: relative; overflow-x: auto; padding-bottom: 1rem; }
+.tl-track { display: flex; gap: 0; min-width: 800px; }
+.year-col { flex: 1; position: relative; padding: 0 8px; }
+.year-header { text-align: center; padding: 0.5rem 0; margin-bottom: 1rem; position: relative; }
+.year-label { font-size: 0.875rem; font-weight: 700; }
+.year-now { color: #22c55e; }
+.year-line { position: absolute; left: 50%; top: 100%; width: 2px; height: calc(100vh - 200px); background: var(--border); }
+.year-line.now { background: rgba(34,197,94,0.4); }
+
+.event { background: var(--surface); border-radius: 8px; padding: 0.6rem 0.75rem; margin-bottom: 0.6rem; font-size: 0.72rem; line-height: 1.4; border-left: 3px solid; cursor: default; transition: transform 0.2s; }
+.event:hover { transform: translateX(3px); }
+.event.blue { border-color: #3b82f6; }
+.event.green { border-color: #22c55e; }
+.event.yellow { border-color: #eab308; }
+.event.purple { border-color: #a855f7; }
+.event.red { border-color: #ef4444; }
+.event.gray { border-color: #64748b; opacity: 0.6; }
+
+.event-title { font-weight: 700; margin-bottom: 2px; }
+.event-body { color: var(--text-secondary); }
+
+.now-badge { display: inline-block; background: rgba(34,197,94,0.2); color: #22c55e; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-left: 6px; }
+
+/* 범례 */
+.legend { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.legend-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: var(--text-secondary); }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+</style>
+</head>
+<body>
+<h1>시장 진화 타임라인</h1>
+<p class="subtitle">SEO → AEO → GEO → AAO 진화 과정 | 주요 이벤트·프로토콜·펀딩 기록</p>
+
+<!-- 진화 단계 바 -->
+<div class="evolution-bar">
+  <div class="evo-stage" style="background:rgba(100,116,139,0.3);color:#94a3b8;">SEO 시대</div>
+  <div class="evo-stage" style="background:rgba(59,130,246,0.3);color:#93c5fd;">AEO 시작</div>
+  <div class="evo-stage" style="background:rgba(168,85,247,0.3);color:#d8b4fe;">GEO 전환</div>
+  <div class="evo-stage" style="background:rgba(234,179,8,0.3);color:#fde047;">AAO 등장</div>
+  <div class="evo-stage" style="background:rgba(34,197,94,0.3);color:#86efac;font-size:0.8rem;">★ 지금 (2026 Q1)</div>
+  <div class="evo-stage" style="background:rgba(239,68,68,0.2);color:#fca5a5;">주류화 (예측)</div>
+</div>
+
+<div class="timeline">
+<div class="tl-track">
+
+  <!-- 2023 -->
+  <div class="year-col">
+    <div class="year-header">
+      <div class="year-label">2023</div>
+    </div>
+    <div class="event blue">
+      <div class="event-title">ChatGPT 쇼핑 플러그인 실험 시작</div>
+      <div class="event-body">OpenAI, 써드파티 플러그인 생태계 오픈. 초기 쇼핑 쿼리 증가.</div>
+    </div>
+    <div class="event blue">
+      <div class="event-title">First Page Sage — AEO 최초 서비스</div>
+      <div class="event-body">Answer Engine Optimization 용어 정립. 에이전시 서비스 선구.</div>
+    </div>
+    <div class="event gray">
+      <div class="event-title">Google Bard 출시</div>
+      <div class="event-body">AI 검색 시대 본격화 신호. SEO 위기감 확산 시작.</div>
+    </div>
+    <div class="event yellow">
+      <div class="event-title">Amazon Rufus 내부 개발 시작</div>
+      <div class="event-body">Amazon, 쇼핑 AI 어시스턴트 프로젝트 착수.</div>
+    </div>
+  </div>
+
+  <!-- 2024 -->
+  <div class="year-col">
+    <div class="year-header">
+      <div class="year-label">2024</div>
+    </div>
+    <div class="event yellow">
+      <div class="event-title">Amazon Rufus 미국 출시 (2024 Q1)</div>
+      <div class="event-body">AI 쇼핑 어시스턴트 첫 대규모 배포. 셀러 최적화 수요 태동.</div>
+    </div>
+    <div class="event purple">
+      <div class="event-title">Perplexity Shopping Pro 출시 (11월)</div>
+      <div class="event-body">유료 구독자 대상 쇼핑 기능 출시. AI 검색+구매 결합 선구.</div>
+    </div>
+    <div class="event blue">
+      <div class="event-title">MCP (Anthropic) 오픈소스 공개</div>
+      <div class="event-body">AI 에이전트-시스템 통신 표준 등장. Agentic Commerce 인프라 기반.</div>
+    </div>
+    <div class="event blue">
+      <div class="event-title">llms.txt 표준 제안 (Jeremy Howard, 9월)</div>
+      <div class="event-body">AI 크롤러 안내 파일 제안. 초기 개발자 커뮤니티 채택.</div>
+    </div>
+    <div class="event green">
+      <div class="event-title">Gen-Optima 설립 — GEO 전문 SaaS</div>
+      <div class="event-body">GEO 특화 서비스 스타트업 등장. 시장 형성 신호.</div>
+    </div>
+    <div class="event purple">
+      <div class="event-title">Semrush AI Visibility Toolkit 출시</div>
+      <div class="event-body">기존 SEO 도구가 GEO 기능 추가. 메인스트림화 신호.</div>
+    </div>
+    <div class="event blue">
+      <div class="event-title">Cafe24 × Gentoo AI 어시스턴트 (11월)</div>
+      <div class="event-body">한국 최초 Cafe24 가맹점용 AI 쇼핑 어시스턴트 SaaS 출시.</div>
+    </div>
+  </div>
+
+  <!-- 2025 -->
+  <div class="year-col">
+    <div class="year-header">
+      <div class="year-label">2025</div>
+    </div>
+    <div class="event green">
+      <div class="event-title">Shopify: AI 주문 15배 급증 (1월)</div>
+      <div class="event-body">ChatGPT 경유 Shopify 주문이 2024년 1월 대비 15배. 수요 현실화.</div>
+    </div>
+    <div class="event blue">
+      <div class="event-title">Perplexity × PayPal Instant Buy (5월)</div>
+      <div class="event-body">PayPal 연동으로 5,000개+ 가맹점 확보. AI 결제 생태계 확장.</div>
+    </div>
+    <div class="event yellow">
+      <div class="event-title">ACP (OpenAI + Stripe) 오픈소스 (9월)</div>
+      <div class="event-body">Agentic Commerce Protocol 공개. ChatGPT Instant Checkout 출시. 4% 수수료.</div>
+    </div>
+    <div class="event yellow">
+      <div class="event-title">McKinsey: $3-5T Agentic Commerce 예측 (10월)</div>
+      <div class="event-body">글로벌 시장 규모 예측 발표. 시장 확신 강화.</div>
+    </div>
+    <div class="event yellow">
+      <div class="event-title">Amazon Rufus Black Friday 38% (11월)</div>
+      <div class="event-body">Rufus 세션 비중 38%, 구매 기여 66%. AI 쇼핑 현실화 확인.</div>
+    </div>
+    <div class="event green">
+      <div class="event-title">Profound: Shopping Analysis 출시</div>
+      <div class="event-body">기존 브랜드 모니터링 도구가 ecommerce 특화 기능 추가.</div>
+    </div>
+    <div class="event purple">
+      <div class="event-title">한국: 블루닷에이아이 GEO 플랫폼 베타 (4월)</div>
+      <div class="event-body">한국 최초 전문 AI 검색 최적화 플랫폼. 한국 시장 초기 형성.</div>
+    </div>
+    <div class="event blue">
+      <div class="event-title">Shopify: Agentic Storefronts 발표</div>
+      <div class="event-body">ChatGPT·Google AI Mode·Copilot에 자동 연결. Winter '26 Edition 발표.</div>
+    </div>
+  </div>
+
+  <!-- 2026 Q1 — 지금 -->
+  <div class="year-col">
+    <div class="year-header">
+      <div class="year-label year-now">2026 Q1 <span class="now-badge">지금</span></div>
+    </div>
+    <div class="event green">
+      <div class="event-title">UCP (Google + Shopify) 출시 (1월)</div>
+      <div class="event-body">Universal Commerce Protocol 공개. 20개+ 리테일러 파트너. Walmart, Target, Home Depot 등.</div>
+    </div>
+    <div class="event green">
+      <div class="event-title">네이버 Agent N 쇼핑 에이전트 (2월~)</div>
+      <div class="event-body">한국 최초 네이버 AI 쇼핑 에이전트 공개 베타. 한국 시장 개막 신호.</div>
+    </div>
+    <div class="event green">
+      <div class="event-title">카카오 Kanana iOS+Android 정식 출시 (Q1)</div>
+      <div class="event-body">KakaoTalk 내 AI 쇼핑 에이전트. 테스터 80% 수용률.</div>
+    </div>
+    <div class="event green" style="border-color:#22c55e;background:rgba(34,197,94,0.1);">
+      <div class="event-title" style="color:#22c55e;">★ Shopify Agentic Storefronts 전체 활성화 (3월 말)</div>
+      <div class="event-body" style="color:#86efac;">170만+ Shopify 스토어 자동 ChatGPT·Google AI 연결. AAO 도구 수요 폭발 시점.</div>
+    </div>
+  </div>
+
+  <!-- 2026-2027 예측 -->
+  <div class="year-col">
+    <div class="year-header">
+      <div class="year-label" style="color:#94a3b8;">2026 하반기~2027 (예측)</div>
+    </div>
+    <div class="event gray">
+      <div class="event-title">[추정] Shopify 자체 AI 최적화 도구 강화</div>
+      <div class="event-body">미들웨어 SaaS 압박 시작 가능성.</div>
+    </div>
+    <div class="event gray">
+      <div class="event-title">[추정] AI 쇼핑 에이전트 경유 매출 5% 돌파</div>
+      <div class="event-body">Bain 예측: 2030년 15-25%. 2026-27년에 5% 구간 진입 가능.</div>
+    </div>
+    <div class="event gray">
+      <div class="event-title">[추정] ACP vs UCP 표준 경쟁 결론</div>
+      <div class="event-body">어느 쪽이 주류가 되느냐 결정. 최적화 전략에 영향.</div>
+    </div>
+    <div class="event gray">
+      <div class="event-title">[추정] 한국 네이버 Agent N 셀러 최적화 가이드</div>
+      <div class="event-body">한국 AAO 시장 개막 신호. 진입 검토 시점.</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- 범례 -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#3b82f6;"></div>기술/프로토콜</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#22c55e;"></div>시장 신호 / 진입 포인트</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#eab308;"></div>주요 이벤트 / 연구</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#a855f7;"></div>경쟁사 / 한국 시장</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#64748b;"></div>예측 / 추정</div>
+</div>
+
+</body>
+</html>

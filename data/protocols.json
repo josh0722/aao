@@ -1,0 +1,81 @@
+{
+  "protocols": [
+    {
+      "name": "ACP (Agentic Commerce Protocol)",
+      "creator": "OpenAI + Stripe (Apache 2.0 오픈소스)",
+      "status": "beta",
+      "adoption": "ChatGPT Shopping에 적용 (2025.09 런칭); Shopify가 자동 지원 예정 (2026.03)",
+      "what_it_does": "ChatGPT 등 AI 에이전트와 셀러 시스템 간 표준 통신 규약. 구매 흐름(발견→장바구니→결제)을 AI가 자동 처리할 수 있게 한다.",
+      "integration_difficulty": "보통",
+      "difficulty_reason": "REST API 또는 MCP 서버로 구현 가능하나, Stripe 결제 연동 및 인증 처리 필요. Shopify 사용 시 자동 처리됨.",
+      "documentation_url": "https://www.agenticcommerce.dev/",
+      "relevance_to_aao": "ChatGPT Shopping 노출·결제 최적화의 핵심 기술 기반. ACP 미구현 = ChatGPT Instant Checkout 불가. OpenAI 4% 수수료 부과."
+    },
+    {
+      "name": "UCP (Universal Commerce Protocol)",
+      "creator": "Google + Shopify (오픈 표준, 공동 개발)",
+      "status": "production",
+      "adoption": "Walmart, Target, Home Depot, Wayfair, Etsy 등 20개+ 리테일러; Visa, Mastercard, Adyen, Stripe 등 결제사 지원",
+      "what_it_does": "Google AI Mode·Gemini 앱 내에서 직접 결제 가능. REST, MCP, AP2, A2A 등 다중 프로토콜 지원. 실시간 카탈로그(재고·가격·변형 상품) 연동.",
+      "integration_difficulty": "보통~어려움",
+      "difficulty_reason": "4가지 프로토콜(REST, MCP, AP2, A2A) 지원 필요. 대형 리테일러 중심 설계로 SMB에게는 복잡할 수 있음. Google AI Mode 노출 필수.",
+      "documentation_url": "https://developers.google.com/merchant/ucp",
+      "relevance_to_aao": "Google AI Mode·Gemini 내 결제 최적화의 핵심. 현재 수수료 0%(ACP 4% 대비 유리). 대형 파트너 네트워크로 신뢰성 높음."
+    },
+    {
+      "name": "Shopify Agentic Storefronts",
+      "creator": "Shopify",
+      "status": "production (2026.03 말 전 스토어 기본 활성화 예정)",
+      "adoption": "Shopify 전체 가맹점 (170만+ 브랜드) 자동 적용 예정",
+      "what_it_does": "ChatGPT, Google AI Mode, Microsoft Copilot에서 Shopify 상품을 자동 노출하고 결제를 가능하게 하는 Shopify의 agentic commerce 플랫폼.",
+      "integration_difficulty": "쉬움",
+      "difficulty_reason": "Shopify Admin에서 자동 활성화. 별도 ACP/UCP 구현 불필요. 추가 최적화는 상품 데이터 품질 향상으로 충분.",
+      "documentation_url": "https://shopify.dev/docs/agents",
+      "relevance_to_aao": "Shopify 셀러에게 agentic commerce 진입 장벽을 사실상 제거. 다만 '자동 참여'와 '우선 노출 최적화'는 별개 — 최적화 도구의 필요성이 오히려 증가."
+    },
+    {
+      "name": "MCP (Model Context Protocol)",
+      "creator": "Anthropic (오픈소스 공개, 2024)",
+      "status": "production (스펙 버전 2025-03-26)",
+      "adoption": "Claude, ChatGPT(OpenAI), VS Code Copilot, Cursor, MCPJam 등 채택",
+      "what_it_does": "AI 에이전트와 외부 시스템(데이터·도구) 간 표준 통신 프로토콜. JSON-RPC 2.0 기반. Resources(데이터 접근), Tools(함수 호출), Prompts(템플릿) 3대 기능.",
+      "integration_difficulty": "보통",
+      "difficulty_reason": "Python/TypeScript SDK 제공으로 접근 가능. 그러나 MCP 서버 인프라(배포·유지보수) 필요.",
+      "documentation_url": "https://modelcontextprotocol.io/specification/2025-03-26",
+      "relevance_to_aao": "ACP의 구현 방법 중 하나(ACP = REST 또는 MCP 서버). 셀러가 MCP 서버를 만들면 Claude·ChatGPT 등 여러 AI 에이전트와 동시 통신 가능 — 멀티 플랫폼 지원의 핵심."
+    },
+    {
+      "name": "llms.txt",
+      "creator": "Jeremy Howard (개인 제안, 2024.09)",
+      "status": "draft (비공식 표준)",
+      "adoption": "2025년 6월 0.3% (약 3/1,000 사이트); 2025년 10월 844K 사이트. 주로 개발자·테크 커뮤니티.",
+      "what_it_does": "웹사이트 루트의 /llms.txt 파일로 AI 크롤러에게 사이트 구조와 핵심 콘텐츠를 안내하는 마크다운 파일.",
+      "integration_difficulty": "쉬움",
+      "difficulty_reason": "Markdown 파일 1개 생성. 기술 난이도 없음.",
+      "documentation_url": "https://llmstxt.org/",
+      "relevance_to_aao": "단독으로는 AI 인용에 통계적 효과 미입증(SE Ranking 연구). Schema.org와 피드 품질이 더 중요. 구현 비용이 낮으므로 포함 가능하지만 핵심 가치는 아님."
+    },
+    {
+      "name": "Schema.org Product Markup",
+      "creator": "Schema.org (Google, Microsoft, Yahoo, Yandex 공동)",
+      "status": "production (기존 표준)",
+      "adoption": "대부분의 이커머스 플랫폼 자동 지원 (Shopify, WooCommerce, Magento 등)",
+      "what_it_does": "웹페이지의 상품 정보를 구조화하여 검색엔진과 AI가 파싱할 수 있게 하는 JSON-LD 마크업 표준.",
+      "integration_difficulty": "쉬움",
+      "difficulty_reason": "JSON-LD 마크업 추가. 대부분 플랫폼 자동 생성. 커스텀 필드 추가 시 개발 약간 필요.",
+      "documentation_url": "https://schema.org/Product",
+      "relevance_to_aao": "AI 에이전트가 상품 정보를 파싱하는 기반 데이터. Product, Offer, Review, AggregateRating 스키마가 AI 쇼핑 에이전트의 상품 이해에 핵심."
+    },
+    {
+      "name": "AP2 (Agent Payments Protocol)",
+      "creator": "데이터 미발견 (Shopify/UCP 에코시스템 내)",
+      "status": "beta",
+      "adoption": "UCP 에코시스템 내 사용",
+      "what_it_does": "AI 에이전트 간 결제 처리를 위한 프로토콜. UCP의 결제 레이어.",
+      "integration_difficulty": "보통",
+      "difficulty_reason": "UCP의 일부로 구현",
+      "documentation_url": "데이터 미발견",
+      "relevance_to_aao": "UCP 구현 시 함께 사용. 독립 사용 사례 희소."
+    }
+  ]
+}
