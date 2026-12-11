@@ -3,521 +3,559 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>프란츠 컨설팅 분석</title>
-<meta name="claude:search" content="스킨케어 브랜드 프란츠(FRANZ)와 운영사 바이오센서연구소의 사업·재무·채널·마케팅·경쟁사 생성형 AI 검색(GEO) 노출을 진단한 컨설팅 분석 보고서입니다. 딥그린 첫 화면에 결론과 핵심 수치, 매출 추이 막대가 있고, 아래로 업계 환경, 채널, 마케팅, GEO 점수, SWOT, 실행 로드맵, 미팅 질문, 출처가 이어집니다. 기업 분석 리포트, 브랜드 진단서, 경영 컨설팅 자료에 해당합니다.">
+<title>프란츠 마케팅 진단</title>
+<meta name="claude:search" content="스킨케어 브랜드 프란츠(FRANZ)의 마케팅 진단 보고서입니다. 네이버 광고와 다른 광고·미디어 채널 현황, 현재 고객과 놓치고 있는 잠재고객, 퍼널 누수, 메시지 리스크, 경쟁사와 AI 검색 노출, 개선 과제와 90일 실행 계획을 차트와 매트릭스로 보여줍니다. 딥그린 첫 화면에 채널 신호판이 있고, 아래로 타임라인, 기회 매트릭스, 퍼널, 우선순위 매트릭스, 간트 차트가 이어지는 마케팅 컨설팅 리포트입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
-/* VOICE work: 컨설팅 진단서, 결론 먼저, 수치는 출처와 함께
-   IDEA 교통국 운영 리포트처럼 판정과 신호(정상/주의/위험)로 읽히는 브랜드 진단서
-   PICTURE 첫 화면의 매출 추이 막대(2017~2025)와 순이익 신호, 아래 GEO 점수 막대
-   COLOUR 딥그린 첫 화면, 흰 바탕, 라임화이트 패널, 코랄은 위험 신호에만
-   TYPE Inter Tight 700(숫자·라틴) + Pretendard(한글 본문)
-   LAYOUT 노트북: 제목 가로 전체, 아래 KPI 그리드|매출 차트 2열 / 폰: 제목, 차트, KPI 순 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#111614,#e9efe9);--mute:light-dark(#4d5a55,#a5b3ad);--rule:light-dark(#d7dfdb,#2a3833);--panel:light-dark(#f1f8e6,#16221e);--green:#00463c;--lime:#e6f5c8;--mark:light-dark(#00634f,#6fd1ae);--coral:light-dark(#d9452f,#ff8a76);--amber:light-dark(#9a6a00,#e8b54a)}
+/* VOICE work: 마케팅 진단서, 그림이 먼저 말하고 글은 짧게
+   IDEA 교통관제실의 신호판처럼 채널마다 켜짐/꺼짐이 한눈에 보이는 진단서
+   PICTURE 첫 화면의 채널 신호판(12개 채널 활동 수준), 이어서 타임라인, 기회 매트릭스, 퍼널, 우선순위 매트릭스
+   COLOUR 딥그린 첫 화면, 흰 바탕, 그린=작동, 앰버=약함, 코랄=없음·문제, 회색=확인 불가
+   TYPE Inter Tight 700(숫자·라틴) + Pretendard(한글)
+   LAYOUT 노트북: 제목 위, 신호판|핵심 수치 2열 / 폰: 제목, 신호판, 수치 순으로 쌓기 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#111614,#e9efe9);--mute:light-dark(#53605b,#a5b3ad);--rule:light-dark(#dbe2de,#2a3833);--panel:light-dark(#f2f8ea,#16221e);--green:#00463c;--lime:#e6f5c8;--ok:light-dark(#00795f,#5ccaa4);--warn:light-dark(#b07800,#e8b54a);--bad:light-dark(#d9452f,#ff8a76);--na:light-dark(#9aa7a1,#5b6a64)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
-.num,.kpi b,.bar-v,td.r{font-family:"Inter Tight",Pretendard,sans-serif;font-variant-numeric:tabular-nums}
-.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.n{font-family:"Inter Tight",Pretendard,sans-serif;font-variant-numeric:tabular-nums}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .hero{background:var(--green);color:#fff}
-.hero .meta{color:var(--lime);font-size:14px;margin:0 0 14px}
-.hero h1{font-family:"Inter Tight",Pretendard,sans-serif;font-weight:700;font-size:clamp(30px,4.4vw,50px);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance;max-width:24ch}
-.hero .lede{font-size:18px;max-width:62ch;color:#e9f3ee;margin:0 0 28px}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:stretch}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(230,245,200,.25);border:1px solid rgba(230,245,200,.25)}
-.kpi{background:var(--green);padding:16px 18px}
-.kpi span{display:block;font-size:14px;color:var(--lime)}
-.kpi b{display:block;font-size:clamp(26px,3vw,36px);line-height:1.15;margin:4px 0 2px;white-space:nowrap}
-.kpi small{font-size:13px;color:#cfe3d9}
-.kpi.bad b{color:#ffb1a3}
-.chart{background:rgba(0,0,0,.18);border:1px solid rgba(230,245,200,.25);padding:18px 18px 12px}
-.chart h3{margin:0 0 12px;font-size:16px;color:#fff;font-weight:600}
-.rows{display:grid;gap:7px}
-.row{display:grid;grid-template-columns:3.6em minmax(0,1fr) 5.4em 5.6em;gap:10px;align-items:center;font-size:14px}
-.track{height:22px;background:rgba(255,255,255,.06);position:relative}
-.fill{height:100%;background:var(--lime)}
-.fill.est{background:repeating-linear-gradient(135deg,var(--lime) 0 6px,rgba(230,245,200,.45) 6px 12px)}
-.fill.drop{background:#ffb1a3}
-.track em{position:absolute;left:8px;top:1px;font-style:normal;font-size:13px;color:#cfe3d9}
-.bar-v{text-align:right;white-space:nowrap}
-.ni{text-align:right;white-space:nowrap;font-family:"Inter Tight",Pretendard,sans-serif}
-.ni.neg{color:#ffb1a3}
-.chart .note{font-size:13px;color:#cfe3d9;margin:10px 0 0}
-nav.scroll{position:relative;display:flex;gap:4px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);z-index:5}
+.meta{color:var(--lime);font-size:14px;margin:0 0 12px}
+h1{font-family:"Inter Tight",Pretendard,sans-serif;font-size:clamp(28px,4vw,44px);line-height:1.18;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:28ch}
+.lede{font-size:17px;color:#e3f0ea;max-width:66ch;margin:0 0 26px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px}
+.board{background:rgba(0,0,0,.2);border:1px solid rgba(230,245,200,.22);padding:16px 18px}
+.board h2{font-size:16px;margin:0 0 4px;color:#fff}
+.board .key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#cfe3d9;margin:0 0 12px}
+.board .key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.sig{display:grid;grid-template-columns:10em repeat(3,minmax(0,1fr)) 4.8em;gap:4px 6px;align-items:center;font-size:14px;padding:3px 0;cursor:default}
+.sig .seg{height:14px;border-radius:2px;background:rgba(255,255,255,.08)}
+.sig .lv{font-size:13px;text-align:right;white-space:nowrap}
+.sig.l3 .seg{background:#7fe0bd}
+.sig.l2 .seg:nth-child(2),.sig.l2 .seg:nth-child(3){background:#7fe0bd}
+.sig.l1 .seg:nth-child(2){background:#f2c45a}
+.sig.l0 .seg:nth-child(2){background:#ff8a76}
+.sig.lq .seg{background:repeating-linear-gradient(135deg,rgba(255,255,255,.22) 0 4px,transparent 4px 8px)}
+.sig.l3 .lv,.sig.l2 .lv{color:#7fe0bd}.sig.l1 .lv{color:#f2c45a}.sig.l0 .lv{color:#ffb1a3}.sig.lq .lv{color:#cfe3d9}
+.board .foot{font-size:13px;color:#cfe3d9;margin:10px 0 0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(230,245,200,.22);border:1px solid rgba(230,245,200,.22);grid-auto-rows:1fr}
+.stat{background:var(--green);padding:14px 16px}
+.stat span{display:block;font-size:13.5px;color:var(--lime)}
+.stat b{display:block;font-family:"Inter Tight",Pretendard,sans-serif;font-size:clamp(23px,2.5vw,31px);line-height:1.2;margin:4px 0;white-space:nowrap}
+.stat small{font-size:13px;color:#cfe3d9;line-height:1.45;display:block}
+.stat.bad b{color:#ffb1a3}
+.stat.wide{grid-column:1/-1}
+nav.scroll{display:flex;gap:2px;overflow-x:auto;padding:8px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);z-index:5}
 nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:4px}
-nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel);outline:2px solid var(--mark);outline-offset:-2px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel);outline:2px solid var(--ok);outline-offset:-2px}
 @media(min-width:900px){nav.scroll{position:sticky;top:0}}
 section{border-bottom:1px solid var(--rule)}
-h2{font-family:"Inter Tight",Pretendard,sans-serif;font-size:clamp(24px,2.8vw,32px);line-height:1.25;letter-spacing:-.015em;margin:0 0 8px;text-wrap:balance}
-h2+.sub{color:var(--mute);margin:0 0 24px;max-width:70ch}
-h3{font-size:18px;margin:28px 0 10px;line-height:1.4}
-p{max-width:72ch;margin:0 0 14px}
+h2.t{font-family:"Inter Tight",Pretendard,sans-serif;font-size:clamp(23px,2.7vw,31px);line-height:1.28;letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance;max-width:36ch}
+.sub{color:var(--mute);margin:0 0 22px;max-width:74ch}
+h3{font-size:17px;margin:26px 0 10px;line-height:1.4}
+p{max-width:72ch;margin:0 0 12px}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
-.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.panel{background:var(--panel);padding:18px 20px;border-radius:6px}
-.panel h4{margin:0 0 6px;font-size:16px}
-.panel p,.panel li{font-size:15.5px}
-ul,ol{padding-left:1.2em;margin:0 0 14px}
-li{margin:0 0 6px;max-width:72ch}
+.panel{background:var(--panel);border-radius:6px;padding:16px 18px}
+.src{font-size:13px;color:var(--mute);margin:6px 0 0}
+.tag{display:inline-block;font-size:12.5px;line-height:1.5;padding:0 7px;border-radius:3px;white-space:nowrap;border:1px solid currentColor;font-weight:600}
+.t-ok{color:var(--ok)}.t-warn{color:var(--warn)}.t-bad{color:var(--bad)}.t-na{color:var(--na)}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 18px}
-th{text-align:left;font-weight:600;font-size:14px;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom}
-td{border-bottom:1px solid var(--rule);padding:9px 10px;vertical-align:top}
-td.r,th.r{text-align:right;white-space:nowrap}
-tr.me td{background:color-mix(in srgb,var(--coral) 9%,transparent);font-weight:600}
-.tag{display:inline-block;font-size:13px;line-height:1.5;padding:1px 8px;border-radius:3px;white-space:nowrap;border:1px solid currentColor}
-.ok{color:var(--mark)}
-.warn{color:var(--amber)}
-.risk{color:var(--coral)}
-.callout{border-left:4px solid var(--coral);background:color-mix(in srgb,var(--coral) 7%,transparent);padding:14px 18px;margin:0 0 20px;max-width:none}
-.callout.g{border-color:var(--mark);background:color-mix(in srgb,var(--mark) 7%,transparent)}
-.lrows{display:grid;gap:8px;margin:8px 0 18px}
-.lrow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:12px;align-items:center;font-size:15px}
-.ltrack{height:20px;background:var(--panel)}
-.lfill{height:100%;background:var(--mark)}
-.lrow.me .lfill{background:var(--coral)}
-.lrow.me{font-weight:700}
-.src{font-size:13px;color:var(--mute)}
-.verdict{font-size:20px;line-height:1.5;font-weight:600;max-width:60ch;margin:0 0 18px}
-.swot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--rule)}
-.swot>div{background:var(--bg);padding:18px 20px}
-.swot h4{margin:0 0 8px;font-size:17px}
-.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--green)}
-.road>div{padding:16px 18px 6px;border-right:1px solid var(--rule)}
-.road>div:last-child{border-right:0}
-.road h4{margin:0 0 2px;font-size:17px}
-.road .when{font-size:14px;color:var(--mute);margin:0 0 10px}
-details{border:1px solid var(--rule);border-radius:6px;padding:10px 16px;margin:0 0 12px}
-summary{cursor:pointer;font-weight:600;min-height:28px}
-.src-list li{font-size:14px;overflow-wrap:anywhere}
-a{color:var(--mark)}
-footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute)}
-@media(max-width:900px){.hgrid,.cols{grid-template-columns:minmax(0,1fr)}.cols3,.road{grid-template-columns:minmax(0,1fr)}.road>div{border-right:0;border-bottom:1px solid var(--rule)}.hgrid .chart{order:-1}}
-@media(max-width:600px){.swot{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:3em minmax(0,1fr) 4.6em 4.8em;gap:6px;font-size:13px}.lrow{grid-template-columns:5.6em minmax(0,1fr) 3em;font-size:14px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none;max-width:45%}.stack td:empty{display:none}.kpi b{font-size:26px}}
-@media print{nav.scroll{display:none}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:4px 0 14px}
+th{text-align:left;font-weight:600;font-size:13.5px;color:var(--mute);border-bottom:2px solid var(--ink);padding:7px 8px;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:8px;vertical-align:top}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:8px 0 6px}
+.stop{position:relative;padding:54px 12px 14px}
+.stop::before{content:"";position:absolute;left:0;right:0;top:22px;height:6px;background:var(--ok)}
+.stop.leak::before{background:var(--bad)}
+.stop.unk::before{background:repeating-linear-gradient(90deg,var(--na) 0 10px,transparent 10px 16px)}
+.stop::after{content:"";position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--bg);border:5px solid var(--ok)}
+.stop.leak::after{border-color:var(--bad)}
+.stop.unk::after{border-color:var(--na)}
+.stop b{display:block;font-size:15.5px;margin-bottom:4px}
+.stop p{font-size:14px;margin:0 0 6px;color:var(--mute)}
+.bars{display:grid;gap:9px;margin:8px 0 10px}
+.bar{display:grid;grid-template-columns:minmax(7em,13em) minmax(0,1fr) 4.4em;gap:10px;align-items:center;font-size:14.5px;cursor:default}
+.track{height:18px;background:var(--panel);border-radius:2px}
+.fill{height:100%;background:var(--ok);border-radius:0 3px 3px 0}
+.fill.bad{background:var(--bad)}
+.fill.na{background:repeating-linear-gradient(135deg,var(--na) 0 4px,transparent 4px 8px)}
+.bar .v{text-align:right;white-space:nowrap;font-family:"Inter Tight",Pretendard,sans-serif}
+.bar.me{font-weight:700}
+.fig{position:relative;height:340px;margin:8px 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Pretendard,sans-serif;fill:var(--ink)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.45;padding:7px 10px;border-radius:5px;max-width:270px;z-index:20;opacity:0;transition:opacity .12s;white-space:pre-line}
+.mx{display:grid;grid-template-columns:5.5em repeat(4,minmax(0,1fr));gap:3px;margin:10px 0 6px}
+.mx .h{font-size:13px;color:var(--mute);padding:4px 6px;align-self:end;font-weight:600}
+.mx .rl{font-size:13px;color:var(--mute);padding:8px 4px;display:flex;align-items:center;font-weight:600}
+.cell{background:var(--panel);min-height:96px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;border-radius:3px}
+.cell.hot{background:color-mix(in srgb,var(--bad) 13%,var(--bg));outline:2px solid color-mix(in srgb,var(--bad) 55%,transparent);outline-offset:-2px}
+.chip{font-size:13.5px;line-height:1.35;background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:4px 7px;cursor:default}
+.chip small{display:block;color:var(--mute);font-size:12.5px}
+.axisx{display:flex;justify-content:space-between;margin-left:5.5em;font-size:13px;color:var(--mute);padding:2px 4px}
+.fun{display:grid;gap:6px;margin:8px 0}
+.fs{display:grid;grid-template-columns:7em minmax(0,1fr) minmax(0,1.3fr) 6.5em;gap:14px;align-items:center;padding:12px 14px;border-left:6px solid var(--ok);background:var(--panel);border-radius:0 6px 6px 0}
+.fs.bad{border-left-color:var(--bad)}.fs.warn{border-left-color:var(--warn)}
+.fs b{font-size:16px}
+.fs .ev{font-size:14px;color:var(--mute)}
+.fs .fx{font-size:14.5px}
+.fs .lvl{text-align:right}
+.ie{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px}
+.ie .q{background:var(--panel);padding:12px;min-height:150px;border-radius:3px}
+.ie .q.win{background:color-mix(in srgb,var(--ok) 13%,var(--bg));outline:2px solid color-mix(in srgb,var(--ok) 50%,transparent);outline-offset:-2px}
+.ie .q h4{margin:0 0 8px;font-size:14px;color:var(--mute);font-weight:600}
+.ie .q .chip{display:inline-block;margin:0 4px 6px 0}
+.ie .yl{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;color:var(--mute);text-align:center;grid-row:1/3}
+.ie .xl{grid-column:1/3;display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding:2px 4px}
+.gantt{display:grid;grid-template-columns:minmax(10em,16em) repeat(12,minmax(0,1fr));gap:4px 2px;font-size:14px;align-items:center;min-width:640px}
+.gantt .wk{font-size:12.5px;color:var(--mute);text-align:center}
+.gantt .gl{padding:4px 8px 4px 0;line-height:1.35}
+.gantt .gb{height:22px;background:var(--ok);border-radius:3px;font-size:12px;color:#fff;padding:0 6px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.gantt .gb.w{background:var(--warn)}
+.gantt .gp{font-size:13px;color:var(--mute);font-weight:700;padding-top:10px;grid-column:1/-1;border-top:1px solid var(--rule)}
+.rk{display:grid;grid-template-columns:minmax(0,1.3fr) 7em minmax(0,1.6fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:14.5px;align-items:start}
+.meter{display:flex;gap:3px;padding:6px 0 4px}
+.meter i{flex:1;height:8px;border-radius:2px;background:var(--panel)}
+.meter.m3 i{background:var(--bad)}.meter.m2 i:nth-child(-n+2){background:var(--warn)}.meter.m1 i:first-child{background:var(--ok)}
+.big{font-family:"Inter Tight",Pretendard,sans-serif;font-size:clamp(34px,5vw,52px);line-height:1;font-weight:700;margin:6px 0 8px}
+.callout{border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,transparent);padding:12px 16px;margin:6px 0 16px;max-width:none}
+.callout.g{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,transparent)}
+details{border:1px solid var(--rule);border-radius:6px;padding:8px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:30px}
+.srcl li{font-size:13.5px;overflow-wrap:anywhere;margin-bottom:4px}
+a{color:var(--ok)}
+ul,ol{padding-left:1.2em;margin:0 0 12px}li{margin-bottom:5px}
+footer{padding:24px max(5vw,16px);font-size:13.5px;color:var(--mute)}
+@media(max-width:900px){.hgrid,.cols{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr)}.stop{padding:6px 12px 14px 52px}.stop::before{left:22px;right:auto;top:0;bottom:0;width:6px;height:auto}.stop::after{left:12px;top:6px}.fs{grid-template-columns:minmax(0,1fr) auto}.fs .ev,.fs .fx{grid-column:1/-1}.fs .lvl{grid-row:1;grid-column:2}.rk{grid-template-columns:minmax(0,1fr) 6em}.rk>div:last-child{grid-column:1/-1}}
+@media(max-width:640px){.sig{grid-template-columns:8em repeat(3,minmax(0,1fr)) 4.2em;font-size:13px}.mx{grid-template-columns:3.4em repeat(4,minmax(0,1fr))}.mx .h,.mx .rl{font-size:12px;padding:3px}.axisx{margin-left:3.4em}.cell{min-height:70px;padding:4px;gap:4px}.chip{font-size:12px;padding:3px 4px}.chip small{display:none}.bar{grid-template-columns:7.5em minmax(0,1fr) 3.8em;font-size:13.5px}.gantt .gb{font-size:0}table{font-size:13px}th,td{padding:6px 4px}.ie .q{padding:8px;min-height:120px}}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+@media print{nav.scroll{display:none}.hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
 
-<header class="hero band">
-<div class="wrap">
-<p class="meta">컨설팅 분석자료 · 바이오센서연구소㈜(브랜드 프란츠 FRANZ) · 기준일 2026년 12월 10일</p>
-<h1>프란츠는 '붙이는 스킨케어'로 컸지만, 매출이 꺾이고 자본이 잠식됐습니다</h1>
-<p class="lede">투명 선패치와 CJ온스타일 홈쇼핑으로 2024년 매출 100억 원을 넘겼습니다. 그런데 2025년 매출이 28% 줄었고 순손실은 48억 원으로 커졌습니다. 기술 자산은 분명합니다. 지금 필요한 것은 브랜드를 '패치 테크' 하나로 모으는 것, 채널 의존도와 가격을 바로잡는 것, 그리고 재무를 복구하는 것입니다.</p>
+<header class="hero band"><div class="wrap">
+<p class="meta">마케팅 진단 · 프란츠(FRANZ, 바이오센서연구소㈜) · 기준일 2026년 12월 10일</p>
+<h1>프란츠의 마케팅은 CJ 홈쇼핑 방송 하나로 돌아가고, '다시 바를 필요 없는 선케어'가 가장 필요한 고객에게는 닿지 않습니다</h1>
+<p class="lede">12개 채널 중 제대로 작동하는 곳은 CJ온스타일과 올리브영뿐입니다. 홈쇼핑을 본 고객이 네이버에서 검색해도 브랜드스토어나 체험단 리뷰가 보이지 않습니다. 러닝족, 남성, 방한 외국인, 피부과 시술 고객처럼 빠르게 크는 시장은 아직 비어 있습니다.</p>
 <div class="hgrid">
-<div class="kpis">
-<div class="kpi"><span>2025 매출</span><b>72.6억</b><small>2024년 100.6억 대비 −27.8%</small></div>
-<div class="kpi bad"><span>2025 순손실</span><b>−48.3억</b><small>2024년 −3.1억에서 확대</small></div>
-<div class="kpi bad"><span>2025 말 자본총계</span><b>−49.3억</b><small>자본금 15.2억, 완전자본잠식 추정</small></div>
-<div class="kpi"><span>선패치 누적 판매(회사 발표)</span><b>2,000만 장</b><small>2023년 4월 100만 장에서 증가</small></div>
-<div class="kpi"><span>생성형 AI 검색(GEO) 점수</span><b>9 / 25</b><small>경쟁사 12곳 중 최하위, 1위 메디큐브 24점</small></div>
-<div class="kpi"><span>임직원 / 1인당 매출</span><b>약 25명</b><small>1인당 약 2.9억 원(2025)</small></div>
+<div class="board" aria-label="채널별 마케팅 활동 신호판">
+<h2>채널 신호판: 공개 자료로 확인한 2026년 활동 수준</h2>
+<div class="key"><span><i style="background:#7fe0bd"></i>작동</span><span><i style="background:#f2c45a"></i>약함</span><span><i style="background:#ff8a76"></i>흔적 없음</span><span><i style="background:repeating-linear-gradient(135deg,rgba(255,255,255,.45) 0 3px,transparent 3px 6px)"></i>외부에서 확인 불가</span></div>
+<div class="sig l3" data-tip="2023-03 입점 뒤 선패치 부문 1위, 2025년 선패치 카테고리 단독 방송"><span>CJ온스타일 홈쇼핑</span><i class="seg"></i><i class="seg"></i><i class="seg"></i><span class="lv">작동</span></div>
+<div class="sig l2" data-tip="스팟패치 듀오 2026 어워즈 MD's PICK. 선패치 순위는 3월 4위에서 7월 20위권으로 하락"><span>올리브영</span><i class="seg"></i><i class="seg"></i><i class="seg"></i><span class="lv">작동</span></div>
+<div class="sig lq" data-tip="파워링크·브랜드검색·쇼핑검색광고의 실제 노출은 이번 조사 환경에서 볼 수 없었음"><span>네이버 검색광고</span><i class="seg"></i><i class="seg"></i><i class="seg"></i><span class="lv">확인 불가</span></div>
+<div class="sig l0" data-tip="브랜드스토어·스마트스토어·쇼핑라이브 색인 0건"><span>네이버 스토어·라이브</span><i class="seg"></i><i class="seg"></i><i class="seg"></i><span class="lv">없음</span></div>
+<div class="sig l0" data-tip="'협찬·원고료' 표기 블로그 0건, 레뷰 등 체험단 캠페인 0건"><span>블로그 체험단</span><i class="seg"></i><i class="seg"></i><i class="seg"></i><span class="lv">없음</span></div>
+<div class="sig l1" data-tip="유튜버 모리녀 공구, 크리에이터 '시네' 콘텐츠 누적 1,000만 회"><span>인플루언서 공구</span><i class="seg"></i><i class="seg"></i><i class="seg"></i><span class="lv">약함</span></div>
+<div class="sig l1" data-tip="인스타그램 국내 1.2만, 글로벌 2.9만. 브랜드 유튜브 활동 미미"><span>자사 SNS·유튜브</span><i class="seg"></i><i class="seg"></i><i class="seg"></i><span class="lv">약함</span></div>
+<div class="sig l0" data-tip="연예인 모델, TV·디지털 브랜드 광고 흔적 없음. 경쟁사는 광고비가 매출의 17~23%"><span>셀럽·브랜드 광고</span><i class="seg"></i><i class="seg"></i><i class="seg"></i><span class="lv">없음</span></div>
+<div class="sig l1" data-tip="2025 KLPGA E1 후원, 한강 3종 축제 이후 2026년 흔적 없음"><span>스포츠 후원</span><i class="seg"></i><i class="seg"></i><i class="seg"></i><span class="lv">끊김</span></div>
+<div class="sig l1" data-tip="#franzpartner 크리에이터, 틱톡샵 한 리스팅 510개 판매, 'scam?' 검증 영상 노출"><span>미국 틱톡·아마존</span><i class="seg"></i><i class="seg"></i><i class="seg"></i><span class="lv">약함</span></div>
+<div class="sig l0" data-tip="카카오 선물하기·톡채널, 29CM·무신사 색인 0건"><span>카카오·패션몰</span><i class="seg"></i><i class="seg"></i><i class="seg"></i><span class="lv">없음</span></div>
+<div class="sig l1" data-tip="2026년 검색되는 보도자료는 11월 MD's PICK 1건"><span>PR·보도</span><i class="seg"></i><i class="seg"></i><i class="seg"></i><span class="lv">약함</span></div>
+<p class="foot">줄마다 마우스를 올리면 근거가 보입니다. 공개 웹에서 확인한 흔적 기준이라 회사 내부 집행 내역과 다를 수 있습니다.</p>
 </div>
-<div class="chart" aria-label="연도별 매출과 순이익">
-<h3>연도별 매출(막대)과 순이익(오른쪽 열), 단위 억 원</h3>
-<div class="rows">
-<div class="row"><span class="num">2017</span><div class="track"><div class="fill" style="width:13.9%"></div></div><span class="bar-v">14</span><span class="ni">–</span></div>
-<div class="row"><span class="num">2018</span><div class="track"><div class="fill" style="width:29.8%"></div></div><span class="bar-v">30</span><span class="ni">–</span></div>
-<div class="row"><span class="num">2019</span><div class="track"><div class="fill est" style="width:49.7%"></div></div><span class="bar-v">50 추정</span><span class="ni">–</span></div>
-<div class="row"><span class="num">20~22</span><div class="track"><em>공개 자료 미확보</em></div><span class="bar-v">?</span><span class="ni">–</span></div>
-<div class="row"><span class="num">2023</span><div class="track"><div class="fill" style="width:86%"></div></div><span class="bar-v">86.5</span><span class="ni">+1.3</span></div>
-<div class="row"><span class="num">2024</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="bar-v">100.6</span><span class="ni neg">−3.1</span></div>
-<div class="row"><span class="num">2025</span><div class="track"><div class="fill drop" style="width:72.2%"></div></div><span class="bar-v">72.6</span><span class="ni neg">−48.3</span></div>
-</div>
-<p class="note">2017~2019년은 한국경제(2020-01-03) 인터뷰 수치, 2019년은 당시 전망치입니다. 2023~2025년은 인크루트·사람인·혁신의숲 집계로, DART 원문 대조가 필요합니다.</p>
+<div class="stats">
+<div class="stat"><span>선패치 누적 판매</span><b>2,000만 장</b><small>회사 발표. 2023-04에는 100만 장</small></div>
+<div class="stat"><span>'선패치' 네이버 월 검색</span><b class="n">1,300</b><small>PC 110, 모바일 1,190. 카테고리 자체가 아직 작음</small></div>
+<div class="stat bad"><span>EGF 앰플 정가 대비 실판매가</span><b>−62~67%</b><small>정가 75,000원, 오픈마켓 2.5~2.8만 원</small></div>
+<div class="stat bad"><span>AI 검색 노출(GEO)</span><b>9 / 25</b><small>경쟁 12개 브랜드 중 최하위</small></div>
+<div class="stat wide"><span>가장 큰 빈자리</span><b>러닝 · 남성 · 외국인</b><small>러닝 참여율 1.6배, 올리브영 남성 선케어 +346%, 올리브영 오프라인 매출의 33%가 외국인. 세 곳 모두 프란츠 침투도는 '낮음' 이하</small></div>
 </div>
 </div>
-</div>
-</header>
+</div></header>
 
 <nav class="scroll" aria-label="섹션 바로가기">
-<a href="#summary">핵심 진단</a><a href="#company">기업·재무</a><a href="#portfolio">사업 포트폴리오</a><a href="#market">업계 환경</a><a href="#channel">채널</a><a href="#marketing">마케팅·키워드</a><a href="#geo">경쟁사 GEO</a><a href="#swot">SWOT</a><a href="#roadmap">실행 로드맵</a><a href="#questions">미팅 질문</a><a href="#sources">출처·한계</a>
+<a href="#naver">네이버 광고</a><a href="#media">다른 광고·미디어</a><a href="#timeline">활동 타임라인</a><a href="#customers">고객 지도</a><a href="#funnel">퍼널 누수</a><a href="#message">메시지 리스크</a><a href="#compete">경쟁사·AI 검색</a><a href="#fix">개선 과제</a><a href="#plan">90일 계획</a><a href="#check">미팅 체크리스트</a><a href="#sources">출처</a>
 </nav>
 
 <main>
-<section id="summary" class="band"><div class="wrap">
-<h2>핵심 진단: 기술 브랜드가 세 개의 얼굴로 갈라져 있습니다</h2>
-<p class="sub">조사 결과를 다섯 가지 판단으로 요약했습니다. 각 판단 아래 근거가 이어집니다.</p>
-<div class="cols">
-<div>
-<h3>1. 성장 엔진은 원조 마스크가 아니라 선패치였습니다</h3>
-<p>2017년 미세전류 마스크팩으로 출발했지만, 실제 성장은 2022년 7월 공개한 투명 선패치에서 나왔습니다. 2023년 3월 CJ온스타일에 입점한 뒤 선패치 부문 1위에 올랐고, 매출이 2024년 100억 원까지 갔습니다.</p>
-<h3>2. 2025년에 매출과 수익성이 함께 무너졌습니다</h3>
-<p>매출은 −27.8%, 순손실은 48억 원(매출의 67%)입니다. 자본총계는 −49억 원입니다. 손실의 원인(재고 손상, 판관비, 일회성 비용)이 공개되지 않아 미팅에서 가장 먼저 확인해야 합니다.</p>
-<h3>3. 채널과 가격 구조가 취약합니다</h3>
-<p>홈쇼핑은 사실상 CJ온스타일 한 곳입니다. 주력 EGF 앰플은 정가 75,000원인데 오픈마켓에서 24,750~28,200원(정가 대비 62~67% 할인)에 팔려 가격 신뢰가 무너져 있습니다.</p>
+<section id="naver" class="band"><div class="wrap">
+<h2 class="t">네이버: 홈쇼핑에서 생긴 관심이 검색 단계에서 새어 나갑니다</h2>
+<p class="sub">TV홈쇼핑 구매자의 60% 이상이 50·60대입니다. 이들은 방송을 본 뒤 네이버에서 브랜드를 검색해 확인합니다. 그 경로를 따라가며 프란츠가 고객을 받아내는 지점과 놓치는 지점을 표시했습니다.</p>
+<div class="route" role="list" aria-label="홈쇼핑 시청자의 네이버 검색 경로">
+<div class="stop" role="listitem"><b>방송 시청</b><p>CJ온스타일 선패치·EGF 앰플 방송, 매진 이력</p><span class="tag t-ok">작동</span></div>
+<div class="stop unk" role="listitem"><b>'프란츠' 검색</b><p>브랜드검색·파워링크 집행 여부를 외부에서 볼 수 없음. 인명 '프란츠 카프카'와 검색어가 겹침</p><span class="tag t-na">확인 불가</span></div>
+<div class="stop leak" role="listitem"><b>상품 비교</b><p>브랜드스토어·스마트스토어 없음. 쇼핑 탭에서는 오픈마켓 최저가와 제3자 리셀러가 먼저 보일 가능성</p><span class="tag t-bad">누수</span></div>
+<div class="stop leak" role="listitem"><b>후기 확인</b><p>협찬 블로그 0건. 리뷰는 자사몰·CJ 안에 갇혀 있고 외부 플랫폼 리뷰는 화해 약 700건 수준</p><span class="tag t-bad">누수</span></div>
+<div class="stop leak" role="listitem"><b>구매</b><p>정가 75,000원 대비 60%대 할인가에서 구매. 매출이 브랜드가 아닌 리셀러로 빠짐</p><span class="tag t-bad">누수</span></div>
 </div>
+<div class="cols" style="margin-top:18px">
 <div>
-<h3>4. 브랜드가 채널마다 다른 이름으로 인식됩니다</h3>
-<p>홈쇼핑에서는 'EGF 볼륨 앰플', 올리브영에서는 '패치 브랜드', 해외와 AI 검색에서는 '미세전류 마스크'입니다. 셋을 묶는 공통 서사가 없어 마케팅비가 분산됩니다.</p>
-<h3>5. 검색과 AI 답변에서 존재감이 약합니다</h3>
-<p>GEO 점수는 25점 만점에 9점으로 경쟁사 12곳 중 최하위입니다. 위키·나무위키 문서가 없고 외부 리뷰가 적습니다. 다만 '미세전류 마스크' 질문에서는 AI가 프란츠를 1순위로 답해, 선점할 수 있는 영역이 하나 있습니다.</p>
-<div class="callout g"><b>권고 방향.</b> ① 재무 진단과 SKU 정리로 손실을 멈추고, ② '바르지 않고 붙이는 스킨케어 테크'로 브랜드를 하나로 묶고, ③ CJ 홈쇼핑은 현금 창출원으로 유지하되 올리브영 패치 카테고리와 미국·일본 패치 시장으로 무게중심을 옮기는 3단계를 권합니다.</div>
-</div>
-</div>
-</div></section>
-
-<section id="company" class="band"><div class="wrap">
-<h2>기업·재무: 25명 규모의 서울대 기술기업, 2025년 완전자본잠식 추정</h2>
-<p class="sub">공개된 집계 사이트와 보도를 교차 확인했습니다. 대표자와 재무는 등기부와 감사보고서로 최종 확인이 필요합니다.</p>
-<div class="cols">
-<div class="scroll"><table class="stack">
-<thead><tr><th>항목</th><th>내용</th></tr></thead>
-<tbody>
-<tr><td>법인명</td><td>바이오센서연구소㈜ (영문 BioSensor Laboratories). 사명 변경 근거 없음</td></tr>
-<tr><td>설립 / 브랜드</td><td>2013-06-05 설립, 2017년 프란츠 론칭</td></tr>
-<tr><td>대표</td><td>창업자 장명훈(2024-06 해외 인터뷰 CEO). 최근 사람인·TheVC·공식몰은 정석근으로 표기 <span class="tag warn">교체 시점 미확인</span></td></tr>
-<tr><td>본사</td><td>서울 관악구(서울대 캠퍼스 내 → 봉천로 이전 추정)</td></tr>
-<tr><td>자본금 / 인원</td><td>15억 1,553만 원 / 약 24~25명(국민연금 기준)</td></tr>
-<tr><td>핵심 기술</td><td>Tissue X™: 전원 없이 염도차로 미세전류를 만드는 경피전달 기술. 특허 12건(서울경제)~17건(TheVC) 주장</td></tr>
-<tr><td>해외</td><td>FRANZ Skincare USA(LA) D2C·의료기관 전용 'Dr. FRANZ', 일본 공식몰, 미국 상표 4건</td></tr>
-<tr><td>투자</td><td>2019-03 시리즈A(일본 기업, 금액 비공개). CB Insights는 $0.88M 표기</td></tr>
-</tbody></table></div>
-<div>
+<h3>네이버 광고 상품별 현황</h3>
 <div class="scroll"><table>
-<thead><tr><th>연도</th><th class="r">매출액</th><th class="r">순이익</th><th class="r">자본총계</th></tr></thead>
+<thead><tr><th>광고·자산</th><th>현황</th><th>판단</th></tr></thead>
 <tbody>
-<tr><td>2023</td><td class="r">86.5억</td><td class="r">+1.3억</td><td class="r">+2.1억</td></tr>
-<tr><td>2024</td><td class="r">100.6억</td><td class="r risk">−3.1억</td><td class="r risk">−1.0억</td></tr>
-<tr><td>2025</td><td class="r">72.6억</td><td class="r risk">−48.3억</td><td class="r risk">−49.3억</td></tr>
+<tr><td>브랜드검색</td><td>집행 여부 확인 불가</td><td><span class="tag t-na">실측 필요</span></td></tr>
+<tr><td>파워링크(검색광고)</td><td>'선패치', 'EGF 앰플' 등 카테고리 키워드 입찰 여부 확인 불가</td><td><span class="tag t-na">실측 필요</span></td></tr>
+<tr><td>쇼핑검색광고</td><td>스토어가 없으면 구조상 집행이 제한적</td><td><span class="tag t-warn">약함 추정</span></td></tr>
+<tr><td>브랜드스토어·스마트스토어</td><td>색인 0건</td><td><span class="tag t-bad">없음</span></td></tr>
+<tr><td>쇼핑라이브</td><td>방송 기록 0건</td><td><span class="tag t-bad">없음</span></td></tr>
+<tr><td>블로그 체험단·협찬</td><td>표기 블로그 0건, 체험단 플랫폼 캠페인 0건</td><td><span class="tag t-bad">없음</span></td></tr>
+<tr><td>지식iN·카페</td><td>확인 불가</td><td><span class="tag t-na">실측 필요</span></td></tr>
 </tbody></table></div>
-<p class="src">출처: 인크루트 재무현황, 사람인, 캐치, 혁신의숲(2026년 조회). 영업이익·자산총계·2020~2022년 실적은 미확보입니다.</p>
-<div class="callout"><b>재무 해석.</b> 2024년부터 자본이 마이너스로 돌아섰고, 2025년 손실로 잠식 폭이 자본금의 3배를 넘었습니다. 외부 자금 조달, 전략적 투자자 유치, 감자·출자전환 같은 자본 확충 계획이 없으면 홈쇼핑 재고 선매입이나 해외 확장 같은 운전자본 집약형 성장은 어렵습니다. 2020년에 밝힌 '매출 200억 목표'와 비교하면 실적은 계획의 절반 수준입니다.</div>
+</div>
+<div>
+<h3>네이버 검색 수요: 카테고리가 아직 작습니다</h3>
+<div class="bars">
+<div class="bar" data-tip="keyzard 캐시, 기준 시점 불명. PC 110 + 모바일 1,190"><span>선패치</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">1,300</span></div>
+<div class="bar" data-tip="modan.kr 블로그랩. PC 260 + 모바일 800, 포화"><span>앰플 추천</span><div class="track"><div class="fill" style="width:81.5%"></div></div><span class="v">1,060</span></div>
+<div class="bar" data-tip="공개된 수치 없음. 네이버 키워드도구로 조회 필요"><span>골프·러닝·남자 선크림, 스팟패치</span><div class="track"><div class="fill na" style="width:100%"></div></div><span class="v">실측</span></div>
+</div>
+<p class="src">월간 검색량(PC+모바일). 공개 캐시 수치라 시점이 불분명합니다.</p>
+<div class="callout g"><b>해석.</b> '선패치'는 월 1,300회 수준의 작은 카테고리입니다. 검색광고 입찰 경쟁보다 '골프 선크림', '러닝 선크림', '선크림 덧바르기' 같은 상황 키워드로 수요를 끌어오는 편이 효율적입니다. 그보다 먼저 브랜드검색과 스토어로 홈쇼핑 유입을 받아내야 합니다.</div>
 </div>
 </div>
 </div></section>
 
-<section id="portfolio" class="band"><div class="wrap">
-<h2>사업 포트폴리오: 매출은 패치에서, 서사는 마스크에서 나옵니다</h2>
-<p class="sub">제품군별 역할과 근거를 정리했습니다. 판정은 컨설턴트 관점의 의견입니다.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>제품군</th><th>대표 제품·가격</th><th>주 채널</th><th>성과 근거</th><th>판정</th></tr></thead>
+<section id="media" class="band"><div class="wrap">
+<h2 class="t">다른 광고·미디어: 성과가 나온 곳은 있지만 이어지지 않았습니다</h2>
+<p class="sub">채널별로 무엇을 했고 무엇이 문제인지 정리했습니다.</p>
+<div class="scroll"><table>
+<thead><tr><th>채널</th><th>집행 내용(관측)</th><th>잘된 점</th><th>문제</th></tr></thead>
 <tbody>
-<tr><td>투명 선패치</td><td>네이키드 선쉴드 패치(펩타이드→스템→EGF 4세대), 5매 24,000원</td><td>CJ온스타일, 코스트코, 올리브영</td><td>누적 2,000만 장(회사 발표), CJ 선패치 카테고리 2025년 단독 방송, 2025-03 56회분 매진</td><td><span class="tag ok">핵심 성장축</span></td></tr>
-<tr><td>스팟패치</td><td>네이키드 스팟 패치 듀오 72매, 약 8,500원</td><td>올리브영</td><td>입점 6개월 만에 2026 올리브영 어워즈 MD's PICK, 헬스 온라인 1위, 미국 틱톡 시딩 조회 210만</td><td><span class="tag ok">신규 성장축</span></td></tr>
-<tr><td>EGF 앰플</td><td>EGF 인텐시브 볼륨 앰플 50ml, 정가 75,000원</td><td>CJ온스타일, 오픈마켓</td><td>사전예약 1시간 완판(2024-09), 홈쇼핑 3개월 5만 개, 자사몰 리뷰 3,603건</td><td><span class="tag warn">현금창출, 가격 붕괴</span></td></tr>
-<tr><td>미세전류 마스크</td><td>에테르넘 럭스 1회 15,200원, 골드 키트 5회 300,000원</td><td>자사몰, 해외, 의료채널</td><td>미국 어워즈 2019·2020, AI 검색 '미세전류' 1순위. 리뷰 불만은 '체감 부족·번거로움·고가'</td><td><span class="tag warn">브랜드 자산, 매출 기여 작음</span></td></tr>
-<tr><td>선크림·토너·부스터</td><td>펩타이드 선크림 33,000원, 멜리시카 토너, PDRN 엑소좀 부스터 60,000원</td><td>CJ, 컬리</td><td>리뷰 소수(화해 선크림 약 5건)</td><td><span class="tag risk">SKU 정리 후보</span></td></tr>
+<tr><td><b>CJ온스타일</b><br><span class="tag t-ok">핵심</span></td><td>2024-03 원플랫폼 캠페인(모바일 라이브 → TV → T커머스). 겟잇뷰티(소이현), 최화정쇼, 뷰티풀샵 편성</td><td>선패치 매출 300%↑, 2025년 선패치 카테고리 단독 방송, 매진 반복</td><td>최대 75% 할인 소구가 오픈마켓으로 번져 정가 붕괴. 다른 홈쇼핑 편성 이력 없음</td></tr>
+<tr><td><b>올리브영</b><br><span class="tag t-ok">성장</span></td><td>2026-05경 스팟패치 입점, 96매 기획세트</td><td>입점 6개월 만에 MD's PICK, 헬스 온라인 1위</td><td>선패치는 이지듀 투명 패치와 저가 하이드로겔(식물나라 5,800원) 사이에 끼어 순위 하락</td></tr>
+<tr><td><b>인플루언서</b><br><span class="tag t-warn">산발적</span></td><td>유튜버 모리녀 공구, 숏뜨 크리에이터 '시네'</td><td>'시네' 콘텐츠 누적 1,000만 회</td><td>조회수가 브랜드 계정·검색으로 쌓이지 않음. 상시 프로그램 없음</td></tr>
+<tr><td><b>미국 틱톡·아마존</b><br><span class="tag t-warn">약함</span></td><td>#franzpartner 유료 크리에이터, 틱톡샵 공식 숍, 아마존 리스팅</td><td>화해 시딩으로 스팟패치 210만 뷰(회사·플랫폼 발표)</td><td>"사기 아냐?" 검증 영상이 상위 노출. 틱톡샵 판매 510개, 아마존 카테고리 오분류(공예용품), 자사몰 품절</td></tr>
+<tr><td><b>스포츠·오프라인</b><br><span class="tag t-bad">끊김</span></td><td>2025 KLPGA E1 채리티 오픈 공식 후원, 한강 3종 축제 스페셜 에디션</td><td>제품 효익(땀, 재도포)과 정확히 맞는 무대</td><td>2026년 후속 없음. 2026 한강 축제 협찬은 오뚜기로 넘어감</td></tr>
+<tr><td><b>자사 SNS·PR</b><br><span class="tag t-warn">약함</span></td><td>인스타그램 1.2만/2.9만, 2023 유튜브 캠페인, 2026 보도자료 1건</td><td>기술 스토리(서울대, NBC, IMCAS) 보유</td><td>2023년 자산을 반복 사용하고 새 뉴스가 없음</td></tr>
 </tbody></table></div>
-<div class="cols3">
-<div class="panel"><h4>숫자 정합성 확인 필요</h4><p>선패치 누적이 2024년 3월 400만 장에서 이후 2,000만 장으로 급증합니다. '장(1매)' 기준인지 '세트' 기준인지, 1매 평균 판매가가 얼마인지 확인해야 매출과 맞는지 판단할 수 있습니다.</p></div>
-<div class="panel"><h4>규제 리스크</h4><p>식약처는 자외선 차단 패치(필름·원단)를 화장품이 아니라고 공지했습니다. 'UV 차단' 광고와 'EGF 재생·볼륨 채움' 표현은 2025년 1월 개정 광고지침의 단속 대상이 될 수 있습니다.</p></div>
-<div class="panel"><h4>공통 분모</h4><p>선패치, 스팟패치, 미세전류 마스크는 모두 '피부에 붙여 성분을 전달하는' 포맷입니다. 이 공통점이 브랜드를 하나로 묶을 축이 됩니다.</p></div>
-</div>
-</div></section>
-
-<section id="market" class="band"><div class="wrap">
-<h2>업계 환경: 수출은 호황, 프란츠의 주력 채널은 하락</h2>
-<p class="sub">K뷰티 전체는 사상 최대 수출을 기록 중이지만, 성장은 해외 온라인과 올리브영으로 옮겨 갔고 TV홈쇼핑은 구조적으로 줄고 있습니다.</p>
 <div class="cols">
 <div>
-<h3>화장품 수출, 억 달러</h3>
-<div class="lrows">
-<div class="lrow"><span>2024</span><div class="ltrack"><div class="lfill" style="width:73.4%"></div></div><span class="num">102</span></div>
-<div class="lrow"><span>2025</span><div class="ltrack"><div class="lfill" style="width:82%"></div></div><span class="num">114</span></div>
-<div class="lrow"><span>2026 1~11월</span><div class="ltrack"><div class="lfill" style="width:100%"></div></div><span class="num">139</span></div>
+<h3>광고비 비중: 경쟁사는 매출의 17~23%를 씁니다</h3>
+<div class="bars">
+<div class="bar" data-tip="2025년 광고선전비 1,205억 원 / 매출 5,198억 원"><span>달바</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">23.2%</span></div>
+<div class="bar" data-tip="2025년 연간 광고선전비 비중. 장원영 모델, 부스터 프로 X2 TV CF"><span>메디큐브(APR)</span><div class="track"><div class="fill" style="width:75.4%"></div></div><span class="v">17.5%</span></div>
+<div class="bar me" data-tip="광고선전비 비공개. 브랜드 광고 흔적이 없고 CJ 방송이 광고 역할을 대신함"><span>프란츠</span><div class="track"><div class="fill na" style="width:100%"></div></div><span class="v">미공개</span></div>
 </div>
-<p class="src">식약처(2026-01-09 뉴시스), 산업부 1~11월 누계 138.95억 달러(+34.2%).</p>
+<p class="src">시대(2026-04-14, 2026-04-01). 광고선전비/매출 비중.</p>
+</div>
+<div>
+<h3>프란츠 규모에서 따라 할 수 있는 모델</h3>
+<p>메디큐브식 셀럽 TV 광고는 매출 70억대 규모에 맞지 않습니다. 참고할 사례는 두 가지입니다.</p>
 <ul>
-<li>2025년 미국(22억 달러)이 처음으로 중국(20억)을 제치고 1위가 됐습니다. 일본은 11억 달러입니다.</li>
-<li>중소기업 수출 비중이 72.5%로, 성장은 인디 브랜드가 이끕니다. 대기업은 4년 연속 감소했습니다.</li>
-<li>일본 수입화장품 시장에서 한국 점유율은 33.5%로 3년 연속 1위입니다(1Q26).</li>
-<li>해외 K뷰티 온라인 판매의 54%가 미국입니다(Euromonitor 2026-08). 아마존과 틱톡샵이 성장을 주도합니다.</li>
+<li><b>바이오던스:</b> 하이드로겔 마스크 하나를 아마존·틱톡에서 키워 해외 매출 80% 이상을 만들었습니다.</li>
+<li><b>Hero(미국 여드름 패치):</b> 패치 하나로 미국에서 6.3억 달러에 인수됐습니다.</li>
 </ul>
+<p>두 곳 모두 셀럽 없이 '한 가지 포맷 + 리뷰·UGC 축적'으로 컸습니다. 프란츠의 스팟패치와 선패치가 바로 그 포맷입니다.</p>
+</div>
+</div>
+</div></section>
+
+<section id="timeline" class="band"><div class="wrap">
+<h2 class="t">활동 타임라인: 2025년 상반기 이후 마케팅이 눈에 띄게 줄었습니다</h2>
+<p class="sub">공개적으로 확인된 마케팅 활동을 분야별로 찍었습니다. 점에 마우스를 올리면 내용이 보입니다. 2026년은 올리브영을 빼면 거의 비어 있습니다.</p>
+<div class="fig" id="tl" role="img" aria-label="2023년부터 2026년까지 분야별 마케팅 활동 타임라인"><svg></svg></div>
+<details><summary>타임라인을 표로 보기</summary><div class="scroll"><table id="tltable"><thead><tr><th>시점</th><th>분야</th><th>활동</th></tr></thead><tbody></tbody></table></div></details>
+</div></section>
+
+<section id="customers" class="band"><div class="wrap">
+<h2 class="t">고객 지도: 지금 고객은 5060 홈쇼핑·골프, 놓치는 고객은 러닝·남성·외국인·시술 후 고객</h2>
+<p class="sub">세그먼트마다 매력도(제품 적합도와 성장성의 평균, 컨설턴트 평가)와 프란츠의 현재 침투도를 놓았습니다. 붉은 칸이 '크고 잘 맞는데 비어 있는' 시장입니다. 칩에 마우스를 올리면 근거가 보입니다.</p>
+<div class="mx" role="table" aria-label="세그먼트 기회 매트릭스">
+<div></div><div class="h">침투 없음</div><div class="h">낮음</div><div class="h">중간</div><div class="h">높음</div>
+<div class="rl">매력도 높음</div>
+<div class="cell hot"><span class="chip" data-tip="파크골프 협회 회원 4.5만 → 22.98만(5년 새 5배). 홈쇼핑 5060 고객과 겹치고 경쟁 선패치가 사실상 없음">파크골프 시니어<small>회원 23만, 5배</small></span><span class="chip" data-tip="올리브영 맨즈 선케어 +346%(2025). 골프 인구의 약 66%가 남성인데 소구는 여성 기미 중심">남성 선케어<small>OY +346%</small></span></div>
+<div class="cell hot"><span class="chip" data-tip="러닝 참여율 4.8% → 7.7%. 대회 연 400여 개, 참가자 60% 이상이 2030. 코오롱 MODELO, 파티온이 진입">러닝·2030<small>참여율 1.6배</small></span><span class="chip" data-tip="외래관광객 1,870만. 올리브영 오프라인 매출의 33%가 외국인, 미국인 구매 상위 10개 중 5개가 선케어">방한 외국인<small>OY 매출 33%</small></span><span class="chip" data-tip="에스테틱 시장 약 10.3조(추정), 외국인 피부과 환자 131만(+86%). 시술 후 2~3시간마다 덧바르기 권고">피부과 시술 후<small>외국인 131만</small></span><span class="chip" data-tip="미국 여드름 패치 약 7.2억 달러(추정), 미국 K뷰티 20억 달러(+37%)">미국 패치 시장<small>약 $720M</small></span></div>
+<div class="cell"><span class="chip" data-tip="올리브영 회원 73%가 MZ. 스팟패치 MD's PICK으로 막 열린 축">2030 트러블 고객<small>OY 스팟패치</small></span></div>
+<div class="cell"></div>
+<div class="rl">중간</div>
+<div class="cell"><span class="chip" data-tip="낚시 인구 720만(해수부). 장시간 자외선 노출">낚시<small>720만</small></span></div>
+<div class="cell"><span class="chip" data-tip="자전거 참여율 5.8%. 헬멧·고글 아래 광대 부위 노출">자전거<small>참여율 5.8%</small></span></div>
+<div class="cell"><span class="chip" data-tip="등산 참여율 17.1%(+5.0%p, 전 종목 최대 증가). 초기 구매층">등산<small>+5.0%p</small></span><span class="chip" data-tip="골프 참가자 581만(2025). 2023년 624만에서 감소, 내장객 3년 연속 감소">필드 골프<small>581만, 감소</small></span></div>
+<div class="cell"></div>
+<div class="rl">낮음</div>
+<div class="cell"><span class="chip" data-tip="캠핑 인구 546만~700만, 감소세">캠핑<small>감소</small></span></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"><span class="chip" data-tip="TV홈쇼핑 구매 60% 이상이 5060. 방송매출은 4년 연속 감소해 포화 신호">5060 홈쇼핑 여성<small>핵심, 포화</small></span></div>
+</div>
+<div class="axisx"><span>← 아직 닿지 않은 곳</span><span>이미 잡고 있는 곳 →</span></div>
+<p class="src">매력도와 침투도는 아래 규모·성장 데이터와 공개 마케팅 활동을 근거로 한 컨설턴트 평가입니다.</p>
+<div class="cols" style="margin-top:20px">
+<div>
+<h3>성장 속도: 기존 무대는 줄고, 빈 무대는 커집니다</h3>
+<div class="bars">
+<div class="bar" data-tip="올리브영 맨즈에딧 선케어 매출, 2025 vs 2024"><span>남성 선케어(올리브영)</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">+346%</span></div>
+<div class="bar" data-tip="올리브영 선케어 매출, 2025년 7~9월 전년 대비"><span>올리브영 선케어</span><div class="track"><div class="fill" style="width:81.2%"></div></div><span class="v">+281%</span></div>
+<div class="bar" data-tip="무신사 '러닝' 검색량, 2026-02"><span>러닝 검색(무신사)</span><div class="track"><div class="fill" style="width:75.7%"></div></div><span class="v">+262%</span></div>
+<div class="bar" data-tip="외국인 피부과 환자 70.5만 → 131.3만(2025)"><span>외국인 피부과 환자</span><div class="track"><div class="fill" style="width:24.9%"></div></div><span class="v">+86%</span></div>
+<div class="bar" data-tip="NIQ, 2025 미국 K뷰티 매출 20억 달러"><span>미국 K뷰티</span><div class="track"><div class="fill" style="width:10.7%"></div></div><span class="v">+37%</span></div>
+<div class="bar" data-tip="골프 참가자 624만(2023) → 581만(2025)"><span>골프 참가자</span><div class="track"><div class="fill bad" style="width:2%"></div></div><span class="v">−7%</span></div>
+<div class="bar" data-tip="골프장 내장객 5,058만(2022) → 4,641만(2025)"><span>골프장 내장객</span><div class="track"><div class="fill bad" style="width:2.4%"></div></div><span class="v">−8%</span></div>
+</div>
+<p class="src">지표마다 기간이 달라 방향을 보는 용도입니다. 올리브영·CJ뉴스룸, 무신사, 메디칼타임즈, NIQ, 골프 인구 보도(2025~2026).</p>
 </div>
 <div>
-<h3>채널과 카테고리 신호</h3>
-<div class="scroll"><table>
-<thead><tr><th>지표</th><th class="r">수치</th><th>프란츠 영향</th></tr></thead>
-<tbody>
-<tr><td>TV홈쇼핑 방송매출(2025)</td><td class="r">2.62조, 4년 연속↓</td><td><span class="tag risk">주력 채널 축소</span></td></tr>
-<tr><td>송출수수료/방송매출</td><td class="r">73%</td><td><span class="tag risk">마진 압박</span></td></tr>
-<tr><td>CJ온스타일 모바일 라이브(1Q26)</td><td class="r">+137%</td><td><span class="tag ok">전환 경로</span></td></tr>
-<tr><td>올리브영 매출(2025)</td><td class="r">5.83조, +21.8%</td><td><span class="tag ok">100억+ 브랜드 116개</span></td></tr>
-<tr><td>라이브커머스(2025)</td><td class="r">4.7조, +35%</td><td><span class="tag ok">기회</span></td></tr>
-<tr><td>PDRN 검색(올영세일 2025)</td><td class="r">+695%</td><td><span class="tag warn">EGF 모멘텀 약화</span></td></tr>
-<tr><td>마스크팩 수출(2026 1~7월)</td><td class="r">+25.8%</td><td><span class="tag warn">국내 저가, 해외 프리미엄</span></td></tr>
-<tr><td>가정용 뷰티기기 시장(2025)</td><td class="r">2.1조</td><td><span class="tag warn">에이지알 독주</span></td></tr>
-<tr><td>화장품 업종 선행 PER</td><td class="r">22.4→12.9배</td><td><span class="tag risk">투자 환경 냉각</span></td></tr>
-</tbody></table></div>
+<h3>왜 이 고객들인가: 사람들은 선크림을 다시 바르지 않습니다</h3>
+<div class="bars">
+<div class="bar" data-tip="영국 Melanoma Fund 골퍼 조사. 그립이 미끄러울까 봐 기피"><span>골퍼: 라운드 중 재도포 안 함</span><div class="track"><div class="fill" style="width:72%"></div></div><span class="v">72%</span></div>
+<div class="bar" data-tip="미국피부과학회(AAD) 2022 설문"><span>미국인: 덧바르기를 자주 잊음</span><div class="track"><div class="fill" style="width:65%"></div></div><span class="v">65%</span></div>
+<div class="bar" data-tip="AAD 2021 설문"><span>미국인: 2시간마다 재도포</span><div class="track"><div class="fill" style="width:33%"></div></div><span class="v">33%</span></div>
+</div>
+<p>'붙여 두면 다시 바를 필요 없는 투명 패치'는 이 문제를 정면으로 푸는 제품입니다. 그런데 지금 메시지는 '0.013mm', 'UVB 99.9%' 같은 스펙 위주입니다. 러닝 중, 라운드 중, 시술 후, 여행 중처럼 '바를 수 없는 순간'을 파는 메시지로 바꿔야 합니다.</p>
+<p class="src">한국인 재도포 행태 정량 설문은 찾지 못해 미국·영국 자료로 대신했습니다.</p>
 </div>
 </div>
-<h3>경쟁사 벤치마크: 같은 인디 출신, 다른 규모</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>기업(브랜드)</th><th class="r">2025 매출</th><th class="r">영업이익률</th><th class="r">해외 비중</th><th>성공 공식</th></tr></thead>
-<tbody>
-<tr><td>APR(메디큐브·에이지알)</td><td class="r">1조 5,273억</td><td class="r">24%</td><td class="r">94%(3Q26)</td><td>아마존·틱톡, 히어로 SKU(제로모공패드), 디바이스 결합</td></tr>
-<tr><td>더파운더즈(아누아)</td><td class="r">7,177억</td><td class="r">18%</td><td class="r">–</td><td>홈쇼핑 없이 아마존·큐텐, 어성초 토너</td></tr>
-<tr><td>달바글로벌</td><td class="r">5,198억</td><td class="r">19.5%</td><td class="r">75%(3Q26)</td><td>홈쇼핑을 줄이고 해외 B2B·코스트코·얼타로 전환</td></tr>
-<tr><td>토리든</td><td class="r">2,743억</td><td class="r">약 22%</td><td class="r">약 65%</td><td>올리브영 히어로 SKU(다이브인 연 1,000억)</td></tr>
-<tr><td>바이오던스</td><td class="r">2,481억</td><td class="r">16.3%</td><td class="r">80%+</td><td>프리미엄 하이드로겔 마스크 하나로 아마존 석권</td></tr>
-<tr><td>대웅 이지듀(EGF)</td><td class="r">연 1,000억대</td><td class="r">–</td><td class="r">–</td><td>홈쇼핑 EGF 앰플, 제약사 신뢰</td></tr>
-<tr class="me"><td>프란츠</td><td class="r">72.6억</td><td class="r">적자</td><td class="r">미확인</td><td>CJ 홈쇼핑 선패치·EGF, 올리브영 스팟패치</td></tr>
-</tbody></table></div>
-<p class="src">각 사 공시·보도(디지털데일리, MTN, 시대, 코스모닝, 뉴스에포크, 아시아경제 2025~2026). 메디힐(3,234억)·파마리서치(5,357억)는 출처 원문을 참고하세요.</p>
-<p><b>시사점.</b> 성공한 인디 브랜드는 공통적으로 ① 히어로 SKU 하나에 집중하고, ② 국내 검증 뒤 아마존·큐텐으로 나가고, ③ 해외 비중 60% 이상과 영업이익률 20% 안팎을 증명했습니다. 프란츠는 '패치'라는 독자 포맷이 있지만 아직 하나의 히어로 SKU로 해외 검증을 받지 못했습니다.</p>
 </div></section>
 
-<section id="channel" class="band"><div class="wrap">
-<h2>채널: CJ온스타일 하나에 기대고, 오픈마켓이 정가를 무너뜨립니다</h2>
-<p class="sub">채널별 역할과 신호입니다. 수치는 2026년 12월 조회 기준 스냅샷입니다.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>채널</th><th>현황</th><th>신호</th><th>판정</th></tr></thead>
-<tbody>
-<tr><td>CJ온스타일(TV·모바일 라이브·T커머스)</td><td>2023-03 입점, 2024-03 '원플랫폼 캠페인'으로 'K뷰티 챔피언 브랜드' 지정. 야심뷰티·최화정쇼·뷰티풀샵·겟잇뷰티 편성</td><td>매출 300~320% 신장(2023), 밀리언셀러 브랜드 목록 포함(2024-07)</td><td><span class="tag warn">현금창출, 단일 의존</span></td></tr>
-<tr><td>다른 홈쇼핑(GS·롯데·현대 등)</td><td>편성 이력 확인되지 않음. 롯데아이몰에 상품 페이지만 있음</td><td>–</td><td><span class="tag warn">미개척</span></td></tr>
-<tr><td>올리브영</td><td>2026-05경 입점, 브랜드관 메시지는 "0.013mm 초슬림, 패치의 기준"</td><td>스팟패치 MD's PICK, 선패치 선케어 6~16위권(평점 4.6, 리뷰 약 680). 앰플·마스크 상위권에는 없음</td><td><span class="tag ok">성장 채널</span></td></tr>
-<tr><td>오픈마켓(쿠팡·11번가·G마켓)</td><td>EGF 앰플 50ml 실판매가 24,750~28,200원</td><td>정가 75,000원 대비 62~67% 할인. 쿠팡 2개 세트 리뷰 324</td><td><span class="tag risk">가격 붕괴</span></td></tr>
-<tr><td>기타 국내</td><td>컬리(PDRN 단독 세트), 코스트코(선패치 18회분), SSG, 신라면세 온라인</td><td>네이버 스마트스토어·무신사·카카오 선물하기는 확인되지 않음</td><td><span class="tag warn">분산</span></td></tr>
-<tr><td>미국</td><td>FRANZ Skincare USA D2C(리뷰 약 743, 평점 4.9), 올리브영 US·Yami·Target 리스팅</td><td>아마존 마스크 리스팅 '품절', 2023 말 NBC 투데이쇼 소개</td><td><span class="tag risk">재정비 필요</span></td></tr>
-<tr><td>일본</td><td>franzskincare.jp, 골프웨어 마크앤로나 협업 4종, @cosme·LIPS 리뷰</td><td>큐텐은 병행수입 셀러 위주</td><td><span class="tag ok">패치 수요 적합</span></td></tr>
-</tbody></table></div>
-<div class="callout"><b>가격 문제의 본질.</b> 홈쇼핑은 '정가 대비 대폭 할인 + 대용량 구성'으로 팔고, 그 재고가 오픈마켓으로 흘러가 상시 최저가가 됩니다. 올리브영·해외 진출 때 기준 가격이 서지 않아 마진을 확보하기 어렵습니다. 채널 전용 구성(용량·패키지 분리)과 정가 재설정이 필요합니다.</div>
+<section id="funnel" class="band"><div class="wrap">
+<h2 class="t">퍼널 누수: 인지는 홈쇼핑이 만들고, 그다음 단계는 비어 있습니다</h2>
+<p class="sub">고객이 브랜드를 알고, 사고, 다시 사기까지 다섯 단계에서 프란츠의 상태를 진단했습니다.</p>
+<div class="fun">
+<div class="fs warn"><b>인지</b><span class="ev">CJ 방송, 올리브영 매대, 2025 스포츠 후원</span><span class="fx">인지가 방송 시간과 매장에만 묶여 있습니다. 셀럽·브랜드 광고가 없고 2026년 후원은 중단됐습니다.</span><span class="lvl"><span class="tag t-warn">편중</span></span></div>
+<div class="fs bad"><b>검색·탐색</b><span class="ev">네이버 스토어 없음, 블로그 체험단 0건, AI 검색 9/25</span><span class="fx">검색한 고객이 리셀러 최저가나 경쟁사로 이동합니다. '프란츠'는 인명과도 겹칩니다.</span><span class="lvl"><span class="tag t-bad">최대 누수</span></span></div>
+<div class="fs bad"><b>비교·구매</b><span class="ev">EGF 앰플 정가 대비 62~67% 할인, 코스트코 1쌍 1,111원, 쿠팡 제3자 리셀러</span><span class="fx">가격 신뢰가 무너져 정가 구매가 사라졌습니다. 올리브영·해외에 진출할 때 기준 가격이 서지 않습니다.</span><span class="lvl"><span class="tag t-bad">누수</span></span></div>
+<div class="fs warn"><b>사용 경험</b><span class="ev">"붙이기 어렵다, 접힌다, 비싸다", 미세전류 체감 부족</span><span class="fx">사용법 콘텐츠를 광고 소재로 거의 쓰지 않습니다. 첫 사용에 실패하면 재구매로 이어지지 않습니다.</span><span class="lvl"><span class="tag t-warn">관리 부족</span></span></div>
+<div class="fs bad"><b>리뷰·확산</b><span class="ev">리뷰가 자사몰(앰플 3,603건)·CJ에 갇힘, 화해 약 700건, 글로우픽 4건</span><span class="fx">검색엔진과 AI가 읽을 수 있는 리뷰가 없어 다음 고객의 확신을 만들지 못합니다.</span><span class="lvl"><span class="tag t-bad">누수</span></span></div>
+</div>
 </div></section>
 
-<section id="marketing" class="band"><div class="wrap">
-<h2>마케팅·키워드: 숏폼 시딩은 검증됐고, 검색 기반은 비어 있습니다</h2>
-<p class="sub">브랜드 커뮤니케이션, 고객의 목소리, 네이버 키워드 현황입니다.</p>
+<section id="message" class="band"><div class="wrap">
+<h2 class="t">메시지 리스크: 가장 강한 카피가 가장 위험합니다</h2>
+<p class="sub">현재 쓰이는 핵심 문구의 규제·신뢰 위험도입니다. 2026년 11월 30일 개정된 식약처 화장품 표시·광고 지침을 기준으로 점검이 필요합니다.</p>
+<div class="rk"><div><b>"자외선 차단 + 미백·주름 기능성"</b><br><span class="src">선패치 상세, 코스트코 표기</span></div><div><div class="meter m3"><i></i><i></i><i></i></div><span class="tag t-bad">높음</span></div><div>식약처는 원단·필름으로 된 자외선 차단 패치를 화장품으로 보지 않습니다. 필름의 차단 기능과 에센스의 기능성을 한 문장으로 묶으면 화장품법 제13조 위반 소지가 있습니다.</div></div>
+<div class="rk"><div><b>"EGF 10ppm, 화장품법 허용 최대 함량"</b><br><span class="src">판매처 상세페이지</span></div><div><div class="meter m3"><i></i><i></i><i></i></div><span class="tag t-bad">높음</span></div><div>'법정 최대'라는 주장 자체의 사실 확인이 필요합니다. '인텐시브 볼륨', '줄기세포'도 개정 지침의 시술 효과 암시 표현에 해당하는지 검토해야 합니다.</div></div>
+<div class="rk"><div><b>"서울대 연구진이 개발"</b><br><span class="src">미국 틱톡, 해외몰 상품명</span></div><div><div class="meter m2"><i></i><i></i><i></i></div><span class="tag t-warn">중간</span></div><div>해외몰 상품명에 "Seoul National University Research Institute"로 쓰여 기관 보증으로 오인될 수 있습니다.</div></div>
+<div class="rk"><div><b>"UPF 50+ certified / 재도포 불필요"</b><br><span class="src">아마존, 미국 크리에이터</span></div><div><div class="meter m2"><i></i><i></i><i></i></div><span class="tag t-warn">중간</span></div><div>certified와 tested가 섞여 쓰이고 시험 기관이 명시돼 있지 않습니다. 미국 틱톡의 'UVA 램프 검증' 영상이 이 틈을 파고들고 있습니다.</div></div>
+<div class="rk"><div><b>"선크림 위에 붙이는 레이어링"</b><br><span class="src">2023 캠페인</span></div><div><div class="meter m1"><i></i><i></i><i></i></div><span class="tag t-ok">낮음</span></div><div>패치를 보조 수단으로 설명해 적법성 면에서 안전합니다. 이 프레임을 기본 메시지로 삼기를 권합니다.</div></div>
+</div></section>
+
+<section id="compete" class="band"><div class="wrap">
+<h2 class="t">경쟁사·AI 검색: 프란츠의 두 주력 영역에 모두 이지듀가 들어왔습니다</h2>
+<p class="sub">경쟁 구도와 생성형 AI 답변(ChatGPT·Perplexity·네이버 AI 브리핑 등)에서의 노출을 함께 봤습니다.</p>
 <div class="cols">
 <div>
-<h3>커뮤니케이션 현황</h3>
-<ul>
-<li><b>메시지:</b> '서울대 연구 기반 코스메슈티컬', Tissue X(흡수 6~6.7배 주장), SP-EGF 10ppm(법정 최대 함량), 0.013mm 패치·UVB 99.9%.</li>
-<li><b>모델:</b> 전속 연예인 모델 없음. 홈쇼핑 쇼호스트 화법과 기술 설명에 의존합니다. 소비자 일부는 '최화정 선크림'으로 부릅니다.</li>
-<li><b>SNS:</b> 인스타그램 국내 약 1.2만, 글로벌 약 2.9만, 스레드 약 1.7천. 경쟁 인디 브랜드보다 한 자릿수 이상 작은 규모로 추정됩니다.</li>
-<li><b>검증된 소재:</b> 화해 글로벌 시딩으로 미국 틱톡 나노·마이크로 인플루언서를 통해 스팟패치 숏폼 조회 210만을 기록했습니다(2025-07). 패치를 떼는 10초짜리 영상이었습니다.</li>
-<li><b>PR:</b> 연 3~6건. 매진·누적 판매·수상 중심입니다.</li>
-<li><b>실사용 수요:</b> 선패치 초기 구매층은 40~60대 골프·등산 고객이었습니다(전자신문 2023-06).</li>
-</ul>
+<h3>AI 검색 노출 점수(GEO, 25점 만점)</h3>
+<div class="bars">
+<div class="bar"><span>메디큐브/APR</span><div class="track"><div class="fill" style="width:96%"></div></div><span class="v">24</span></div>
+<div class="bar"><span>바이오던스</span><div class="track"><div class="fill" style="width:92%"></div></div><span class="v">23</span></div>
+<div class="bar"><span>아누아</span><div class="track"><div class="fill" style="width:88%"></div></div><span class="v">22</span></div>
+<div class="bar"><span>토리든·메디힐</span><div class="track"><div class="fill" style="width:76%"></div></div><span class="v">19</span></div>
+<div class="bar"><span>닥터지·리쥬란</span><div class="track"><div class="fill" style="width:72%"></div></div><span class="v">18</span></div>
+<div class="bar"><span>달바</span><div class="track"><div class="fill" style="width:68%"></div></div><span class="v">17</span></div>
+<div class="bar"><span>셀퓨전씨·AHC·넘버즈인</span><div class="track"><div class="fill" style="width:56%"></div></div><span class="v">14</span></div>
+<div class="bar me"><span>프란츠</span><div class="track"><div class="fill bad" style="width:36%"></div></div><span class="v">9</span></div>
+</div>
+<p class="src">엔티티 명확성, 제3자 인용, 글로벌 콘텐츠, 리뷰 깊이, 카테고리 연상 각 5점. AI형 웹검색에 소비자 질문 26개를 1회씩 실행한 간접 측정입니다.</p>
 </div>
 <div>
-<h3>고객의 목소리(리뷰·블로그)</h3>
+<h3>질문 유형별로 AI가 추천하는 브랜드</h3>
 <div class="scroll"><table>
-<thead><tr><th>긍정</th><th>부정</th></tr></thead>
+<thead><tr><th>소비자 질문</th><th>프란츠</th><th>답변을 차지한 브랜드</th></tr></thead>
 <tbody>
-<tr><td>즉각적인 윤기·광채</td><td>고가(마스크 1회 1~2만 원대)</td></tr>
-<tr><td>흡수가 좋고 산뜻함</td><td>미세전류를 체감하지 못함</td></tr>
-<tr><td>패치가 투명하고 땀에 강함</td><td>사용이 번거로움(에센스 선도포, 부착 실패)</td></tr>
-<tr><td>트러블 진정</td><td>민감 피부 따가움, 봉독 알레르기 주의</td></tr>
+<tr><td>미세전류 마스크 추천</td><td><span class="tag t-ok">1순위</span></td><td>프란츠</td></tr>
+<tr><td>EGF 앰플 추천</td><td><span class="tag t-bad">없음</span></td><td>이지듀(대웅)</td></tr>
+<tr><td>볼륨·탄력 앰플</td><td><span class="tag t-bad">없음</span></td><td>코이, 설화수, 리쥬란</td></tr>
+<tr><td>선케어·선스틱</td><td><span class="tag t-bad">없음</span></td><td>라운드랩, 닥터지, 셀퓨전씨</td></tr>
+<tr><td>홈쇼핑 앰플</td><td><span class="tag t-bad">없음</span></td><td>이지듀, 앰플엔, AHC</td></tr>
 </tbody></table></div>
-<p>리뷰가 자사몰(EGF 앰플 3,603건)과 CJ온스타일에 몰려 있습니다. 반면 화해(브랜드 전체 713건), 글로우픽(앰플 4건), 11번가(0건) 같은 외부 플랫폼에는 거의 없습니다. 검색엔진과 AI가 읽을 수 있는 리뷰 기반이 약하다는 뜻입니다.</p>
+<div class="callout"><b>직접 경쟁.</b> 이지듀는 EGF 앰플(홈쇼핑, 연 1,000억대)에 이어 올리브영에서 투명 'UV 클리어 선패치'까지 팔고 있습니다. 러닝용 투명 패치 시장에는 코오롱 MODELO와 동아제약 파티온(2026-07)이 들어왔습니다. '투명 선패치 원조' 자리를 지킬 시간이 길지 않습니다.</div>
 </div>
 </div>
-<h3>네이버 키워드 분석</h3>
-<div class="callout"><b>실측치 미확보.</b> 조사 환경에서 네이버 검색광고 키워드도구, 데이터랩, 검색량 조회 사이트 접속이 모두 막혀 월간 검색량을 측정하지 못했습니다. 아래는 대체 지표와, 미팅 전 키워드도구에서 조회할 측정표입니다. '프란츠'는 인명(프란츠 카프카 등)과 영화 제목이 섞이므로 '프란츠 앰플' 같은 브랜드 연관어로 걸러야 합니다.</div>
-<div class="cols">
-<div>
-<h4>대체 관심도 지표</h4>
+</div></section>
+
+<section id="fix" class="band"><div class="wrap">
+<h2 class="t">개선 과제: 큰돈 없이 바로 할 수 있는 일이 효과도 가장 큽니다</h2>
+<p class="sub">과제를 효과와 실행 난이도로 나눴습니다. 초록 칸이 먼저 할 일입니다.</p>
+<div class="ie">
+<div class="q win"><h4>효과 큼 · 쉬움: 바로 실행</h4>
+<span class="chip" data-tip="홈쇼핑 유입을 받아낼 브랜드 공식 판매처">네이버 브랜드스토어 개설</span><span class="chip" data-tip="'프란츠' 검색 첫 화면 점유. 인명 검색과 분리">브랜드검색 집행</span><span class="chip" data-tip="홈쇼핑 전용 대용량, 오픈마켓은 다른 구성으로 분리해 가격 비교를 막음">채널 전용 구성·정가 재설정</span><span class="chip" data-tip="지식iN·블로그·네이버 AI 브리핑이 읽을 리뷰">블로그 체험단 상시 운영</span><span class="chip" data-tip="필름 기능과 화장품 기능성을 분리한 문구">광고 문구 법률 점검</span></div>
+<div class="q"><h4>효과 큼 · 어려움: 단계적 투자</h4>
+<span class="chip" data-tip="연 400여 개 대회, 2030 러너">러닝 대회·러닝크루 프로그램</span><span class="chip" data-tip="남성 골퍼·그루밍 전용 패키지와 메시지">남성 라인 메시지</span><span class="chip" data-tip="관광상권 매장, 글로벌몰">올리브영 외국인 동선 진입</span><span class="chip" data-tip="시술 후 키트: EGF 앰플 + 선패치 + 스팟패치">피부과 애프터케어 B2B</span><span class="chip" data-tip="틱톡샵·아마존 재정비, 'UV 검증' 반박 콘텐츠">미국 스팟패치 재정비</span></div>
+<div class="q"><h4>효과 작음 · 쉬움: 여력 있을 때</h4>
+<span class="chip">아마존 카테고리 수정</span><span class="chip">스레드·인스타 정기 운영</span><span class="chip">나무위키·위키데이터 등록</span></div>
+<div class="q"><h4>효과 작음 · 어려움: 보류</h4>
+<span class="chip">셀럽 TV 광고</span><span class="chip">미세전류 디바이스 확장</span><span class="chip">신규 앰플·토너 라인 추가</span></div>
+<div class="xl"><span>쉬움</span><span>실행 난이도 →</span><span>어려움</span></div>
+</div>
+<h3>핵심 메시지 전환: 스펙 대신 '바를 수 없는 순간'을 팝니다</h3>
 <div class="scroll"><table>
-<thead><tr><th>지표</th><th class="r">값</th></tr></thead>
+<thead><tr><th>대상 고객</th><th>지금 메시지</th><th>바꿀 메시지(예시)</th><th>채널</th></tr></thead>
 <tbody>
-<tr><td>'앰플 추천' 월간 검색량(PC+모바일)</td><td class="r">1,060 (포화)</td></tr>
-<tr><td>메디큐브 월간 포스팅(2025-05)</td><td class="r">6,282건</td></tr>
-<tr><td>아누아 분기 포스팅(2026 3Q)</td><td class="r">9,582건</td></tr>
-<tr><td>프란츠 브랜드 관심도 순위 기사 등장</td><td class="r">0회</td></tr>
-<tr><td>에이지알 앱 누적 다운로드(2026-11)</td><td class="r">250만</td></tr>
+<tr><td>러너·2030</td><td>0.013mm, UVB 99.9%</td><td>"10km 내내 다시 바를 필요 없이"</td><td>러닝크루, 대회 샘플링, 릴스</td></tr>
+<tr><td>골퍼(남녀)</td><td>기미 부위 집중 차단</td><td>"그립 미끄러질 걱정 없이 18홀"</td><td>골프장 제휴, 골프 유튜버, KLPGA 재개</td></tr>
+<tr><td>남성</td><td>여성 기미 프레임</td><td>"손에 안 묻고 티 안 나는 선케어"</td><td>올리브영 맨즈, 남성 커뮤니티</td></tr>
+<tr><td>방한 외국인</td><td>국내 홈쇼핑 문구</td><td>"Patch it, forget it. K-beauty sun patch"</td><td>올리브영 관광상권, 글로벌몰</td></tr>
+<tr><td>시술 후 고객</td><td>EGF 10ppm 최대 함량</td><td>"시술 후 첫 3일, 바르지 말고 붙이세요"</td><td>피부과 제휴, 의료관광 동선</td></tr>
+<tr><td>5060 홈쇼핑</td><td>최대 75% 할인</td><td>"파크골프·등산에 붙이는 선케어"</td><td>CJ 방송, 쇼핑라이브</td></tr>
 </tbody></table></div>
-<p class="src">modan.kr 블로그랩, 더빅데이터(2025-06-30, 2026-10-14), MTN(2026-11-12).</p>
-</div>
+<p class="src">카피는 방향을 보여주는 예시입니다. 효능 표현은 법률 검토 뒤 확정해야 합니다.</p>
+</div></section>
+
+<section id="plan" class="band"><div class="wrap">
+<h2 class="t">90일 실행 계획: 1개월 차에 누수를 막고, 3개월 차에 놓친 고객을 공략합니다</h2>
+<p class="sub">주 단위 일정입니다. 초록은 마케팅팀이 바로 실행할 일, 노랑은 법무·영업 협의가 필요한 일입니다.</p>
+<div class="scroll"><div class="gantt" role="table" aria-label="90일 실행 간트 차트">
+<div></div><div class="wk">1주</div><div class="wk">2</div><div class="wk">3</div><div class="wk">4</div><div class="wk">5</div><div class="wk">6</div><div class="wk">7</div><div class="wk">8</div><div class="wk">9</div><div class="wk">10</div><div class="wk">11</div><div class="wk">12</div>
+<div class="gp">1개월 차 · 누수 차단</div>
+<div class="gl">네이버 실측(키워드·광고 지면)</div><div class="gb" style="grid-column:2/4">현황 측정</div>
+<div class="gl">광고 문구 법률 점검</div><div class="gb w" style="grid-column:2/5">카피 정비</div>
+<div class="gl">브랜드스토어 개설·브랜드검색</div><div class="gb" style="grid-column:3/7">개설·집행</div>
+<div class="gl">채널 전용 구성·가격 정리</div><div class="gb w" style="grid-column:3/8">구성 분리</div>
+<div class="gp">2개월 차 · 리뷰와 검색 기반</div>
+<div class="gl">블로그 체험단·리뷰 이전</div><div class="gb" style="grid-column:5/14">상시 운영</div>
+<div class="gl">사용법 숏폼(붙이는 법)</div><div class="gb" style="grid-column:6/10">제작·배포</div>
+<div class="gl">AI 검색 기반(나무위키·FAQ)</div><div class="gb" style="grid-column:6/11">콘텐츠 정비</div>
+<div class="gp">3개월 차 · 놓친 고객 공략</div>
+<div class="gl">러닝 대회·크루 파일럿</div><div class="gb" style="grid-column:9/14">봄 시즌 대비</div>
+<div class="gl">남성·골프 메시지 테스트</div><div class="gb" style="grid-column:9/14">A/B 테스트</div>
+<div class="gl">올리브영 외국인·피부과 제휴 제안</div><div class="gb w" style="grid-column:10/14">제안·협상</div>
+</div></div>
+<div class="cols" style="margin-top:22px">
 <div>
-<h4>미팅 전 측정표(네이버 키워드도구)</h4>
+<h3>관리 지표</h3>
 <div class="scroll"><table>
-<thead><tr><th>구분</th><th>키워드</th><th>확인할 것</th></tr></thead>
+<thead><tr><th>지표</th><th>현재</th><th>90일 목표(제안)</th></tr></thead>
 <tbody>
-<tr><td>브랜드</td><td>프란츠 앰플, 프란츠 선패치, 프란츠 스팟패치, 프란츠 마스크팩, 프란츠 EGF, 프란츠 선크림</td><td>월간 PC/모바일, 2023~2026 추이</td></tr>
-<tr><td>카테고리</td><td>선패치, 자외선 차단 패치, 스팟패치, 미세전류 마스크팩, EGF 앰플, 볼륨 앰플, 홈쇼핑 앰플</td><td>검색량, 경쟁도, 클릭당 비용</td></tr>
-<tr><td>경쟁</td><td>이지듀, 코이 앰플, 메디큐브, 바이오던스, 에이지알, 리쥬란 앰플</td><td>프란츠 대비 배수</td></tr>
-<tr><td>상황</td><td>골프 선크림, 등산 자외선, 여드름 패치</td><td>4060 실수요 크기</td></tr>
+<tr><td>브랜드 연관 키워드 월 검색량</td><td>실측 필요</td><td>기준 대비 +50%</td></tr>
+<tr><td>네이버 노출 블로그 후기</td><td>협찬 0건</td><td>100건 이상</td></tr>
+<tr><td>외부 플랫폼 리뷰(화해·글로우픽·OY)</td><td>약 1,500</td><td>2,500 이상</td></tr>
+<tr><td>오픈마켓 최저가 / 정가</td><td>33~38%</td><td>전용 구성으로 직접 비교 차단</td></tr>
+<tr><td>AI 검색 언급률(26개 질문)</td><td>19%</td><td>30% 이상</td></tr>
+<tr><td>신규 세그먼트 파일럿</td><td>0개</td><td>러닝·남성 2개</td></tr>
 </tbody></table></div>
-</div>
-</div>
-</div></section>
-
-<section id="geo" class="band"><div class="wrap">
-<h2>경쟁사 GEO: AI는 프란츠를 '미세전류 마스크'로만 기억합니다</h2>
-<p class="sub">GEO는 ChatGPT·Perplexity·구글 AI 개요·네이버 AI 브리핑 같은 생성형 AI 답변에 브랜드가 얼마나 등장하고 인용되는지를 말합니다.</p>
-<div class="callout"><b>방법과 한계.</b> AI 엔진을 직접 조회할 수 없어, 검색 결과를 요약해 답하는 AI형 웹검색으로 대신했습니다. 소비자 질문 26개(한국어·영어)를 각 1회씩 실행해, 답변 본문에 이름이 나온 경우만 '언급'으로 셌습니다. 표본이 작아 방향성 지표로만 보셔야 합니다. Reddit과 네이버 블로그·지식iN은 접근이 막혀 검증하지 못했습니다.</div>
-<div class="cols">
-<div>
-<h3>GEO 종합 점수(25점 만점)</h3>
-<div class="lrows">
-<div class="lrow"><span>메디큐브/APR</span><div class="ltrack"><div class="lfill" style="width:96%"></div></div><span class="num">24</span></div>
-<div class="lrow"><span>바이오던스</span><div class="ltrack"><div class="lfill" style="width:92%"></div></div><span class="num">23</span></div>
-<div class="lrow"><span>아누아</span><div class="ltrack"><div class="lfill" style="width:88%"></div></div><span class="num">22</span></div>
-<div class="lrow"><span>토리든</span><div class="ltrack"><div class="lfill" style="width:76%"></div></div><span class="num">19</span></div>
-<div class="lrow"><span>메디힐</span><div class="ltrack"><div class="lfill" style="width:76%"></div></div><span class="num">19</span></div>
-<div class="lrow"><span>닥터지</span><div class="ltrack"><div class="lfill" style="width:72%"></div></div><span class="num">18</span></div>
-<div class="lrow"><span>리쥬란</span><div class="ltrack"><div class="lfill" style="width:72%"></div></div><span class="num">18</span></div>
-<div class="lrow"><span>달바</span><div class="ltrack"><div class="lfill" style="width:68%"></div></div><span class="num">17</span></div>
-<div class="lrow"><span>셀퓨전씨</span><div class="ltrack"><div class="lfill" style="width:56%"></div></div><span class="num">14</span></div>
-<div class="lrow"><span>AHC</span><div class="ltrack"><div class="lfill" style="width:56%"></div></div><span class="num">14</span></div>
-<div class="lrow"><span>넘버즈인</span><div class="ltrack"><div class="lfill" style="width:56%"></div></div><span class="num">14</span></div>
-<div class="lrow me"><span>프란츠</span><div class="ltrack"><div class="lfill" style="width:36%"></div></div><span class="num">9</span></div>
-</div>
-<p class="src">5개 항목 각 0~5점: 엔티티 명확성, 권위 있는 제3자 인용, 영문·글로벌 콘텐츠, 리뷰·UGC 깊이, 카테고리 연상. 프란츠는 1·2·2·1·3점입니다.</p>
 </div>
 <div>
-<h3>질문 의도별로 누가 답을 차지하나</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>질문 의도</th><th class="r">질문 수</th><th>프란츠 언급</th><th>답변을 차지한 브랜드</th></tr></thead>
-<tbody>
-<tr><td>미세전류 마스크</td><td class="r">5</td><td><span class="tag ok">4회, 대부분 1순위</span></td><td>프란츠, NuFACE(기기)</td></tr>
-<tr><td>EGF 앰플</td><td class="r">3</td><td><span class="tag risk">0회</span></td><td>이지듀(대웅), 바이오링크</td></tr>
-<tr><td>탄력·주름·볼륨 앰플</td><td class="r">8</td><td><span class="tag risk">0회</span></td><td>코이, 설화수, 리쥬란, 메디큐브</td></tr>
-<tr><td>선케어</td><td class="r">4</td><td><span class="tag risk">0회</span></td><td>라운드랩, 닥터지, 셀퓨전씨, 달바</td></tr>
-<tr><td>시트마스크</td><td class="r">2</td><td><span class="tag risk">0회</span></td><td>바이오던스</td></tr>
-<tr><td>홈쇼핑 앰플</td><td class="r">2</td><td><span class="tag risk">0회</span></td><td>이지듀, 앰플엔, AHC</td></tr>
-</tbody></table></div>
-<p>프란츠의 전체 언급 점유율(18.5%)은 메디큐브와 같습니다. 하지만 언급 5건 중 4건이 미세전류 질문에 몰려 있습니다. 매출을 내는 EGF 앰플과 선패치는 AI 답변에 나오지 않습니다. 브랜드명이 들어간 'EGF 볼륨 앰플 홈쇼핑' 질문에서만 나왔습니다.</p>
+<h3>시즌 타이밍</h3>
+<p>선케어 검색은 봄에 급증합니다(올리브영 2026년 5월 선스틱 검색이 전월보다 115% 증가). 러닝 대회와 골프 시즌도 3~5월에 열립니다. 지금(12월)부터 90일 안에 기반을 마쳐야 2027년 3월 시즌을 잡을 수 있습니다.</p>
+<p class="big n">2027.03</p>
+<p class="src">러닝·골프·선케어 성수기 시작. 이때까지 스토어, 리뷰, 메시지가 준비돼 있어야 합니다.</p>
 </div>
-</div>
-<div class="cols3">
-<div class="panel"><h4>엔티티 공백</h4><p>위키백과·나무위키·위키데이터에 문서가 없습니다. '프란츠'로 검색하면 프란츠 요제프, 영화 〈프란츠〉가 먼저 나옵니다. 국문 법인명(바이오센서연구소)과 영문(BioSensor Laboratories), 'Dr. FRANZ'가 서로 연결돼 있지 않습니다.</p></div>
-<div class="panel"><h4>얇은 근거층</h4><p>미세전류 1순위의 근거가 Medium 블로그 한 건과 자사 미국 블로그 정도입니다. AI는 "마스크 단독의 임상 근거가 제한적"이라고 반복합니다. 'Peach & Lily 유일 판매처' 같은 낡은 정보도 재생산됩니다.</p></div>
-<div class="panel"><h4>비어 있는 신규 영역</h4><p>'투명 선패치'와 'UV 패치'는 AI 답변에서 경쟁 브랜드가 거의 없는 의도입니다. 프란츠가 처음 이름을 붙인 카테고리로 정의할 수 있습니다.</p></div>
-</div>
-<h3>GEO 실행 과제(우선순위순)</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>과제</th><th>내용</th><th>노력</th><th>효과</th></tr></thead>
-<tbody>
-<tr><td>엔티티 정비</td><td>국·영문 회사 소개 통일, Organization 구조화 데이터(법인명, 별칭 프란츠·FRANZ Skincare), 위키데이터 등록</td><td>낮음</td><td>높음</td></tr>
-<tr><td>나무위키 문서</td><td>보도·특허 출처를 단 중립적 '프란츠(화장품)' 문서. 이해충돌 규정 준수</td><td>중간</td><td>높음</td></tr>
-<tr><td>카테고리 허브 콘텐츠</td><td>"미세전류 마스크팩이란", "선패치 vs 선크림", "EGF 앰플 고르는 법"을 한·영 병기하고 FAQ·HowTo 구조화 데이터 적용</td><td>중간</td><td>높음</td></tr>
-<tr><td>임상 데이터 공개</td><td>인체적용시험 결과를 논문이나 요약 페이지로 공개해 AI의 회의적 서술에 대응</td><td>높음</td><td>높음</td></tr>
-<tr><td>리뷰층 이전</td><td>홈쇼핑·자사몰 구매자를 화해·글로우픽·올리브영·스마트스토어 리뷰로 유도, Skinsort·INCIDecoder 성분 등재</td><td>중간</td><td>높음</td></tr>
-<tr><td>네이버 AI 브리핑 대응</td><td>공식 블로그, 지식iN 전문가 답변, 스마트스토어 Q&A 정비. 먼저 수동으로 현재 노출을 측정</td><td>중간</td><td>높음(국내)</td></tr>
-<tr><td>영문 PR·아마존</td><td>NBC Select·Who What Wear 등 'best Korean' 기사 타깃, 아마존 재입고와 A+ 콘텐츠</td><td>중간</td><td>중간</td></tr>
-<tr><td>월간 측정</td><td>질문 26개 패널을 매달 반복하고 ChatGPT·Perplexity·네이버에서 수동 점검</td><td>낮음</td><td>관리 기반</td></tr>
-</tbody></table></div>
-</div></section>
-
-<section id="swot" class="band"><div class="wrap">
-<h2>SWOT: 기술과 포맷은 강점, 재무와 집중력은 약점</h2>
-<p class="sub">위 조사 내용을 네 칸으로 요약했습니다.</p>
-<div class="swot">
-<div><h4 class="ok">강점</h4><ul><li>서울대 기반 원천기술(Tissue X)과 특허, '세계 최초 미세전류 마스크' 서사</li><li>투명 선패치라는 독자 포맷, CJ 선패치 카테고리 1위</li><li>올리브영 MD's PICK, 숏폼 시딩 조회 210만으로 검증된 콘텐츠 소재</li><li>미국 법인과 의료기관 채널, 일본 공식몰</li></ul></div>
-<div><h4 class="risk">약점</h4><ul><li>2025년 순손실 48억 원, 완전자본잠식 추정</li><li>CJ온스타일 단일 의존, EGF 앰플 정가 대비 60%대 할인</li><li>마스크·앰플·패치로 브랜드 정체성 분산, SKU 과다</li><li>외부 리뷰·검색·SNS 기반 취약, 약 25명의 소규모 조직</li></ul></div>
-<div><h4 class="ok">기회</h4><ul><li>K뷰티 수출 1~11월 +34%, 미국 최대 시장·일본 수입 점유율 1위</li><li>올리브영 패치·국소케어 카테고리 성장, 미국 여드름 패치 시장</li><li>홈쇼핑 내 뷰티 +30%, 모바일 라이브 +137%</li><li>AI 검색 '미세전류'·'선패치' 의도 선점 가능</li></ul></div>
-<div><h4 class="risk">위협</h4><ul><li>TV홈쇼핑 방송매출 4년 연속 감소, 송출수수료 73%</li><li>EGF 레드오션: 이지듀 연 1,000억, 메디큐브 EGF 앰플 월 10만 개</li><li>광고 규제(패치는 화장품 아님, '재생·볼륨' 표현), 2028 안전성평가 비용</li><li>업종 PER 12.9배로 투자 환경 냉각</li></ul></div>
 </div>
 </div></section>
 
-<section id="roadmap" class="band"><div class="wrap">
-<h2>실행 로드맵: 멈추고, 모으고, 넓힙니다</h2>
-<p class="verdict">권고 포지셔닝: "바르지 않고 붙이는 스킨케어 테크, 프란츠." 선패치·스팟패치·미세전류 마스크를 하나의 '패치 딜리버리' 브랜드로 묶고, EGF 앰플은 홈쇼핑 전용 현금창출 라인으로 분리합니다.</p>
-<div class="road">
-<div><h4>1단계 · 손실 차단</h4><p class="when">0~3개월</p><ul><li>2025년 손실 원인 분해(재고 손상, 판관비, 홈쇼핑 수수료·반품)</li><li>SKU별 공헌이익 분석, 하위 SKU 단종</li><li>오픈마켓 가격 통제: 홈쇼핑 전용 구성 분리, 정가 재설정</li><li>자본 확충안(기존 일본 투자사, ODM·유통사 전략투자, 정책자금)</li><li>패치 광고 문구 법률 검토</li></ul></div>
-<div><h4>2단계 · 브랜드 집중</h4><p class="when">3~12개월</p><ul><li>'패치 테크' 마스터 브랜드와 히어로 SKU(선패치·스팟패치) 선정</li><li>올리브영 패치 라인 확대, 선패치 오프라인 입점</li><li>4060 골프·등산 타깃 제휴(골프장, 아웃도어 브랜드)</li><li>숏폼 시딩 상시화, 외부 리뷰 이전 캠페인</li><li>GEO 엔티티 정비, 나무위키, 허브 콘텐츠</li></ul></div>
-<div><h4>3단계 · 해외 확장</h4><p class="when">12~24개월</p><ul><li>미국: 아마존 재정비, 스팟패치로 틱톡샵 진입</li><li>일본: 큐텐 메가와리, 골프 수요 연계 선패치, 버라이어티숍</li><li>CJ 모바일 라이브와 두 번째 홈쇼핑으로 국내 채널 분산</li><li>임상 공개로 미세전류 기술의 신뢰 확보</li></ul></div>
-</div>
-<h3>관리 지표(KPI)</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>영역</th><th>지표</th><th>현재</th><th>12개월 목표(제안)</th></tr></thead>
-<tbody>
-<tr><td>재무</td><td>영업이익률 / 자본총계</td><td>적자 / −49.3억</td><td>흑자 전환 / 자본잠식 해소 계획 확정</td></tr>
-<tr><td>채널</td><td>CJ온스타일 매출 비중</td><td>확인 필요(대부분 추정)</td><td>50% 이하</td></tr>
-<tr><td>가격</td><td>EGF 앰플 정가 대비 실판매가</td><td>33~38%</td><td>채널 전용 구성 분리로 비교 불가 구조</td></tr>
-<tr><td>해외</td><td>해외 매출 비중</td><td>미확인</td><td>20% 이상</td></tr>
-<tr><td>검색</td><td>브랜드 연관 키워드 월간 검색량</td><td>실측 필요</td><td>기준 대비 2배</td></tr>
-<tr><td>GEO</td><td>질문 26개 언급률 / 점수</td><td>19% / 9점</td><td>40% / 15점 이상</td></tr>
-<tr><td>리뷰</td><td>외부 플랫폼 리뷰 수(화해·글로우픽·올리브영)</td><td>약 1,500</td><td>5,000 이상</td></tr>
-</tbody></table></div>
-</div></section>
-
-<section id="questions" class="band"><div class="wrap">
-<h2>미팅에서 확인할 질문 12가지</h2>
-<p class="sub">공개 자료로 확인되지 않아 회사에 직접 물어야 할 항목입니다. 위에서부터 우선순위가 높습니다.</p>
+<section id="check" class="band"><div class="wrap">
+<h2 class="t">미팅 체크리스트: 회사에 물어볼 것과 직접 확인할 것</h2>
+<p class="sub">공개 자료로는 확인할 수 없는 마케팅 항목입니다. 네이버 광고 계정으로 미팅 전에 직접 확인할 수 있는 항목도 함께 적었습니다.</p>
 <div class="cols">
+<div class="panel">
+<h3 style="margin-top:0">회사에 물어볼 것</h3>
 <ol>
-<li>2025년 순손실 48억 원의 구성은 무엇입니까? 재고 손상, 판관비, 일회성 비용으로 나눠 주실 수 있습니까?</li>
-<li>자본잠식 해소와 운전자본 조달 계획이 있습니까? 기존 투자사(2019년 일본 기업)의 입장은 어떻습니까?</li>
-<li>대표가 장명훈에서 정석근으로 바뀌었습니까? 창업자의 현재 역할은 무엇입니까?</li>
-<li>채널별 매출 비중(CJ온스타일, 올리브영, 오픈마켓, 자사몰, 해외)과 채널별 공헌이익은 어떻습니까?</li>
-<li>홈쇼핑 수수료 구조(정률·정액), 재고 선매입, 반품률은 어떻게 됩니까?</li>
-<li>제품군별 매출 비중(선패치, EGF 앰플, 스팟패치, 마스크)은 어떻습니까?</li>
+<li>네이버 광고 집행 현황: 브랜드검색, 파워링크 키워드와 월 예산, 쇼핑검색광고 여부</li>
+<li>메타·유튜브·틱톡 유료 광고 예산과 성과(ROAS, CPA)</li>
+<li>채널별 매출 비중: CJ온스타일, 올리브영, 자사몰, 오픈마켓, 해외</li>
+<li>CJ 방송 1회당 판매량과 수수료, 방송 후 자사몰·검색 유입 변화</li>
+<li>오픈마켓 최저가 판매자가 공식 유통인지, 홈쇼핑 재고가 흘러나온 것인지</li>
+<li>2026년 스포츠 후원이 끊긴 이유와 재개 의향</li>
+<li>구매 고객의 연령·성별 데이터(자사몰·CJ)</li>
+<li>인플루언서 협업 방식(대행사, 비용, 공구 수수료)과 성과 데이터</li>
 </ol>
-<ol start="7">
-<li>선패치 누적 2,000만 장의 집계 기준(1매·세트)과 1매 평균 판매가는 얼마입니까?</li>
-<li>오픈마켓 최저가는 공식 유통입니까, 홈쇼핑 재고의 유출입니까?</li>
-<li>UV 차단 패치의 식약처 분류와 광고 문구는 법률 검토를 거쳤습니까?</li>
-<li>미국 법인의 매출과 지분 구조, 아마존 품절 사유는 무엇입니까?</li>
-<li>특허 보유 현황(국내외 건수)과 임상 데이터 공개 가능 범위는 어떻습니까?</li>
-<li>2026~2027년 사업계획의 매출·손익 목표와 핵심 가정은 무엇입니까?</li>
-</ol>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">네이버 광고 계정으로 직접 확인할 것</h3>
+<ul>
+<li>키워드도구: 프란츠 앰플, 프란츠 선패치, 프란츠 스팟패치, 선패치, 자외선 차단 패치, 스팟패치, 골프 선크림, 러닝 선크림, 남자 선크림, EGF 앰플, 이지듀</li>
+<li>데이터랩: '프란츠 선패치' 묶음의 2023~2026 추이와 성별·연령 비중</li>
+<li>실제 검색 화면: '프란츠', '선패치', '골프 선패치'에서 파워링크·브랜드검색·쇼핑 탭에 노출되는 브랜드</li>
+<li>네이버 쇼핑: '프란츠 EGF 앰플' 최저가 판매자 목록</li>
+</ul>
+</div>
 </div>
 </div></section>
 
 <section id="sources" class="band"><div class="wrap">
-<h2>출처와 데이터 한계</h2>
-<p class="sub">수치는 공개 보도와 기업정보 사이트에서 가져왔고, 원문을 직접 열지 못한 항목이 많습니다. 의사결정 자료로 쓰기 전에 핵심 수치는 원문과 DART로 대조해 주세요.</p>
+<h2 class="t">출처와 한계</h2>
+<p class="sub">조사 환경에서 네이버 검색·광고 화면, 메타 광고 라이브러리, 쿠팡·올리브영 앱 내부 광고는 직접 볼 수 없었습니다. 모든 수치는 공개 보도와 웹 검색 결과를 근거로 했으니 의사결정에 쓰기 전에 원문을 확인해 주세요.</p>
 <div class="cols">
-<div>
-<h3>표기 기준과 한계</h3>
-<ul>
-<li><b>회사 발표:</b> 누적 판매량, 매진, 흡수율, 특허 건수는 보도자료 기반이며 독립 검증이 없습니다.</li>
-<li><b>집계 사이트:</b> 매출·손익·인원은 인크루트·사람인·혁신의숲·캐치 수치입니다. 외부감사 대상이 아닐 수 있어 DART에서 검색되지 않았습니다.</li>
-<li><b>네이버:</b> 키워드도구·데이터랩·쇼핑 접근이 막혀 검색량 실측치가 없습니다.</li>
-<li><b>GEO:</b> AI 엔진을 직접 조회하지 않은 대체 방식이며, 질문당 1회 실행입니다.</li>
-<li><b>수출 통계:</b> 식약처와 관세청 수치는 집계 범위가 달라 차이가 납니다(2026 상반기 70억 vs 57억 달러).</li>
-</ul>
-</div>
-<div>
-<details><summary>기업·재무 출처</summary><ul class="src-list">
-<li><a href="https://www.incruit.com/company/32699117/">인크루트 기업정보(재무현황)</a></li>
-<li><a href="https://www.innoforest.co.kr/company/CP00018860/">혁신의숲 바이오센서연구소</a></li>
-<li><a href="https://www.catch.co.kr/Comp/CompSummary/J25370">캐치 기업정보</a></li>
-<li><a href="https://thevc.kr/biosensorlab">TheVC 바이오센서연구소</a></li>
-<li><a href="https://www.hankyung.com/article/202001031044i">한국경제 2020-01-03 (2017~2019 매출, 특허)</a></li>
-<li><a href="https://cosmeticsdesign-asia.com/Article/2024/06/25/k-beauty-sunscreen-patch-aims-to-solve-consumer-reapplication-challenges">CosmeticsDesign-Asia 2024-06-25</a></li>
-<li><a href="https://trademarks.justia.com/owners/biosensor-laboratories-3989931">미국 상표(Justia)</a></li>
-</ul></details>
-<details><summary>제품·채널 출처</summary><ul class="src-list">
+<details><summary>광고·채널 출처</summary><ul class="srcl">
 <li><a href="https://cjnews.cj.net/?p=48142">CJ뉴스룸 원플랫폼 캠페인(2024-03)</a></li>
-<li><a href="https://www.etnews.com/20230602000154">전자신문 2023-06-02 선패치 250만 장</a></li>
-<li><a href="https://www.segye.com/view/20230823509645">세계일보 2023-08-23 선패치 350만 장</a></li>
-<li><a href="https://www.thevaluenews.co.kr/news/185541">더밸류뉴스 2024-09-20 EGF 앰플 사전예약</a></li>
-<li><a href="https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02154966642041000">이데일리 2025-01-24 EGF 앰플 5만 개</a></li>
-<li><a href="https://www.thevaluenews.co.kr/news/203736">더밸류뉴스 2026-11-27 올리브영 어워즈</a></li>
-<li><a href="https://www.theguru.co.kr/news/article.html?no=69225">더구루 일본 마크앤로나 협업</a></li>
-<li><a href="https://beautynury.com/news/view/101640/cat/10">뷰티누리 자외선 차단 패치 분류</a></li>
-<li><a href="https://magazine.hankyung.com/job-joy/article/202507112300d">한경 잡앤조이 2025-07 화해 글로벌 시딩</a></li>
-<li><a href="https://www.hwahae.com/en/brand/FRANZ">화해 FRANZ 브랜드</a></li>
+<li><a href="https://news.nate.com/view/20250319n06308">겟잇뷰티 매진, 2025 선패치 단독 방송(2025-03-19)</a></li>
+<li><a href="https://m.news.nate.com/view/20250324n05523">최화정쇼 펩타이드 선크림(2025-03-24)</a></li>
+<li><a href="https://www.thevaluenews.co.kr/news/203736">올리브영 어워즈 MD's PICK(2026-11-27)</a></li>
+<li><a href="https://beauticslab.com/marketing/monthly-rankings/2026/3/sun-spray">올리브영 선케어 순위(beauticslab, 2026)</a></li>
+<li><a href="https://www.segyebiz.com/newsView/20250522511278">KLPGA E1 채리티 오픈 후원(2025-05)</a></li>
+<li><a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=243702">한강 3종 축제 참여</a></li>
+<li><a href="https://theviewers.co.kr/View.aspx?No=4332244">크리에이터 '시네' 1,000만 회(2026-11)</a></li>
+<li><a href="https://magazine.hankyung.com/job-joy/article/202507112300d">화해 글로벌 시딩 210만 뷰(2025-07)</a></li>
+<li><a href="https://shop.tiktok.com/us/k/franz-skincare-usa">틱톡샵 FRANZ Skincare USA</a></li>
+<li><a href="https://www.sidae.com/article/2026041414300636617">달바 광고선전비(2026-04-14)</a></li>
+<li><a href="https://womancs.co.kr/news/articleView.html?idxno=94848">자외선 차단 패치의 화장품 해당 여부</a></li>
+<li><a href="https://medium.com/beautytech-jp/charging-ahead-south-koreas-franz-develops-innovative-microcurrent-facial-masks-c967789606b2">AI 검색 미세전류 1순위 인용 근거(Medium)</a></li>
 </ul></details>
-<details><summary>업계·경쟁사 출처</summary><ul class="src-list">
-<li><a href="https://www.newsis.com/view/NISX20260109_0003471426">뉴시스 2026-01-09 화장품 수출 114억 달러</a></li>
-<li><a href="https://www.etoday.co.kr/news/view/2658020">이투데이 2026-12 수출 1~11월</a></li>
-<li><a href="https://www.cmn.co.kr/sub/news/news_view.asp?news_idx=49017">CMN 중소기업 수출 비중</a></li>
-<li><a href="https://byline.network/2026/03/19_cjoliveyoung-2/">바이라인 2026-03-19 올리브영 실적</a></li>
-<li><a href="https://cjnews.cj.net/?p=72918">CJ뉴스룸 올리브영 100억 브랜드</a></li>
-<li><a href="https://www.ddaily.co.kr/page/view/2026041509142671861">디지털데일리 2026-04-15 홈쇼핑 실적</a></li>
-<li><a href="https://zdnet.co.kr/view/?no=20260515154616">ZDNet 2026-05-15 CJ온스타일·GS샵 1Q</a></li>
-<li><a href="https://www.euromonitor.com/newsroom/press-releases/august-2026/k-beauty-global-growth-beauty-market-2026">Euromonitor 2026-08 K뷰티</a></li>
-<li><a href="https://www.ddaily.co.kr/page/view/2026020409574780698">디지털데일리 2026-02-04 APR 실적</a></li>
-<li><a href="https://www.sidae.com/article/2026022011180171282">시대 2026-02-20 달바 실적</a></li>
-<li><a href="https://www.asiae.co.kr/en/article/2025090209592000247">아시아경제 2025-09 이지듀 1,000억</a></li>
-<li><a href="https://www.thebigdata.co.kr/view.php?ud=202610161711034409aeda69934_23">더빅데이터 2026-10-16 메디큐브 EGF 앰플</a></li>
-<li><a href="https://news.tf.co.kr/read/economy/2389184.htm">더팩트 2026-11-16 업종 PER</a></li>
-<li><a href="https://dailymedi.com/news/news_view.php?wr_id=925180">데일리메디 화장품 광고 적발</a></li>
+<details><summary>고객·시장 출처</summary><ul class="srcl">
+<li><a href="https://www.newsis.com/view/NISX20260310_0003542234">TV홈쇼핑 구매자 5060 비중(2026-03-10)</a></li>
+<li><a href="https://www.asiae.co.kr/article/2026011909070747202">생활체육 참여율: 등산·러닝(2026-01-19)</a></li>
+<li><a href="https://biz.heraldcorp.com/article/10922549">골프 인구 581만</a></li>
+<li><a href="https://www.hankyung.com/article/202604307855g">올리브영 남성 선케어 +346%(2026-04-30)</a></li>
+<li><a href="https://www.heraldk.com/article/2026012722573312289">올리브영 외국인 매출 비중</a></li>
+<li><a href="https://medicaltimes.com/Main/News/NewsView.html?ID=1170876">외국인 피부과 환자 131만</a></li>
+<li><a href="https://www.segye.com/newsView/20260622500051">파크골프 회원 증가(2026-06-22)</a></li>
+<li><a href="https://www.aad.org/news/survey-worry-skin-aging-still-skip-sunscreen">미국피부과학회 선크림 설문</a></li>
+<li><a href="https://www.golfmonthly.com/features/the-game/why-golfers-need-to-wear-sunscreen-235678">골퍼 재도포 조사</a></li>
+<li><a href="https://nielseniq.com/global/en/insights/report/2025/k-beautys-viral-rise-in-the-us-market/">NIQ 미국 K뷰티</a></li>
+<li><a href="https://www.kolonmall.com/Brands/MODELO/Product/K1790577744869022WH01">코오롱 MODELO 투명 썬패치</a></li>
+<li><a href="https://keyzard.cc/realtimekeyword/rhfvmrlalvocl">'선패치' 검색량(keyzard)</a></li>
 </ul></details>
-<details><summary>GEO 출처</summary><ul class="src-list">
-<li><a href="https://medium.com/beautytech-jp/charging-ahead-south-koreas-franz-develops-innovative-microcurrent-facial-masks-c967789606b2">Medium beautytech-jp (미세전류 1순위 인용 근거)</a></li>
-<li><a href="https://easydew.co.kr/">이지듀 공식몰 (EGF 의도 1순위 인용)</a></li>
-<li><a href="https://biodance.com/pages/best-korean-face-masks">바이오던스 자사 best-of 페이지</a></li>
-<li><a href="https://www.bustle.com/beauty/buzziest-korean-beauty-skin-care-brands-2026">Bustle 2026 K뷰티 브랜드</a></li>
-<li><a href="https://www.amazon.com/FRANZ-Face-Mask-Microcurrent-Facial/dp/B07C4WV436">아마존 FRANZ 마스크(품절)</a></li>
-<li><a href="https://skinsort.com/products/franz-treatments">Skinsort FRANZ</a></li>
-</ul></details>
-</div>
 </div>
 </div></section>
 </main>
-
-<footer><div class="wrap">기준일 2026년 12월 10일. 공개 자료 기반 분석으로, 회사 내부 자료로 검증되지 않았습니다. 판정과 권고는 컨설턴트 의견입니다.</div></footer>
-<script>{new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}</script>
+<footer><div class="wrap">기준일 2026년 12월 10일. 공개 자료 기반 분석이며 회사 내부 데이터로 검증되지 않았습니다. 매력도·침투도·우선순위는 컨설턴트 평가입니다. 1차 보고서(재무 포함)는 같은 폴더의 report-v1-finance.html에 있습니다.</div></footer>
+<div id="tip" role="tooltip"></div>
+<script>
+{
+const ev=[
+['홈쇼핑',2023.17,'2023.03','CJ온스타일 입점(선패치)'],
+['홈쇼핑',2023.29,'2023.04','야심뷰티 방송, 누적 100만 장'],
+['홈쇼핑',2024.17,'2024.03','원플랫폼 캠페인: 모바일 라이브 → TV → T커머스'],
+['홈쇼핑',2024.87,'2024.11','뷰티풀샵 EGF 앰플 초특대용량 단독'],
+['홈쇼핑',2025.17,'2025.03','겟잇뷰티 EGF 투명썬패치 매진, 최화정쇼 선크림 첫 방송'],
+['유통·올리브영',2024.79,'2024.10','EGF 볼륨 앰플 정식 출시(사전예약 1시간 완판)'],
+['유통·올리브영',2025.79,'2025.10','뷰티컬리페스타 PDRN 엑소좀 부스터 공개'],
+['유통·올리브영',2026.37,'2026.05','올리브영 스팟패치 입점'],
+['유통·올리브영',2026.87,'2026.11',"2026 올리브영 어워즈 MD's PICK"],
+['인플루언서·SNS',2023.62,'2023.08',"유튜브 캠페인 '붙여서 완성하는 새로운 선케어 공식'"],
+['인플루언서·SNS',2025.54,'2025.07','화해 글로벌 시딩, 미국 틱톡 스팟패치 210만 뷰'],
+['인플루언서·SNS',2026.85,'2026.11',"크리에이터 '시네' 콘텐츠 누적 1,000만 회"],
+['스포츠·오프라인',2023.45,'2023.06','현대백화점 신촌 팝업'],
+['스포츠·오프라인',2025.37,'2025.05','KLPGA 제13회 E1 채리티 오픈 공식 후원'],
+['스포츠·오프라인',2025.45,'2025.06','쉬엄쉬엄 한강 3종 축제 스페셜 에디션'],
+['해외',2023.95,'2023.12','미국 NBC 투데이쇼 소개, US 앰버서더 크리에이터'],
+['해외',2024.29,'2024.04','일본 마크앤로나 골프 선패치 협업'],
+['해외',2025.58,'2025.07','#franzpartner 미국 유료 크리에이터'],
+['PR·수상',2023.12,'2023.02','IMCAS 이노베이션 어워드'],
+['PR·수상',2023.62,'2023.08','선패치 누적 350만 장 보도'],
+['PR·수상',2025.5,'2025년 중','선패치 누적 2,000만 장 발표'],
+['PR·수상',2026.89,'2026.11',"MD's PICK 보도자료(2026년 유일)"]
+];
+const lanes=['홈쇼핑','유통·올리브영','인플루언서·SNS','스포츠·오프라인','해외','PR·수상'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tb=document.querySelector('#tltable tbody');
+tb.innerHTML=ev.slice().sort((a,b)=>a[1]-b[1]).map(e=>`<tr><td class="n">${esc(e[2])}</td><td>${esc(e[0])}</td><td>${esc(e[3])}</td></tr>`).join('');
+const box=document.getElementById('tl'),svg=box.querySelector('svg');
+const draw=()=>{
+const W=box.clientWidth,H=box.clientHeight,narrow=W<560;
+const L=narrow?66:140,R=12,T=30,B=28,x0=2023,x1=2027;
+const X=v=>L+(v-x0)/(x1-x0)*(W-L-R);
+const lh=(H-T-B)/lanes.length,Y=i=>T+lh*i+lh/2;
+let s=`<rect x="${X(2026)}" y="${T-8}" width="${X(2027)-X(2026)}" height="${H-T-B+8}" fill="var(--bad)" opacity=".08"/>`;
+s+=`<text x="${X(2026.5)}" y="${T-13}" text-anchor="middle" font-size="${narrow?12:13}" style="fill:var(--bad)">${narrow?'2026: 공백':'2026: 홈쇼핑·스포츠 흔적 없음'}</text>`;
+for(let y=x0;y<=x1;y++){s+=`<line x1="${X(y)}" x2="${X(y)}" y1="${T-8}" y2="${H-B}" stroke="var(--rule)"/>`;if(y<x1)s+=`<text x="${X(y+.5)}" y="${H-8}" text-anchor="middle" font-size="13" style="fill:var(--mute)">${narrow?"'"+String(y).slice(2):y}</text>`}
+lanes.forEach((ln,i)=>{s+=`<line x1="${L}" x2="${W-R}" y1="${Y(i)}" y2="${Y(i)}" stroke="var(--rule)"/><text x="${L-8}" y="${Y(i)+4.5}" text-anchor="end" font-size="${narrow?12:13.5}">${esc(narrow?ln.split('·')[0]:ln)}</text>`});
+ev.forEach((e,k)=>{const i=lanes.indexOf(e[0]);s+=`<circle cx="${X(e[1])}" cy="${Y(i)}" r="${narrow?6:7.5}" fill="var(--ok)" stroke="var(--bg)" stroke-width="2"/><circle class="hit" data-k="${k}" cx="${X(e[1])}" cy="${Y(i)}" r="14" fill="transparent"/>`});
+svg.innerHTML=s;
+};
+const ro=new ResizeObserver(draw);ro.observe(box);
+const tip=document.getElementById('tip');
+const show=(t,x,y)=>{tip.textContent=t;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(x+14,innerWidth-w-8))+'px';tip.style.top=(y+16)+'px'};
+const hide=()=>{tip.style.opacity=0};
+document.addEventListener('pointermove',e=>{
+const el=e.target instanceof Element?e.target:null;
+const h=el&&el.closest('.hit');
+if(h){const d=ev[+h.dataset.k];show(d[2]+' · '+d[0]+'\n'+d[3],e.clientX,e.clientY);return}
+const t=el&&el.closest('[data-tip]');
+if(t){show(t.dataset.tip,e.clientX,e.clientY);return}
+hide();
+});
+document.addEventListener('pointerdown',e=>{const el=e.target instanceof Element?e.target:null;if(!el||!(el.closest('.hit')||el.closest('[data-tip]')))hide()});
+}
+</script>
 </body>
 </html>
